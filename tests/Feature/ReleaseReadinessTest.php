@@ -54,8 +54,6 @@ class ReleaseReadinessTest extends TestCase
         $pairs = [
             ['about', 'company-facts'],
             ['accounting-software-afghanistan', 'accounting-software-afghanistan-buyers-guide'],
-            ['agriculture-agribusiness-software-afghanistan', 'agriculture-software-afghanistan-guide'],
-            ['asset-maintenance-management-software-afghanistan', 'asset-management-software-afghanistan-guide'],
             ['ngo-ingo-software-afghanistan', 'ngo-erp-finance-software-afghanistan-guide'],
         ];
 

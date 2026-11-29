@@ -1,6 +1,5 @@
 <?php
 
-use Database\Seeders\SearchAuthorityContentWaveTwoSeeder;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
@@ -9,15 +8,8 @@ return new class extends Migration
 {
     public function up(): void
     {
-        if (! Schema::hasTable('content_pages')) {
-            return;
-        }
-
-        if (! DB::table('content_pages')->where('slug', 'about')->exists()) {
-            return;
-        }
-
-        app(SearchAuthorityContentWaveTwoSeeder::class)->run();
+        // These articles were retired as thin pages; see 2026_11_29_000001_retire_thin_search_articles.
+        // New installs no longer create them.
     }
 
     public function down(): void

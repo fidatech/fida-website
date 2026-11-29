@@ -189,7 +189,7 @@ class MarketingWebsiteTest extends TestCase
         $this->get('/fa')
             ->assertOk()
             ->assertSee('<html lang="fa" dir="rtl"', false)
-            ->assertSee('نرم‌افزار سازمانی، ERP و')
+            ->assertSee('ERP، نرم‌افزار تجارتی و زیربنای IT')
             ->assertSee('تجربه تکنالوژی از ۲۰۱۴');
     }
 

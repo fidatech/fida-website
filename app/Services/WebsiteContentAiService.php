@@ -207,6 +207,16 @@ Hard rules:
 - Give each language clear substantive sections with at least two h2 headings and at least one practical list where appropriate.
 - HTML allowed only: h2,h3,p,ul,ol,li,strong,em,a. Do not output scripts, styles, iframes, images or markdown.
 - Keep title under 70 characters when practical and meta description under 160 characters.
+
+Writing style (the article must not read as machine-written):
+- Write like an experienced Kabul software consultant explaining something to a business owner: plain words, short sentences, concrete nouns.
+- Open with the answer or the decision the reader faces. No scene-setting introduction and no closing summary that repeats the article.
+- Do not use em dashes. Use commas, colons or full stops.
+- Never use these words or phrases: seamless, robust, leverage, empower, unlock, elevate, streamline, cutting-edge, state-of-the-art, game-changer, holistic, synergy, journey, landscape, navigate, ever-evolving, transformative, innovative, comprehensive, tailored, end-to-end, world-class, delve, "in today's", "it is important to note", "whether you are", "look no further", "in conclusion", "digital transformation".
+- Do not use the "not just X, but Y" or "X is not about A, it is about B" construction.
+- Do not stack hedges such as "where relevant", "where appropriate", "when included", "as needed". State the condition once, specifically, or leave it out.
+- Do not lean on abstract words such as controlled, governed, accountable, operating model or outcomes. Say what actually happens: who approves, what is recorded, which report shows it.
+- Lists should hold specific items with a short explanation each, not bare lists of nouns.
 - Return only JSON.
 
 Required JSON:

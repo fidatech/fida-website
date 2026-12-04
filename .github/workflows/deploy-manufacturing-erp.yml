@@ -96,6 +96,14 @@ jobs:
           for D in "$HOME/kanozay.fida.af" "$HOME/karkhana"; do
             echo "upload limits for $D: $(cd "$D/public" && /opt/cpanel/ea-php84/root/usr/bin/php -r 'echo "upload_max_filesize=".ini_get("upload_max_filesize")." post_max_size=".ini_get("post_max_size");') · .user.ini: $(grep -hE 'upload_max|post_max' "$D/public/.user.ini" "$D/.user.ini" 2>/dev/null | tr '\n' ' ')"
           done
+          for D in kanozay.fida.af karkhana; do
+            t="limits-$(date +%s%N).php"
+            printf '%s' '<?php echo php_sapi_name()," | user_ini=",ini_get("user_ini.filename")," ttl=",ini_get("user_ini.cache_ttl")," | upload=",ini_get("upload_max_filesize")," post=",ini_get("post_max_size")," | ini=",php_ini_loaded_file();' > "$HOME/$D/public/$t"
+            echo "web PHP of $D: $(curl -s -k --max-time 20 "https://$( [ "$D" = karkhana ] && echo karkhana.fida.af || echo "$D")/$t")"
+            rm -f "$HOME/$D/public/$t"
+          done
+          ls -la "$HOME/kanozay.fida.af/public/.user.ini" "$HOME/karkhana/public/.user.ini" 2>&1 | sed "s#$HOME#~#"
+          grep -h "upload\|post_max" "$HOME/kanozay.fida.af/php.ini" "$HOME/kanozay.fida.af/.user.ini" 2>/dev/null | head -4
           uapi --output=json LangPHP php_get_vhost_versions 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $v) if (preg_match("/karkhana|kanozay/",$v["vhost"])) echo "PHP of ".$v["vhost"].": ".$v["version"]."\n";'
           REMOTE
 

@@ -140,6 +140,11 @@ jobs:
             echo "::endgroup::"
             code=$(curl -s -o /dev/null -w '%{http_code}' -k --max-time 20 "https://$domain/up" || true)
             echo "$domain/up → $code"
+            # the web server's own upload limit (it reads public/.user.ini), checked with a one-off file removed straight after
+            t="limits-$(date +%s%N).php"
+            ssh fida-production "printf '%s' '<?php echo ini_get(\"upload_max_filesize\").\" / \".ini_get(\"post_max_size\");' > ~/$app/public/$t"
+            echo "$domain upload limit (web): $(curl -s -k --max-time 20 "https://$domain/$t" || true)"
+            ssh fida-production "rm -f ~/$app/public/$t"
           }
           site karkhana karkhana.fida.af ''
           site kanozay.fida.af kanozay.fida.af kanozay   # the folder the subdomain already serves

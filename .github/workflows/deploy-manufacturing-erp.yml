@@ -129,7 +129,7 @@ jobs:
           set -Eeuo pipefail
           site() {   # folder, domain, client
             local app="$1" domain="$2" client="$3" fresh=0
-            [[ "$FRESH_SITES" == both || "$FRESH_SITES" == "$app" ]] && fresh=1
+            [[ "$FRESH_SITES" == both || "$FRESH_SITES" == "${app%%.*}" ]] && fresh=1
             echo "::group::$domain"
             ssh fida-production "mkdir -p ~/$app/.deploy"
             scp -q /tmp/release.tgz erp/deploy/release.sh "fida-production:$app/.deploy/"
@@ -139,4 +139,4 @@ jobs:
             echo "$domain/up → $code"
           }
           site karkhana karkhana.fida.af ''
-          site kanozay kanozay.fida.af kanozay
+          site kanozay.fida.af kanozay.fida.af kanozay   # the folder the subdomain already serves

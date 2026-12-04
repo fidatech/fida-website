@@ -1,0 +1,128 @@
+name: Deploy manufacturing-erp (karkhana, kanozay)
+
+# Lives only on the branch deploy/manufacturing-erp. See README.md there.
+on:
+  push:
+    branches: [deploy/manufacturing-erp]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-manufacturing-erp
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+      PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+      PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+      PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Read deploy.env
+        id: cfg
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          source deploy.env
+          [[ "$ERP_REF" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::ERP_REF must be a commit of manufacturing-erp"; exit 1; }
+          [[ "$MODE" == preflight || "$MODE" == deploy ]] || { echo "::error::MODE is preflight or deploy"; exit 1; }
+          [[ "$FRESH" =~ ^(none|karkhana|kanozay|both)$ ]] || { echo "::error::FRESH is none, karkhana, kanozay or both"; exit 1; }
+          echo "ref=$ERP_REF" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "fresh=$FRESH" >> "$GITHUB_OUTPUT"
+          echo "manufacturing-erp $ERP_REF · $MODE · fresh: $FRESH"
+
+      - name: Configure SSH
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n "${!v}" ]] || { echo "::error::Missing $v"; exit 1; }; done
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/fida-production"; chmod 600 "$HOME/.ssh/fida-production"
+          ok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" && { ok=1; break; }; sleep $((a*3)); done
+          [[ "$ok" -eq 1 ]]; chmod 600 "$HOME/.ssh/known_hosts"
+          cat > "$HOME/.ssh/config" <<CFG
+          Host fida-production
+            HostName $PROD_SSH_HOST
+            Port $PROD_SSH_PORT
+            User $PROD_SSH_USER
+            IdentityFile $HOME/.ssh/fida-production
+            BatchMode yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+            ConnectionAttempts 3
+            ServerAliveInterval 30
+          CFG
+          chmod 600 "$HOME/.ssh/config"
+          ssh fida-production 'test "$(id -un)" = "fida" && echo "Connected as $(id -un)"'
+
+      - name: Preflight (read only)
+        shell: bash
+        run: |
+          ssh fida-production 'bash -s' <<'REMOTE'
+          set -uo pipefail
+          for s in karkhana kanozay; do
+            echo "== $s.fida.af"
+            if [ -d "$HOME/$s" ]; then echo "folder ~/$s: exists ($(ls -A "$HOME/$s" | wc -l) entries; .env: $([ -f "$HOME/$s/.env" ] && echo yes || echo no); seeded: $([ -f "$HOME/$s/storage/app/.seeded" ] && echo yes || echo no))"; else echo "folder ~/$s: not there yet"; fi
+            uapi --output=json DomainInfo single_domain_data domain="$s.fida.af" 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); $r=$d["result"]["data"]["documentroot"]??null; echo "subdomain: ".($r?"exists, document root $r":"not there yet")."\n";' || echo "subdomain: could not check"
+            [ -e "$HOME/public_html/$s.fida.af" ] && echo "public_html/$s.fida.af: $(readlink "$HOME/public_html/$s.fida.af" || echo 'a real folder')"
+            crontab -l 2>/dev/null | grep -F "/$s && " >/dev/null && echo "cron line: yes" || echo "cron line: none"
+          done
+          echo "== databases"
+          uapi --output=json Mysql list_databases 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $x) if (preg_match("/karkhana|kanozay/", $x["database"])) echo $x["database"]."\n";' || true
+          echo "== PHP"
+          for v in 85 84 83; do b=/opt/cpanel/ea-php$v/root/usr/bin/php; [ -x "$b" ] && echo "ea-php$v: $($b -r 'echo PHP_VERSION;') missing: $($b -r 'echo implode(",", array_filter(["bcmath","mbstring","intl","pdo_mysql","iconv","fileinfo"], fn($e) => !extension_loaded($e)));')"; done
+          echo "== tools: uapi $(command -v uapi >/dev/null && echo yes || echo no), rsync $(command -v rsync >/dev/null && echo yes || echo no)"
+          REMOTE
+
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.mode == 'deploy'
+        with:
+          repository: fidatech/manufacturing-erp
+          ref: ${{ steps.cfg.outputs.ref }}
+          path: erp
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        if: steps.cfg.outputs.mode == 'deploy'
+        with:
+          php-version: '8.3'
+          extensions: mbstring, bcmath, intl, pdo_mysql
+          coverage: none
+
+      - name: Build the release
+        if: steps.cfg.outputs.mode == 'deploy'
+        working-directory: erp
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --no-scripts
+          rm -f bootstrap/cache/*.php
+          tar -czf /tmp/release.tgz --exclude=./.git --exclude=./.github --exclude=./tests --exclude=./storage --exclude=./node_modules --exclude=./.env .
+          ls -lh /tmp/release.tgz
+
+      - name: Deploy karkhana.fida.af (demo), then kanozay.fida.af
+        if: steps.cfg.outputs.mode == 'deploy'
+        shell: bash
+        env:
+          FRESH_SITES: ${{ steps.cfg.outputs.fresh }}
+        run: |
+          set -Eeuo pipefail
+          site() {   # folder, domain, client
+            local app="$1" domain="$2" client="$3" fresh=0
+            [[ "$FRESH_SITES" == both || "$FRESH_SITES" == "$app" ]] && fresh=1
+            echo "::group::$domain"
+            ssh fida-production "mkdir -p ~/$app/.deploy"
+            scp -q /tmp/release.tgz erp/deploy/release.sh "fida-production:$app/.deploy/"
+            ssh fida-production "APP_DIR=\$HOME/$app DOMAIN=$domain CLIENT='$client' FRESH=$fresh ADMIN_NAME=MASTAAN bash ~/$app/.deploy/release.sh"
+            echo "::endgroup::"
+            code=$(curl -s -o /dev/null -w '%{http_code}' -k --max-time 20 "https://$domain/up" || true)
+            echo "$domain/up → $code"
+          }
+          site karkhana karkhana.fida.af ''
+          site kanozay kanozay.fida.af kanozay

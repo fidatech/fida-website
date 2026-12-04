@@ -104,6 +104,19 @@ jobs:
           done
           ls -la "$HOME/kanozay.fida.af/public/.user.ini" "$HOME/karkhana/public/.user.ini" 2>&1 | sed "s#$HOME#~#"
           grep -h "upload\|post_max" "$HOME/kanozay.fida.af/php.ini" "$HOME/kanozay.fida.af/.user.ini" 2>/dev/null | head -4
+          echo "== monthly profit sharing (read only)"
+          crontab -l 2>/dev/null | grep -E "karkhana|kanozay" | sed "s#$HOME#~#g"
+          for D in kanozay.fida.af karkhana; do
+            cd "$HOME/$D" || continue
+            P=/opt/cpanel/ea-php84/root/usr/bin/php
+            echo "-- $D"; "$P" artisan schedule:list 2>&1 | grep -i profit
+            "$P" artisan tinker --execute='
+              $s=\App\Models\Account::ofType("shareholder")->get();
+              echo "shareholders: ".$s->count()." · with a share %: ".$s->filter(fn($a)=>(float)$a->metaValue("share_percent",0)>0)->count()." · total %: ".$s->sum(fn($a)=>(float)$a->metaValue("share_percent",0))."\n";
+              echo "profit sharings so far: ".\App\Models\JournalEntry::where("type","profit")->pluck("reference")->implode(", ")."\n";
+              echo "first entry: ".\App\Models\JournalEntry::min("date")."\n";' 2>&1 | tail -3
+            ls -la storage/logs/*.log 2>/dev/null | tail -1 | awk '{print "log:", $6, $7, $8}'
+          done
           uapi --output=json LangPHP php_get_vhost_versions 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $v) if (preg_match("/karkhana|kanozay/",$v["vhost"])) echo "PHP of ".$v["vhost"].": ".$v["version"]."\n";'
           REMOTE
 

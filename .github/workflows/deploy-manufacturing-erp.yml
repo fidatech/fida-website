@@ -33,7 +33,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           source deploy.env
-          [[ "$ERP_REF" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::ERP_REF must be a commit of manufacturing-erp"; exit 1; }
+          [[ "$ERP_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::ERP_REF must be the full 40-character commit id of manufacturing-erp"; exit 1; }
           [[ "$MODE" == preflight || "$MODE" == deploy ]] || { echo "::error::MODE is preflight or deploy"; exit 1; }
           [[ "$FRESH" =~ ^(none|karkhana|kanozay|both)$ ]] || { echo "::error::FRESH is none, karkhana, kanozay or both"; exit 1; }
           echo "ref=$ERP_REF" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "fresh=$FRESH" >> "$GITHUB_OUTPUT"

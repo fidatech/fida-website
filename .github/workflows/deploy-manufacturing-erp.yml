@@ -93,6 +93,9 @@ jobs:
               echo "company: ".\App\Models\Setting::where("key","company_name")->value("value")."\n";' 2>&1 | tail -5
             echo "migrations run: $("$P" artisan migrate:status 2>/dev/null | grep -c Ran)"
           done
+          for D in "$HOME/kanozay.fida.af" "$HOME/karkhana"; do
+            echo "upload limits for $D: $(cd "$D/public" && /opt/cpanel/ea-php84/root/usr/bin/php -r 'echo "upload_max_filesize=".ini_get("upload_max_filesize")." post_max_size=".ini_get("post_max_size");') · .user.ini: $(grep -hE 'upload_max|post_max' "$D/public/.user.ini" "$D/.user.ini" 2>/dev/null | tr '\n' ' ')"
+          done
           uapi --output=json LangPHP php_get_vhost_versions 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $v) if (preg_match("/karkhana|kanozay/",$v["vhost"])) echo "PHP of ".$v["vhost"].": ".$v["version"]."\n";'
           REMOTE
 

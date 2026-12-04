@@ -80,20 +80,20 @@ jobs:
           echo "== PHP"
           for v in 85 84 83; do b=/opt/cpanel/ea-php$v/root/usr/bin/php; [ -x "$b" ] && echo "ea-php$v: $($b -r 'echo PHP_VERSION;') missing: $($b -r 'echo implode(",", array_filter(["bcmath","mbstring","intl","pdo_mysql","iconv","fileinfo"], fn($e) => !extension_loaded($e)));')"; done
           echo "== tools: uapi $(command -v uapi >/dev/null && echo yes || echo no), rsync $(command -v rsync >/dev/null && echo yes || echo no)"
-          echo "== what is in ~/kanozay.fida.af (the current document root of kanozay.fida.af)"
-          K="$HOME/kanozay.fida.af"
-          if [ -d "$K" ]; then
-            ls -A "$K" | head -40 | tr '\n' ' '; echo
-            [ -d "$K/.git" ] && echo "git: $(git -C "$K" config --get remote.origin.url) $(git -C "$K" rev-parse --short HEAD 2>/dev/null) $(git -C "$K" log -1 --format=%cd 2>/dev/null)"
-            [ -f "$K/composer.json" ] && php -r '$c=json_decode(file_get_contents($argv[1]),true); echo "composer name: ".($c["name"]??"-")."\n";' "$K/composer.json"
-            [ -f "$K/.env" ] && grep -E '^(APP_NAME|APP_URL|APP_ENV|DB_DATABASE)=' "$K/.env"
-            [ -f "$K/README.md" ] && head -3 "$K/README.md"
-            echo "last changed files:"; find "$K" -path "$K/vendor" -prune -o -path "$K/storage" -prune -o -type f -printf '%TY-%Tm-%Td %p\n' 2>/dev/null | sort -r | head -5
-            [ -f "$K/storage/logs/laravel.log" ] && echo "log last write: $(date -r "$K/storage/logs/laravel.log" +%F)"
-          fi
-          echo "== ~/karkhana is manufacturing-erp? $(grep -l 'manufacturing' "$HOME/karkhana/README.md" 2>/dev/null >/dev/null && echo yes || echo unknown); DB_DATABASE: $(grep -E '^DB_DATABASE=' "$HOME/karkhana/.env" | cut -d= -f2)"
-          echo "== https"
-          for u in https://kanozay.fida.af/ https://kanozay.fida.af/login https://karkhana.fida.af/up; do curl -sS -o /tmp/p -w "%{http_code} $u " --max-time 15 "$u"; grep -o '<title>[^<]*' /tmp/p | head -1; echo; done
+          for D in "$HOME/kanozay.fida.af" "$HOME/karkhana"; do
+            echo "== data in $D (read only)"
+            cd "$D" || continue
+            P=/opt/cpanel/ea-php84/root/usr/bin/php
+            echo "data files: $(ls database/seeders/Clients/data 2>/dev/null | tr '\n' ' ')"
+            echo "seeded flag: $([ -f storage/app/.seeded ] && echo yes || echo no)"
+            "$P" artisan tinker --execute='
+              echo "users: ".\App\Models\User::count()." (".\App\Models\User::pluck("email")->map(fn($e)=>preg_replace("/^(.).*@/","$1***@",$e))->implode(", ").")\n";
+              echo "client data loaded: ".(\App\Models\Setting::where("key","like","seed.client.%")->pluck("key")->implode(",") ?: "no flag")."\n";
+              echo "items: ".\App\Models\Item::count().", accounts: ".\App\Models\Account::count().", journal entries: ".\Illuminate\Support\Facades\DB::table("journal_entries")->count().", sales: ".\Illuminate\Support\Facades\DB::table("sales")->count()."\n";
+              echo "company: ".\App\Models\Setting::where("key","company_name")->value("value")."\n";' 2>&1 | tail -5
+            echo "migrations run: $("$P" artisan migrate:status 2>/dev/null | grep -c Ran)"
+          done
+          uapi --output=json LangPHP php_get_vhost_versions 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $v) if (preg_match("/karkhana|kanozay/",$v["vhost"])) echo "PHP of ".$v["vhost"].": ".$v["version"]."\n";'
           REMOTE
 
       - uses: actions/checkout@v4

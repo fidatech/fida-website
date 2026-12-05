@@ -36,8 +36,10 @@ jobs:
           [[ "$ERP_REF" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::ERP_REF must be the full 40-character commit id of manufacturing-erp"; exit 1; }
           [[ "$MODE" == preflight || "$MODE" == deploy ]] || { echo "::error::MODE is preflight or deploy"; exit 1; }
           [[ "$FRESH" =~ ^(none|karkhana|kanozay|both)$ ]] || { echo "::error::FRESH is none, karkhana, kanozay or both"; exit 1; }
-          echo "ref=$ERP_REF" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "fresh=$FRESH" >> "$GITHUB_OUTPUT"
-          echo "manufacturing-erp $ERP_REF · $MODE · fresh: $FRESH"
+          SITES="${SITES:-both}"
+          [[ "$SITES" =~ ^(karkhana|kanozay|both)$ ]] || { echo "::error::SITES is karkhana, kanozay or both"; exit 1; }
+          echo "ref=$ERP_REF" >> "$GITHUB_OUTPUT"; echo "mode=$MODE" >> "$GITHUB_OUTPUT"; echo "fresh=$FRESH" >> "$GITHUB_OUTPUT"; echo "sites=$SITES" >> "$GITHUB_OUTPUT"
+          echo "manufacturing-erp $ERP_REF · $MODE · fresh: $FRESH · sites: $SITES"
 
       - name: Configure SSH
         shell: bash
@@ -64,6 +66,7 @@ jobs:
           ssh fida-production 'test "$(id -un)" = "fida" && echo "Connected as $(id -un)"'
 
       - name: Preflight (read only)
+        if: steps.cfg.outputs.mode == 'preflight'
         shell: bash
         run: |
           ssh fida-production 'bash -s' <<'REMOTE'
@@ -149,15 +152,17 @@ jobs:
         shell: bash
         env:
           FRESH_SITES: ${{ steps.cfg.outputs.fresh }}
+          SITES: ${{ steps.cfg.outputs.sites }}
         run: |
           set -Eeuo pipefail
-          site() {   # folder, domain, client
-            local app="$1" domain="$2" client="$3" fresh=0
+          site() {   # folder, domain, client, demo
+            local app="$1" domain="$2" client="$3" demo="${4:-0}" fresh=0
+            [[ "$SITES" == both || "$SITES" == "${app%%.*}" ]] || { echo "$domain: not in SITES ($SITES), left as it is."; return 0; }
             [[ "$FRESH_SITES" == both || "$FRESH_SITES" == "${app%%.*}" ]] && fresh=1
             echo "::group::$domain"
             ssh fida-production "mkdir -p ~/$app/.deploy"
             scp -q /tmp/release.tgz erp/deploy/release.sh "fida-production:$app/.deploy/"
-            ssh fida-production "APP_DIR=\$HOME/$app DOMAIN=$domain CLIENT='$client' FRESH=$fresh ADMIN_NAME=MASTAAN bash ~/$app/.deploy/release.sh"
+            ssh fida-production "APP_DIR=\$HOME/$app DOMAIN=$domain CLIENT='$client' FRESH=$fresh DEMO=$demo ADMIN_NAME=MASTAAN bash ~/$app/.deploy/release.sh"
             echo "::endgroup::"
             code=$(curl -s -o /dev/null -w '%{http_code}' -k --max-time 20 "https://$domain/up" || true)
             echo "$domain/up → $code"
@@ -167,5 +172,5 @@ jobs:
             echo "$domain upload limit (web): $(curl -s -k --max-time 20 "https://$domain/$t" || true)"
             ssh fida-production "rm -f ~/$app/public/$t"
           }
-          site karkhana karkhana.fida.af ''
+          site karkhana karkhana.fida.af '' 1   # the public demo: login filled in, reset every night
           site kanozay.fida.af kanozay.fida.af kanozay   # the folder the subdomain already serves

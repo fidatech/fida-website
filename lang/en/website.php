@@ -90,6 +90,7 @@ return [
         'prime' => ['name' => 'Prime Sarafi — Sarafi Management System', 'description' => 'Currency exchange, hawala and remittance, with multi-currency accounting.'],
         'darmal' => ['name' => 'Darmal — Pharmacy & Pharmaceutical ERP', 'description' => 'Pharmacy and pharmaceutical operations from purchasing to expiry-aware inventory.'],
         'ograyi' => ['name' => 'Ograyi — Account Manager (Mobile App)', 'description' => 'A mobile app for recording what each customer owes you and what you owe them.'],
+        'kasib' => ['name' => 'Kasib — Accounting & Inventory Software', 'description' => 'Track sales, purchases, stock and customer and supplier accounts in one place.'],
         'view' => 'View solution',
     ],
     'products_catalog' => ['title' => 'Other reusable systems', 'description' => 'These systems can be adapted for another customer. Confirm the current release, modules and implementation scope before ordering.'],

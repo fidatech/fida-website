@@ -118,6 +118,41 @@ class ModernTemplateTest extends TestCase
         $this->get('/fa/prime-sarafi-software')->assertOk()->assertSee('dir="rtl"', false)->assertSee('class="mx-profile"', false);
     }
 
+    public function test_kasib_is_listed_and_has_localized_product_pages(): void
+    {
+        foreach ([
+            '' => 'Kasib — Accounting & Inventory Software',
+            '/fa' => 'کاسب — نرم‌افزار حسابداری و مدیریت موجودی',
+            '/ps' => 'کاسب — د حسابدارۍ او موجودۍ سافټویر',
+        ] as $prefix => $title) {
+            $path = $prefix.'/kasib-accounting-software';
+
+            $this->get($prefix ?: '/')
+                ->assertOk()
+                ->assertSee($path, false);
+
+            $this->get($prefix.'/products')
+                ->assertOk()
+                ->assertSee($title)
+                ->assertSee($path, false);
+
+            $this->get($path)
+                ->assertOk()
+                ->assertSee($title)
+                ->assertSee('SoftwareApplication')
+                ->assertSee('frequently-asked-questions')
+                ->assertSee('interest=kasib-accounting-software')
+                ->assertSee('hreflang="fa-AF"', false)
+                ->assertSee('hreflang="ps-AF"', false);
+        }
+
+        $this->get('/sitemaps/products.xml')
+            ->assertOk()
+            ->assertSee('/kasib-accounting-software')
+            ->assertSee('/fa/kasib-accounting-software')
+            ->assertSee('/ps/kasib-accounting-software');
+    }
+
     public function test_the_live_template_keeps_its_original_inner_pages(): void
     {
         config()->set('website.appearance.default_template', 'technology');

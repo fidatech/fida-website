@@ -17,6 +17,7 @@ class WebsiteSeeder extends Seeder
             ContentPage::query()->firstOrCreate(['slug' => $caseStudy['slug']], $caseStudy);
         }
 
+        $this->call(KasibProductSeeder::class);
         $this->call(MarketingContentSeeder::class);
         $this->call(EnterpriseErpAuthoritySeeder::class);
         $this->call(PriorityIndustrySeeder::class);

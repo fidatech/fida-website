@@ -307,6 +307,7 @@ return [
         ['key' => 'prime', 'accent' => '#16c7a3', 'status' => 'FinTech', 'url' => '/prime-sarafi-software'],
         ['key' => 'darmal', 'accent' => '#2c8cff', 'status' => 'HealthTech', 'url' => '/darmal-pharmacy-erp'],
         ['key' => 'ograyi', 'accent' => '#ff8a5c', 'status' => 'Mobile', 'url' => '/ograyi-account-manager'],
+        ['key' => 'kasib', 'accent' => '#047857', 'status' => 'Accounting', 'url' => '/kasib-accounting-software'],
     ],
     'portfolio_systems' => [
         ['slug' => 'petromin-erp', 'name' => 'Petromin ERP', 'label' => 'Petromin ERP (Engine Oil Business System)'],

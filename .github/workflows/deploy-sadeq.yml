@@ -50,8 +50,11 @@ jobs:
         run: |
           set -Eeuo pipefail
           cd app
-          git diff --name-only --diff-filter=ACMRT "${{ steps.cfg.outputs.base }}" HEAD > ../changed.txt
-          git diff --name-only --diff-filter=D "${{ steps.cfg.outputs.base }}" HEAD > ../deleted.txt
+          # the app, the tests, the docs and the workflows are not needed on the server
+          skip='^(mobile/|tests/|docs/|\.github/)'
+          git diff --name-only --diff-filter=ACMRT "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../changed.txt
+          git diff --name-only --diff-filter=D "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../deleted.txt
+          if git diff --name-only "${{ steps.cfg.outputs.base }}" HEAD | grep -q '^database/migrations/'; then echo "migrate=1" >> "$GITHUB_ENV"; else echo "migrate=0" >> "$GITHUB_ENV"; fi
           echo "changed: $(wc -l < ../changed.txt) files"; cat ../changed.txt
           if [ -s ../deleted.txt ]; then echo "::error::this commit deletes files; not handled by this workflow"; cat ../deleted.txt; exit 1; fi
           grep -E '(^|/)\.env' ../changed.txt && { echo "::error::refusing to deploy .env files"; exit 1; } || true
@@ -79,13 +82,13 @@ jobs:
           CFG
           chmod 600 "$HOME/.ssh/config"
 
-      - name: Back up, copy and clear the view cache
+      - name: Back up, copy, migrate and clear caches
         shell: bash
         run: |
           set -Eeuo pipefail
           ssh prod 'mkdir -p "$HOME/backups/sadeq"'
           scp -q release.tgz changed.txt prod:backups/sadeq/
-          ssh prod 'bash -s' <<'REMOTE'
+          ssh prod "MIGRATE=$migrate bash -s" <<'REMOTE'
           set -Eeuo pipefail
           app="$HOME/sadeq.fida.af"; b="$HOME/backups/sadeq"; t=$(date +%Y%m%d-%H%M%S)
           [ -f "$app/artisan" ] || { echo "sadeq.fida.af is not where expected"; exit 1; }
@@ -101,6 +104,23 @@ jobs:
           ver=$(uapi --output=json LangPHP php_get_vhost_versions 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $v) if ($v["vhost"]==="sadeq.fida.af") echo $v["version"];' || true)
           P=/opt/cpanel/${ver:-ea-php84}/root/usr/bin/php; [ -x "$P" ] || P=$(command -v php)
           echo "php: $P ($($P -r 'echo PHP_VERSION;'))"
+          if [ "$MIGRATE" = 1 ]; then
+            # a copy of the database first (credentials read from the app's .env, password kept out of the process list)
+            env_val() { { grep -E "^$1=" "$app/.env" || true; } | tail -1 | cut -d= -f2- | sed -e 's/^"//' -e 's/"$//' -e "s/^'//" -e "s/'$//"; }
+            conn=$(env_val DB_CONNECTION)
+            if [ "$conn" = mysql ] || [ "$conn" = mariadb ]; then
+              h=$(env_val DB_HOST); p=$(env_val DB_PORT)
+              MYSQL_PWD="$(env_val DB_PASSWORD)" mysqldump --single-transaction --quick --no-tablespaces -h "${h:-localhost}" -P "${p:-3306}" -u "$(env_val DB_USERNAME)" "$(env_val DB_DATABASE)" | gzip > "$b/db-$t.sql.gz"
+              [ "$(gzip -dc "$b/db-$t.sql.gz" | head -c 200 | wc -c)" -gt 100 ] || { echo "database backup failed: not migrating"; exit 1; }
+              chmod 600 "$b/db-$t.sql.gz"
+              echo "database backup: $b/db-$t.sql.gz ($(du -h "$b/db-$t.sql.gz" | cut -f1))"
+            else
+              echo "database is $conn: no dump made, not migrating"; exit 1
+            fi
+            $P artisan migrate --force
+          fi
+          $P artisan config:clear
+          $P artisan route:clear
           $P artisan view:clear
           REMOTE
 
@@ -114,3 +134,4 @@ jobs:
           grep -q 'fida/css/app' login.html && echo "new design is live"
           css=$(curl -sS -o /dev/null -w '%{http_code}' https://sadeq.fida.af/fida/css/app.rtl.css); echo "css: $css"; [ "$css" = 200 ]
           svg=$(curl -sS -o /dev/null -w '%{http_code}' https://sadeq.fida.af/fida/icons.svg); echo "icons: $svg"; [ "$svg" = 200 ]
+          api=$(curl -sS -o /dev/null -w '%{http_code}' -H 'Accept: application/json' https://sadeq.fida.af/api/v1/auth/me); echo "api without token: $api (401 expected)"; [ "$api" = 401 ]

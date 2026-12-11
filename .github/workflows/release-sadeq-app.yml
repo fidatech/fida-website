@@ -97,7 +97,7 @@ jobs:
             echo "made a new signing key; it is kept on the server in ~/keys/sadeq-app"
           fi
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$tools/apksigner" sign --ks key/release.jks --ks-key-alias sadeq --ks-pass file:key/password --key-pass file:key/password \
+          "$tools/apksigner" sign --ks key/release.jks --ks-key-alias sadeq --ks-pass file:key/password \
             --out sadeq.apk sadeq/mobile/build/app/outputs/flutter-apk/app-release.apk
           "$tools/apksigner" verify --print-certs sadeq.apk | head -3
           rm -rf key

@@ -1,0 +1,116 @@
+name: Deploy sadeq (sadeq.fida.af)
+
+# Lives only on the branch deploy/sadeq. See README.md there.
+on:
+  push:
+    branches: [deploy/sadeq]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-sadeq
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+      PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+      PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+      PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: ops
+
+      - name: Read deploy.env
+        id: cfg
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          source ops/deploy.env
+          [[ "$SADEQ_REF" =~ ^[0-9a-f]{7,40}$ && "$SERVER_REF" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::SADEQ_REF and SERVER_REF are commit ids"; exit 1; }
+          echo "ref=$SADEQ_REF" >> "$GITHUB_OUTPUT"; echo "base=$SERVER_REF" >> "$GITHUB_OUTPUT"
+
+      - name: Get sadeq
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          git clone -q --filter=blob:none https://github.com/fidatech/sadeq.git app
+          cd app && git checkout -q "${{ steps.cfg.outputs.ref }}"
+          git cat-file -e "${{ steps.cfg.outputs.base }}^{commit}"
+
+      - name: Package the changed files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          cd app
+          git diff --name-only --diff-filter=ACMRT "${{ steps.cfg.outputs.base }}" HEAD > ../changed.txt
+          git diff --name-only --diff-filter=D "${{ steps.cfg.outputs.base }}" HEAD > ../deleted.txt
+          echo "changed: $(wc -l < ../changed.txt) files"; cat ../changed.txt
+          if [ -s ../deleted.txt ]; then echo "::error::this commit deletes files; not handled by this workflow"; cat ../deleted.txt; exit 1; fi
+          grep -E '(^|/)\.env' ../changed.txt && { echo "::error::refusing to deploy .env files"; exit 1; } || true
+          tar -czf ../release.tgz -T ../changed.txt
+
+      - name: Configure SSH
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n "${!v}" ]] || { echo "::error::Missing $v"; exit 1; }; done
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/k"; chmod 600 "$HOME/.ssh/k"
+          ok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" && { ok=1; break; }; sleep $((a*3)); done
+          [[ "$ok" -eq 1 ]]
+          cat > "$HOME/.ssh/config" <<CFG
+          Host prod
+            HostName $PROD_SSH_HOST
+            Port $PROD_SSH_PORT
+            User $PROD_SSH_USER
+            IdentityFile $HOME/.ssh/k
+            BatchMode yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+            ServerAliveInterval 30
+          CFG
+          chmod 600 "$HOME/.ssh/config"
+
+      - name: Back up, copy and clear the view cache
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          ssh prod 'mkdir -p "$HOME/backups/sadeq"'
+          scp -q release.tgz changed.txt prod:backups/sadeq/
+          ssh prod 'bash -s' <<'REMOTE'
+          set -Eeuo pipefail
+          app="$HOME/sadeq.fida.af"; b="$HOME/backups/sadeq"; t=$(date +%Y%m%d-%H%M%S)
+          [ -f "$app/artisan" ] || { echo "sadeq.fida.af is not where expected"; exit 1; }
+          cd "$app"
+          # files that exist now are saved; files that do not exist yet are listed for an undo
+          : > "$b/$t.new.txt"; : > "$b/$t.existing.txt"
+          while IFS= read -r f; do if [ -e "$f" ]; then echo "$f" >> "$b/$t.existing.txt"; else echo "$f" >> "$b/$t.new.txt"; fi; done < "$b/changed.txt"
+          if [ -s "$b/$t.existing.txt" ]; then tar -czf "$b/$t.tgz" -T "$b/$t.existing.txt"; fi
+          echo "backup: $b/$t.tgz ($(wc -l < "$b/$t.existing.txt") files saved, $(wc -l < "$b/$t.new.txt") new)"
+          tar -xzf "$b/release.tgz" -C "$app"
+          rm -f "$b/release.tgz" "$b/changed.txt"
+          # the PHP of the subdomain, for artisan
+          ver=$(uapi --output=json LangPHP php_get_vhost_versions 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $v) if ($v["vhost"]==="sadeq.fida.af") echo $v["version"];' || true)
+          P=/opt/cpanel/${ver:-ea-php84}/root/usr/bin/php; [ -x "$P" ] || P=$(command -v php)
+          echo "php: $P ($($P -r 'echo PHP_VERSION;'))"
+          $P artisan view:clear
+          REMOTE
+
+      - name: Check the live site
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          sleep 3
+          code=$(curl -sS -o login.html -w '%{http_code}' https://sadeq.fida.af/login)
+          echo "login: $code"; [ "$code" = 200 ]
+          grep -q 'fida/css/app' login.html && echo "new design is live"
+          css=$(curl -sS -o /dev/null -w '%{http_code}' https://sadeq.fida.af/fida/css/app.rtl.css); echo "css: $css"; [ "$css" = 200 ]
+          svg=$(curl -sS -o /dev/null -w '%{http_code}' https://sadeq.fida.af/fida/icons.svg); echo "icons: $svg"; [ "$svg" = 200 ]

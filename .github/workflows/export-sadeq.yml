@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   export:
@@ -68,16 +68,18 @@ jobs:
             --exclude=./.git --exclude=./.env --exclude='./.env.*.bak' --exclude=./vendor --exclude=./node_modules \
             --exclude=./storage/logs --exclude=./storage/framework/cache --exclude=./storage/framework/sessions \
             --exclude=./storage/framework/views --exclude=./bootstrap/cache/*.php --exclude='error_log' --exclude='*/error_log' \
-            --exclude=./.well-known --exclude=./cgi-bin --exclude=./__MACOSX --exclude=./php.ini --exclude=./.user.ini --exclude='*.zip' --exclude='*.sql' --exclude='*.sql.gz' --exclude='*.tar.gz' \
+            --exclude=./.well-known --exclude=./cgi-bin --exclude=./__MACOSX --exclude=./public/receipts --exclude=./php.ini --exclude=./.user.ini --exclude='*.zip' --exclude='*.sql' --exclude='*.sql.gz' --exclude='*.tar.gz' \
             ." > sadeq-source.tar.gz
           ls -la sadeq-source.tar.gz
           tar -tzf sadeq-source.tar.gz > list.txt; wc -l list.txt
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sadeq-export
-          path: |
-            sadeq-source.tar.gz
-            meta.txt
-            list.txt
-          retention-days: 1
+      - name: Hand the export over on a temporary branch
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -Eeuo pipefail
+          mkdir out && tar -xzf sadeq-source.tar.gz -C out
+          cd out && git init -q -b export && git config user.name export-bot && git config user.email export-bot@users.noreply.github.com
+          git add -A && git commit -qm "sadeq.fida.af export"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" export:refs/heads/ops/sadeq-export-data

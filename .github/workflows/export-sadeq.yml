@@ -1,0 +1,81 @@
+name: Export sadeq.fida.af source (read only)
+
+# Lives only on the branch ops/sadeq-export. Reads the sadeq.fida.af folder and
+# uploads its source as a short-lived artifact. Changes nothing on the server.
+on:
+  push:
+    branches: [ops/sadeq-export]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+      PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+      PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+      PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    steps:
+      - name: Configure SSH
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n "${!v}" ]] || { echo "::error::Missing $v"; exit 1; }; done
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/k"; chmod 600 "$HOME/.ssh/k"
+          ok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" && { ok=1; break; }; sleep $((a*3)); done
+          [[ "$ok" -eq 1 ]]
+          cat > "$HOME/.ssh/config" <<CFG
+          Host prod
+            HostName $PROD_SSH_HOST
+            Port $PROD_SSH_PORT
+            User $PROD_SSH_USER
+            IdentityFile $HOME/.ssh/k
+            BatchMode yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+            ServerAliveInterval 30
+          CFG
+          chmod 600 "$HOME/.ssh/config"
+
+      - name: Locate and pack sadeq.fida.af
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          ssh prod 'bash -s' > meta.txt <<'REMOTE'
+          set -uo pipefail
+          docroot=$(uapi --output=json DomainInfo single_domain_data domain=sadeq.fida.af 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); echo $d["result"]["data"]["documentroot"]??"";')
+          echo "DOCROOT=$docroot"
+          real=$(readlink -f "$docroot" 2>/dev/null)
+          echo "REAL=$real"
+          root="$real"
+          # Laravel-style app: the document root is <app>/public
+          if [ "$(basename "$real")" = public ] && [ -f "$(dirname "$real")/artisan" -o -f "$(dirname "$real")/composer.json" ]; then root=$(dirname "$real"); fi
+          echo "ROOT=$root"
+          echo "--- top level"; ls -la "$root"
+          echo "--- size"; du -sh "$root" 2>/dev/null
+          [ -d "$root/.git" ] && { echo "--- git"; git -C "$root" remote -v; git -C "$root" log --oneline -3; }
+          REMOTE
+          cat meta.txt
+          root=$(grep '^ROOT=' meta.txt | cut -d= -f2-)
+          [[ -n "$root" && "$root" != / ]] || { echo "::error::sadeq.fida.af folder not found"; exit 1; }
+          ssh prod "cd $(printf %q "$root") && tar -czf - \
+            --exclude=./.git --exclude=./.env --exclude='./.env.*.bak' --exclude=./vendor --exclude=./node_modules \
+            --exclude=./storage/logs --exclude=./storage/framework/cache --exclude=./storage/framework/sessions \
+            --exclude=./storage/framework/views --exclude=./bootstrap/cache/*.php --exclude='error_log' --exclude='*/error_log' \
+            --exclude=./.well-known --exclude=./cgi-bin --exclude='*.zip' --exclude='*.sql' --exclude='*.sql.gz' --exclude='*.tar.gz' \
+            ." > sadeq-source.tar.gz
+          ls -la sadeq-source.tar.gz
+          tar -tzf sadeq-source.tar.gz | head -200
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sadeq-export
+          path: |
+            sadeq-source.tar.gz
+            meta.txt
+          retention-days: 1

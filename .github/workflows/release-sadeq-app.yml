@@ -1,0 +1,120 @@
+name: Release the sadeq Android app
+
+on:
+  push:
+    branches: [deploy/sadeq-app]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-sadeq-app
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+      PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+      PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+      PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: ops
+      - name: Get sadeq
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          source ops/app.env
+          git clone -q --depth 50 https://github.com/fidatech/sadeq.git sadeq
+          git -C sadeq checkout -q "$SADEQ_REF"
+          echo "commit: $(git -C sadeq rev-parse --short HEAD)"
+          echo "VERSION=1.0.${{ github.run_number }}" >> "$GITHUB_ENV"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.27.4
+          channel: stable
+          cache: true
+      - name: Build
+        working-directory: sadeq/mobile
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          bash tool/prepare_android.sh
+          flutter pub get
+          dart run flutter_launcher_icons
+          flutter test test/format_test.dart
+          flutter build apk --release --build-number=${{ github.run_number }} --build-name="$VERSION" --dart-define=APP_VERSION="$VERSION"
+
+      - name: Configure SSH
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n "${!v}" ]] || { echo "::error::Missing $v"; exit 1; }; done
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/k"; chmod 600 "$HOME/.ssh/k"
+          ok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" && { ok=1; break; }; sleep $((a*3)); done
+          [[ "$ok" -eq 1 ]]
+          cat > "$HOME/.ssh/config" <<CFG
+          Host prod
+            HostName $PROD_SSH_HOST
+            Port $PROD_SSH_PORT
+            User $PROD_SSH_USER
+            IdentityFile $HOME/.ssh/k
+            BatchMode yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+          CFG
+          chmod 600 "$HOME/.ssh/config"
+
+      - name: Sign with the key kept on the server
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          umask 077
+          mkdir -p key
+          if ssh prod 'test -f "$HOME/keys/sadeq-app/release.jks" && test -f "$HOME/keys/sadeq-app/password"'; then
+            scp -q prod:keys/sadeq-app/release.jks prod:keys/sadeq-app/password key/
+            echo "using the key from the server"
+          else
+            # first release: make the key and keep it on the server only
+            openssl rand -hex 24 > key/password
+            keytool -genkeypair -keystore key/release.jks -storepass "$(cat key/password)" -keypass "$(cat key/password)" \
+              -alias sadeq -keyalg RSA -keysize 4096 -validity 36500 \
+              -dname "CN=Sadeq Zadran Electric Company, O=Fida Technologies, L=Khost, C=AF" >/dev/null
+            ssh prod 'umask 077; mkdir -p "$HOME/keys/sadeq-app"'
+            scp -q key/release.jks key/password prod:keys/sadeq-app/
+            ssh prod 'chmod 700 "$HOME/keys" "$HOME/keys/sadeq-app"; chmod 600 "$HOME"/keys/sadeq-app/*'
+            echo "made a new signing key; it is kept on the server in ~/keys/sadeq-app"
+          fi
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$tools/apksigner" sign --ks key/release.jks --ks-key-alias sadeq --ks-pass file:key/password --key-pass file:key/password \
+            --out sadeq.apk sadeq/mobile/build/app/outputs/flutter-apk/app-release.apk
+          "$tools/apksigner" verify --print-certs sadeq.apk | head -3
+          rm -rf key
+          ls -la sadeq.apk
+
+      - name: Put it on sadeq.fida.af
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          printf '{"version":"%s","build":%s,"size":%s,"sha256":"%s"}\n' "$VERSION" "${{ github.run_number }}" "$(stat -c %s sadeq.apk)" "$(sha256sum sadeq.apk | cut -d' ' -f1)" > sadeq-app.json
+          ssh prod 'mkdir -p "$HOME/sadeq.fida.af/public/downloads"'
+          scp -q sadeq.apk prod:sadeq.fida.af/public/downloads/.sadeq.apk.new
+          scp -q sadeq-app.json prod:sadeq.fida.af/public/downloads/sadeq-app.json
+          # swap in one step, so a download never gets half a file
+          ssh prod 'cd "$HOME/sadeq.fida.af/public/downloads" && chmod 644 .sadeq.apk.new sadeq-app.json && mv -f .sadeq.apk.new sadeq.apk'
+          sleep 2
+          code=$(curl -sS -o /dev/null -w '%{http_code} %{size_download} %{content_type}' https://sadeq.fida.af/downloads/sadeq.apk)
+          echo "download: $code"
+          [ "${code%% *}" = 200 ]
+          curl -sS https://sadeq.fida.af/login | grep -q 'downloads/sadeq.apk' && echo "the sign-in page shows the download button" || echo "::warning::the sign-in page does not show the button yet (is the website deploy live?)"

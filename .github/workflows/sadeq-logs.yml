@@ -37,5 +37,5 @@ jobs:
           echo "== api_ops"; php -r '$e=parse_ini_file(".env",false,INI_SCANNER_RAW); $p=new PDO("mysql:host=".($e["DB_HOST"]??"localhost").";dbname=".$e["DB_DATABASE"],$e["DB_USERNAME"],trim($e["DB_PASSWORD"]??"","\"")); foreach($p->query("SELECT id,method,path,status,LEFT(response,300) FROM api_ops ORDER BY id DESC LIMIT 15") as $r) echo implode(" | ",array_slice($r,0,5)),"\n";' 2>&1
           REMOTE
           gzip -9 out.txt
-          openssl cms -encrypt -binary -aes256 -in out.txt.gz -outform DER recipient.crt | base64 -w 0 > enc.b64
+          openssl cms -encrypt -binary -aes256 -in out.txt.gz -outform DER recipient.crt | base64 -w 0 | tr '0-9' ',;:<>?[]{}' > enc.b64
           echo "BEGIN-ENCRYPTED"; fold -w 4000 enc.b64; echo; echo "END-ENCRYPTED"

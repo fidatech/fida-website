@@ -51,6 +51,7 @@ class WebsiteSettings
             'website.email' => $form['email'],
             'website.phone' => $form['phone'],
             'website.whatsapp' => $form['whatsapp'],
+            'website.whatsapp_display' => self::displayNumber($form['whatsapp']),
             'website.address.line' => $form['address_line'],
             'website.address.city' => $form['city'],
             'website.address.country' => $form['country'],
@@ -190,6 +191,14 @@ class WebsiteSettings
         }
 
         return mb_substr($value, 0, $limit);
+    }
+
+    /** Formats a digits-only international number for display: 12312934215 -> +12312934215. */
+    public static function displayNumber(string $digits): string
+    {
+        $digits = preg_replace('/\D+/', '', $digits);
+
+        return $digits !== '' ? '+'.$digits : '';
     }
 
     private function digits(mixed $value, mixed $fallback): string

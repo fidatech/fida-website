@@ -10,7 +10,7 @@
         @endif
     </div>
     <ul class="mx-cta-contact">
-        <li><a href="https://wa.me/{{ config('website.whatsapp') }}" rel="noopener" dir="ltr" data-track-event="contact_click" data-track-label="whatsapp">WhatsApp {{ config('website.phone') }}</a></li>
+        <li><a href="https://wa.me/{{ config('website.whatsapp') }}" rel="noopener" dir="ltr" data-track-event="contact_click" data-track-label="whatsapp">WhatsApp {{ config('website.whatsapp_display') }}</a></li>
         <li><a href="mailto:{{ config('website.email') }}" data-track-event="contact_click" data-track-label="email">{{ config('website.email') }}</a></li>
     </ul>
 </aside>

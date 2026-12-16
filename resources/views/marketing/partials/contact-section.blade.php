@@ -10,7 +10,7 @@
             @endif
             <div class="contact-direct">
                 <a href="mailto:{{ config('website.email') }}" data-track-event="contact_click" data-track-label="email"><span>EMAIL</span>{{ config('website.email') }}</a>
-                <a href="https://wa.me/{{ config('website.whatsapp') }}" rel="noopener" dir="ltr" data-track-event="contact_click" data-track-label="whatsapp"><span>WHATSAPP</span>{{ config('website.phone') }}</a>
+                <a href="https://wa.me/{{ config('website.whatsapp') }}" rel="noopener" dir="ltr" data-track-event="contact_click" data-track-label="whatsapp"><span>WHATSAPP</span>{{ config('website.whatsapp_display') }}</a>
                 <div><span>LOCATION</span>@if(config('website.address.line')){{ config('website.address.line') }} · @endif{{ config('website.address.city') }}, {{ config('website.address.country') }}</div>
             </div>
             @if(isset($page) && $page instanceof \App\Models\ContentPage && $page->slug === 'contact' && config('website.map_embed_url'))

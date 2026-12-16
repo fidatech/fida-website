@@ -12,7 +12,8 @@ return [
     'email' => env('WEBSITE_EMAIL', 'info@fida.af'),
     'procurement_email' => env('WEBSITE_PROCUREMENT_EMAIL', env('WEBSITE_EMAIL', 'info@fida.af')),
     'phone' => env('WEBSITE_PHONE', '+93784006200'),
-    'whatsapp' => env('WEBSITE_WHATSAPP', '93784006200'),
+    'whatsapp' => env('WEBSITE_WHATSAPP', '12312934215'),
+    'whatsapp_display' => '+12312934215',
     'official_profiles' => [
         'linkedin' => 'https://www.linkedin.com/company/fida-technologies-afghanistan',
         'facebook' => 'https://www.facebook.com/FidaTechnologiesAfghanistan',

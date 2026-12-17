@@ -40,7 +40,13 @@ DB::transaction(function () use ($cols, $from, $to) {
     $code = $a['code'];
     DB::table('accounts')->where('id', $from)->update(['code' => $code.'-merged']);
     $a['id'] = $to;
-    $a['code'] = $code;
+    // the main cash account as it was made at the start
+    $a['code'] = DB::table('accounts')->where('code', 'CASH100')->exists() ? $code : 'CASH100';
+    $a['name'] = 'Main Cash';
+    $a['account_sub_category_id'] = 5;
+    $a['is_safe'] = 1;
+    $a['is_active'] = 1;
+    if (array_key_exists('bi_icon', $a)) $a['bi_icon'] = 'bi-cash';
     if (array_key_exists('uuid', $a)) $a['uuid'] = null;
     $a['updated_at'] = now();
     DB::table('accounts')->insert($a);

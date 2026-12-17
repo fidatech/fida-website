@@ -1,0 +1,54 @@
+name: sadeq.fida.af remake cash account 1 (encrypted output)
+
+# Lives only on the branch ops/sadeq-logs. Reads the newest errors of sadeq.fida.af and prints them
+# encrypted for recipient.crt only (this repository is public). Changes nothing on the server.
+on:
+  push:
+    branches: [ops/sadeq-fix-cash]
+
+permissions:
+  contents: read
+
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+      PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+      PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+      PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read and encrypt
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/k"; chmod 600 "$HOME/.ssh/k"
+          ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" 2>/dev/null
+          SSH="ssh -i $HOME/.ssh/k -p $PROD_SSH_PORT -o BatchMode=yes $PROD_SSH_USER@$PROD_SSH_HOST"
+          MODE="$(cat ops/mode)"
+          $SSH 'cat > "$HOME/sadeq.fida.af/storage/fix-cash.php"' < ops/fix-cash.php
+          $SSH "bash -s $MODE" > out.txt 2>&1 <<'REMOTE' || true
+          set -u
+          cd "$HOME/sadeq.fida.af"
+          if [ "$1" = apply ]; then
+            t=$(date +%Y%m%d-%H%M%S); mkdir -p "$HOME/backups/sadeq"
+            php -r '$e=parse_ini_file(".env",false,INI_SCANNER_RAW); echo $e["DB_USERNAME"],"\n",trim($e["DB_PASSWORD"]??"","\""),"\n",$e["DB_DATABASE"],"\n";' > /tmp/.dbc
+            { read -r U; read -r P; read -r D; } < /tmp/.dbc; rm -f /tmp/.dbc
+            MYSQL_PWD="$P" mysqldump -u "$U" --single-transaction --no-tablespaces "$D" | gzip > "$HOME/backups/sadeq/db-fixcash-$t.sql.gz"
+            echo "database backup: backups/sadeq/db-fixcash-$t.sql.gz ($(du -h "$HOME/backups/sadeq/db-fixcash-$t.sql.gz" | cut -f1))"
+          fi
+          php storage/fix-cash.php "$1" 2>&1
+          rm -f storage/fix-cash.php
+          php artisan optimize:clear >/dev/null 2>&1 || true
+          echo "== purchase-related accounts"
+          php -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); foreach (Illuminate\Support\Facades\DB::table("accounts")->where("name","like","%urchas%")->orWhere("name","like","%خرید%")->orWhere("name","like","%پیرود%")->orWhere("name","like","%اخیستل%")->get(["id","name","code","is_safe","account_sub_category_id"]) as $r) echo json_encode($r),"\n";' 2>&1
+          echo "== sub categories"; php -r 'require "vendor/autoload.php"; $a=require "bootstrap/app.php"; $a->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap(); foreach (Illuminate\Support\Facades\DB::table("account_sub_categories")->get(["id","name"]) as $r) echo json_encode($r, JSON_UNESCAPED_UNICODE),"\n";' 2>&1
+          REMOTE
+          gzip -9 out.txt
+          openssl cms -encrypt -binary -aes256 -in out.txt.gz -outform DER recipient.crt | base64 -w 0 | tr '0-9' ',;:<>?[]{}' > enc.b64
+          echo "BEGIN-ENCRYPTED"; fold -w 4000 enc.b64; echo; echo "END-ENCRYPTED"

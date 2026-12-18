@@ -12,6 +12,8 @@ class RetireErpNextPageTest extends TestCase
 
     public function test_erpnext_page_is_retired_and_redirected_to_fida_erp_page(): void
     {
+        $this->withoutVite();
+
         foreach (['erpnext-afghanistan', 'enterprise-software-afghanistan'] as $slug) {
             ContentPage::query()->create([
                 'slug' => $slug,

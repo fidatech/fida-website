@@ -17,16 +17,23 @@
             <div class="corp-product-window">
                 <div class="corp-window-toolbar" aria-hidden="true">
                     <span class="corp-window-dots"><i></i><i></i><i></i></span>
-                    <span>ERPNext · {{ config('website.name') }}</span>
-                    <span class="corp-window-live">ERP</span>
+                    <span>{{ config('website.name') }} · {{ __('website.nav.products') }}</span>
+                    <span class="corp-window-live">LIVE</span>
                 </div>
-                <img src="https://frappe.io/files/image6f308b.png"
-                     alt="ERPNext business dashboard example from the official Frappe website"
-                     loading="eager" fetchpriority="high" width="1000" height="625">
+                <ul class="corp-suite-list">
+                    @foreach($products as $product)
+                        <li>
+                            <a href="{{ \App\Support\LocalizedUrl::path($product['url']) }}" data-track-event="product_view" data-track-label="hero_{{ $product['key'] }}">
+                                <span class="corp-product-symbol" style="--product-accent: {{ $product['accent'] }}">{{ strtoupper(mb_substr($product['key'], 0, 1)) }}</span>
+                                <span class="corp-suite-copy"><strong>{{ __("website.products.{$product['key']}.name") }}</strong><small>{{ __("website.products.{$product['key']}.description") }}</small></span>
+                                <span class="corp-suite-tag">{{ $product['status'] }}</span>
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
             </div>
             <figcaption>
-                <span>{{ __('website.editorial.showcase_note') }}</span>
-                <a href="{{ \App\Support\LocalizedUrl::path('/erpnext-afghanistan') }}">ERPNext ↗</a>
+                <a href="{{ \App\Support\LocalizedUrl::path('/products') }}">{{ __('website.nav.all_products') }} ↗</a>
             </figcaption>
         </figure>
     </div>
@@ -41,17 +48,7 @@
 </section>
 
 <section class="corp-editorial-story">
-    <div class="container corp-editorial-grid">
-        <div class="corp-editorial-visual">
-            <div class="corp-editorial-visual-head">
-                <span>ERPNext / {{ __('website.nav.products') }}</span>
-                <span aria-hidden="true">↗</span>
-            </div>
-            <img src="https://frappe.io/files/sales.png"
-                 loading="lazy" width="1000" height="507"
-                 alt="ERPNext sales dashboard example showing sales orders and operational metrics">
-            <small>{{ __('website.editorial.showcase_note') }}</small>
-        </div>
+    <div class="container corp-editorial-grid corp-editorial-grid--single">
         <div class="corp-editorial-narrative">
             <p class="corp-eyebrow">{{ __('website.sections.process_eyebrow') }}</p>
             <h2>{{ __('website.sections.process_title') }}</h2>
@@ -104,10 +101,6 @@
                 </article>
             @endforeach
         </div>
-        <aside class="corp-erpnext-banner">
-            <div><p class="corp-eyebrow">ERPNext · Afghanistan</p><h3>{{ __('website.solutions.erp.title') }}</h3><p>{{ __('website.sections.solutions_description') }}</p></div>
-            <a class="corp-button corp-button-primary" href="{{ \App\Support\LocalizedUrl::path('/erpnext-afghanistan') }}">ERPNext ↗</a>
-        </aside>
     </div>
 </section>
 

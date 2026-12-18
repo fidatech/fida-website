@@ -66,7 +66,7 @@ final class ModernIcons
      * Keywords matched against a page slug, first match wins.
      */
     private const SLUG_ICONS = [
-        'erpnext' => 'layers', 'erp-implementation' => 'layers', 'erp-systems' => 'layers', 'enterprise-software' => 'layers',
+        'erp-implementation' => 'layers', 'erp-systems' => 'layers', 'enterprise-software' => 'layers',
         'accounting' => 'calculator', 'financial-management' => 'coins', 'hrmis' => 'users', 'custom-software' => 'code',
         'mobile-app' => 'phone', 'pos-software' => 'receipt', 'ai-automation' => 'sparkles', 'document-management' => 'file',
         'business-intelligence' => 'chart', 'crm' => 'chat', 'procurement' => 'box', 'project-management' => 'kanban',

@@ -92,7 +92,6 @@
                 </div>
                 <div class="corp-footer-column">
                     <h3>{{ $footerText['solutions'] }}</h3>
-                    <a href="{{ \App\Support\LocalizedUrl::path('/erpnext-afghanistan') }}">ERPNext</a>
                     <a href="{{ \App\Support\LocalizedUrl::path('/enterprise-software-afghanistan') }}">{{ __('website.solutions.erp.title') }}</a>
                     <a href="{{ \App\Support\LocalizedUrl::path('/custom-software-development-afghanistan') }}">{{ $footerText['custom'] }}</a>
                     <a href="{{ \App\Support\LocalizedUrl::path('/web-digital-platforms-afghanistan') }}">{{ __('website.solutions.web.title') }}</a>

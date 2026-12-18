@@ -2969,38 +2969,6 @@ html[dir="rtl"] .mx-page-hero h1 {
     font-size: 0.9375rem;
 }
 
-/* ERPNext landing: same layout, exact logo colors and pill buttons. */
-.site-template-modern .erp-landing {
-    --erp-navy: #173244;
-    --erp-ink: #0f2130;
-    --erp-orange: #ff7312;
-    --erp-orange-deep: #c2410c;
-    --erp-ivory: #fffaf6;
-    background: transparent;
-    font-family: var(--mx-font);
-}
-
-.site-template-modern .erp-landing .erp-hero {
-    background: transparent;
-    border-bottom: 0;
-}
-
-.site-template-modern .erp-landing .erp-button {
-    border-radius: 999px;
-}
-
-.site-template-modern .erp-landing .erp-plan,
-.site-template-modern .erp-landing .erp-tile,
-.site-template-modern .erp-landing .erp-faq,
-.site-template-modern .erp-landing .erp-gallery figure {
-    border-radius: var(--mx-radius);
-}
-
-.site-template-modern .erp-landing .erp-training {
-    border-radius: var(--mx-radius);
-    background: var(--mx-gradient-navy);
-}
-
 /* Inner pages: responsive */
 
 @media (max-width: 1000px) {

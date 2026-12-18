@@ -51,7 +51,6 @@ return [
         ],
     ],
     'editorial' => [
-        'showcase_note' => 'Official ERPNext example · Frappe. Not Fida customer data.',
         'process_intro' => 'We start with your actual workflow, not a generic list of features. Each system is configured, tested and introduced to the people who will use it.',
         'steps' => [
             ['title' => 'Understand the workflow', 'description' => 'Review teams, approvals, reports and operational requirements before defining scope.'],

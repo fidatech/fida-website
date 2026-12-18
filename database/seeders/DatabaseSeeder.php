@@ -24,6 +24,5 @@ class DatabaseSeeder extends Seeder
         $this->call(SearchAuthorityContentWaveSeeder::class);
         $this->call(AfghanIndustryOpportunitySeeder::class);
         $this->call(GovernmentNgoCapabilitySeeder::class);
-        $this->call(ErpNextAfghanistanSeeder::class);
     }
 }

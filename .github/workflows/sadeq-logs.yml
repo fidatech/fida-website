@@ -34,14 +34,11 @@ jobs:
           echo "== newest errors"; grep -n "local.ERROR\|production.ERROR" storage/logs/laravel*.log 2>/dev/null | tail -60 | cut -c1-1500
           echo "== last error in full"; f=$(ls -t storage/logs/laravel*.log | head -1); n=$(grep -n "\.ERROR" "$f" | tail -1 | cut -d: -f1); [ -n "$n" ] && sed -n "${n},$((n+45))p" "$f" | cut -c1-600
           q() { php -r '$e=parse_ini_file(".env",false,INI_SCANNER_RAW); $p=new PDO("mysql:host=".($e["DB_HOST"]??"localhost").";dbname=".$e["DB_DATABASE"],$e["DB_USERNAME"],trim($e["DB_PASSWORD"]??"","\"")); foreach($p->query($argv[1], PDO::FETCH_NUM) as $r) echo implode(" | ",$r),"\n";' "$1" 2>&1; }
-          echo "== currencies"; q "SELECT id,code,exchange_rate,is_default,is_active FROM currencies"
-          echo "== projects"; q "SELECT id,currency_id,contract_amount,total_expenses,total_profit,status FROM projects"
-          echo "== project expenses by currency"; q "SELECT project_id,currency_id,expense_type,COUNT(*),SUM(amount) FROM expenses WHERE project_id IS NOT NULL GROUP BY project_id,currency_id,expense_type"
-          echo "== project payments by currency"; q "SELECT project_id,currency_id,COUNT(*),SUM(amount) FROM project_payments GROUP BY project_id,currency_id"
-          echo "== project materials"; q "SHOW COLUMNS FROM project_materials"
-          echo "== project materials sums"; q "SELECT * FROM project_materials ORDER BY id DESC LIMIT 5"
-          echo "== access log api"; tail -n 400 "$HOME/access-logs/sadeq.fida.af-ssl_log" 2>/dev/null | grep "/api/" | awk '{print $9, $7}' | sort | uniq -c | sort -rn | head -20; ls "$HOME/access-logs" 2>/dev/null | head
-          echo "== api_ops"; q "SELECT id,method,path,status,LEFT(response,300) FROM api_ops ORDER BY id DESC LIMIT 15"
+          echo "== tx by module"; q "SELECT COALESCE(table_name,'NULL'),COUNT(*),COUNT(DISTINCT table_row_id),SUM(table_row_id IS NULL) FROM transactions GROUP BY table_name"
+          echo "== group sizes"; q "SELECT table_name,c,COUNT(*) FROM (SELECT table_name,table_row_id,COUNT(*) c FROM transactions GROUP BY table_name,table_row_id) x GROUP BY table_name,c"
+          echo "== groups with mixed currency or unbalanced"; q "SELECT table_name,table_row_id,COUNT(*),COUNT(DISTINCT currency_id),SUM(CASE WHEN transaction_type='debit' THEN amount ELSE -amount END) FROM transactions GROUP BY table_name,table_row_id HAVING COUNT(DISTINCT currency_id)>1 OR ABS(SUM(CASE WHEN transaction_type='debit' THEN amount ELSE -amount END))>0.01 LIMIT 40"
+          echo "== sample"; q "SELECT id,table_name,table_row_id,account_id,currency_id,amount,transaction_type,is_cash,is_visible,LEFT(note,60),created_at FROM transactions ORDER BY id DESC LIMIT 40"
+          echo "== tx columns"; q "SHOW COLUMNS FROM transactions"
           REMOTE
           gzip -9 out.txt
           openssl cms -encrypt -binary -aes256 -in out.txt.gz -outform DER recipient.crt | base64 -w 0 | tr '0-9' ',;:<>?[]{}' > enc.b64

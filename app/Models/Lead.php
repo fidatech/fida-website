@@ -22,6 +22,10 @@ class Lead extends Model
         'utm_medium',
         'utm_campaign',
         'status',
+        'ip_address',
+        'user_agent',
+        'spam_score',
+        'spam_reasons',
         'assigned_to',
         'contacted_at',
     ];
@@ -30,6 +34,7 @@ class Lead extends Model
     {
         return [
             'contacted_at' => 'datetime',
+            'spam_reasons' => 'array',
         ];
     }
 

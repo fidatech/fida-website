@@ -360,3 +360,12 @@ if (analyticsConfig?.tagManagerId || analyticsConfig?.measurementId) {
         consentBanner.hidden = true;
     });
 }
+
+// Spam check: record how long a lead form was open before it was sent. Bots usually send
+// within a second of loading the page, or never run this script at all.
+const formOpenedAt = performance.now();
+document.querySelectorAll('[data-form-elapsed]').forEach((field) => {
+    field.form?.addEventListener('submit', () => {
+        field.value = String(Math.round(performance.now() - formOpenedAt));
+    });
+});

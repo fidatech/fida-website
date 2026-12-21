@@ -28,7 +28,10 @@ class StoreLeadRequest extends FormRequest
             'utm_source' => ['nullable', 'string', 'max:100'],
             'utm_medium' => ['nullable', 'string', 'max:100'],
             'utm_campaign' => ['nullable', 'string', 'max:150'],
-            'website' => ['prohibited'],
+            // Honeypot: hidden from people, so anything in it means a bot. Checked in the controller.
+            'website' => ['nullable', 'string', 'max:2048'],
+            // Milliseconds the form was open, filled in by the page script.
+            'form_elapsed' => ['nullable', 'integer', 'min:0'],
         ];
     }
 }

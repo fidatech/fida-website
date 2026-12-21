@@ -36,6 +36,7 @@
             <input type="hidden" name="utm_medium" value="{{ request('utm_medium') }}">
             <input type="hidden" name="utm_campaign" value="{{ request('utm_campaign') }}">
             <div class="honeypot" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+            <input type="hidden" name="form_elapsed" value="" data-form-elapsed>
 
             <div class="form-console"><span class="live-dot"></span><b>PROJECT INTAKE</b><small>SECURE CHANNEL / 256-BIT</small></div>
             @if(session('lead_success'))<div class="form-success" role="status" data-conversion="generate_lead">{{ session('lead_success') }}</div>@endif

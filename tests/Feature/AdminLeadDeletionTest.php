@@ -24,7 +24,7 @@ class AdminLeadDeletionTest extends TestCase
         $lead = $this->createLead();
 
         $this->actingAs($admin)
-            ->get(route('admin.leads.index'))
+            ->get(route('admin.leads.index', ['status' => 'spam']))
             ->assertOk()
             ->assertSee('aria-label="Delete lead"', false)
             ->assertSee(route('admin.leads.destroy', $lead), false);
@@ -43,7 +43,7 @@ class AdminLeadDeletionTest extends TestCase
         $lead = $this->createLead();
 
         $this->actingAs($sales)
-            ->get(route('admin.leads.index'))
+            ->get(route('admin.leads.index', ['status' => 'spam']))
             ->assertOk()
             ->assertDontSee('aria-label="Delete lead"', false);
 

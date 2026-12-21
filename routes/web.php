@@ -146,6 +146,12 @@ Route::prefix('admin')->name('admin.')->group(function (): void {
             ->parameters(['redirects' => 'pageRedirect'])
             ->middleware('capability:content.manage');
 
+        Route::post('leads/bulk', [AdminLeadController::class, 'bulk'])
+            ->middleware('capability:leads.manage')->name('leads.bulk');
+        Route::delete('leads/spam', [AdminLeadController::class, 'emptySpam'])
+            ->middleware('capability:leads.manage')->name('leads.empty-spam');
+        Route::delete('lead-blocks/{block}', [AdminLeadController::class, 'unblock'])
+            ->middleware('capability:leads.manage')->name('lead-blocks.destroy');
         Route::resource('leads', AdminLeadController::class)
             ->only(['index', 'show', 'update', 'destroy'])
             ->middleware('capability:leads.manage');

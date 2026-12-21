@@ -475,3 +475,67 @@ if (!bootRichEditors()) {
         }
     });
 })();
+
+// Lead pipeline: open an enquiry in a modal, and select several for bulk actions.
+const leadDialog = document.querySelector('[data-lead-dialog]');
+const leadDialogBody = document.querySelector('[data-lead-dialog-body]');
+
+const openLead = async (url) => {
+    if (!leadDialog || typeof leadDialog.showModal !== 'function') {
+        window.location.href = url.replace(/([?&])modal=1&?/, '$1');
+        return;
+    }
+
+    leadDialogBody.innerHTML = '<p class="lead-dialog-loading">Loading…</p>';
+    leadDialog.showModal();
+
+    try {
+        const response = await fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' }, credentials: 'same-origin' });
+        if (!response.ok) throw new Error(String(response.status));
+        leadDialogBody.innerHTML = await response.text();
+    } catch {
+        leadDialogBody.innerHTML = '<p class="lead-dialog-loading">This enquiry could not be loaded. It may have been deleted. Refresh the page and try again.</p>';
+    }
+};
+
+document.querySelectorAll('tr[data-lead-open]').forEach((row) => {
+    row.addEventListener('click', (event) => {
+        if (event.target.closest('input, button, form, label, .lead-row-actions')) return;
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        openLead(row.dataset.leadOpen);
+    });
+});
+
+leadDialog?.addEventListener('click', (event) => {
+    if (event.target === leadDialog || event.target.closest('[data-lead-dialog-close]')) leadDialog.close();
+});
+
+const bulkForm = document.querySelector('[data-lead-bulk]');
+const selectAll = document.querySelector('[data-lead-select-all]');
+const rowChecks = [...document.querySelectorAll('[data-lead-select]')];
+
+const syncBulk = () => {
+    const selected = rowChecks.filter((box) => box.checked).length;
+    bulkForm?.querySelectorAll('button[name="action"]').forEach((button) => { button.disabled = selected === 0; });
+    const label = bulkForm?.querySelector('[data-lead-bulk-count]');
+    if (label) label.textContent = selected ? `${selected} selected` : 'Select enquiries to act on several at once';
+    rowChecks.forEach((box) => box.closest('tr')?.classList.toggle('is-selected', box.checked));
+    if (selectAll) {
+        selectAll.checked = selected > 0 && selected === rowChecks.length;
+        selectAll.indeterminate = selected > 0 && selected < rowChecks.length;
+    }
+};
+
+selectAll?.addEventListener('change', () => {
+    rowChecks.forEach((box) => { box.checked = selectAll.checked; });
+    syncBulk();
+});
+rowChecks.forEach((box) => box.addEventListener('change', syncBulk));
+
+bulkForm?.addEventListener('submit', (event) => {
+    const message = event.submitter?.dataset.confirm;
+    if (message && !window.confirm(message)) event.preventDefault();
+});
+
+syncBulk();

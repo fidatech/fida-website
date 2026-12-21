@@ -1691,7 +1691,7 @@ class MarketingWebsiteTest extends TestCase
             'project_type' => 'website',
             'message' => 'This message is deliberately long enough to pass validation.',
             'website' => 'https://spam.example.com',
-        ])->assertSessionHasErrors('website');
+        ])->assertSessionHasNoErrors()->assertSessionHas('lead_success');
 
         $this->assertDatabaseCount('leads', 0);
     }

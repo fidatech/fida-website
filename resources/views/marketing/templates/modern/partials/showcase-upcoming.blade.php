@@ -12,7 +12,7 @@
                 <ul class="sc-points">
                     @foreach(__("{$t}.points") as $point)<li>{{ $point }}</li>@endforeach
                 </ul>
-                <a class="mx-button mx-button-light" href="{{ LocalizedUrl::path('/contact') }}?request=erp&interest={{ $upcoming['key'] }}#contact" data-track-event="cta_click" data-track-label="upcoming_{{ $upcoming['key'] }}">{{ __("{$t}.cta") }}</a>
+                <a class="mx-button mx-button-light" href="{{ LocalizedUrl::path('/contact') }}?request=erp&interest={{ Str::slug($upcoming['key'], '-') }}#contact" data-track-event="cta_click" data-track-label="upcoming_{{ $upcoming['key'] }}">{{ __("{$t}.cta") }}</a>
             </div>
             <figure class="sc-gallery" style="--sc-accent: #1d4ed8; {{ \App\Support\TopicArt::backdrop($upcoming['key']) }}">
                 <div class="sc-backdrop">
@@ -24,6 +24,20 @@
                 <figcaption>{{ __("{$t}.note") }}</figcaption>
             </figure>
         </div>
+        @if($planned = config('website.planned'))
+        <div class="sc-planned" id="planned">
+            <span class="sc-planned-icon" aria-hidden="true">{!! \App\Support\ModernIcons::svg('film', 28) !!}</span>
+            <div>
+                <p class="sc-planned-tag">{{ __('showcase.planned.tag') }}</p>
+                <h3>{{ __('showcase.planned.name') }}</h3>
+                <p>{{ __('showcase.planned.summary') }}</p>
+                <ul aria-label="{{ __('showcase.planned.uses_label') }}">
+                    @foreach($planned['uses'] as $use => $icon)<li>{!! \App\Support\ModernIcons::svg($icon, 18) !!}{{ __("showcase.planned.uses.{$use}") }}</li>@endforeach
+                </ul>
+            </div>
+            <a class="mx-button mx-button-light" href="{{ LocalizedUrl::path('/contact') }}?request=erp&interest={{ Str::slug($planned['key'], '-') }}#contact" data-track-event="cta_click" data-track-label="planned_{{ $planned['key'] }}">{{ __('showcase.planned.cta') }}</a>
+        </div>
+        @endif
     </div>
 </section>
 @endif

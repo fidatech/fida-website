@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Lead;
 use App\Support\ModernNav;
+use App\Support\Showcase;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
@@ -138,6 +139,14 @@ class ModernTemplateTest extends TestCase
         }
 
         $this->get('/')->assertSee('id="upcoming"', false)->assertSee('In development, not on sale yet');
+        // the contact form accepts only lower-case words joined by hyphens
+        preg_match_all('/interest=([^&#"]+)/', $this->get('/')->getContent(), $interests);
+        $this->assertContains('kaarvia-security', $interests[1]);
+        $this->assertContains('ai-video', $interests[1]);
+        foreach ($interests[1] as $interest) {
+            $this->assertMatchesRegularExpression('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', $interest);
+        }
+        $this->get('/')->assertSee('id="planned"', false)->assertSee('Development has not started yet')->assertSee('<bdi dir="ltr">'.Showcase::count().'</bdi>', false)->assertDontSee('40+');
         $this->get('/llms.txt')->assertSee('Kaarvia Security Enterprise: In development, not on sale yet.');
     }
 
@@ -200,7 +209,7 @@ class ModernTemplateTest extends TestCase
         $this->get('/fa')
             ->assertOk()
             ->assertSee('اتاق سرور، رک، برق و سردسازی')
-            ->assertSee('بیش از ۴۰ سیستم آماده')
+            ->assertSee(Showcase::count().' سیستم ساخت تیم ما')
             ->assertDontSee('Server rooms, racks, power and cooling');
     }
 }

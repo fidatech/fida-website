@@ -45,7 +45,7 @@ return [
         'secondary' => 'Browse products',
         'badge_tag' => 'New',
         'badge' => 'Fida Academy: courses for staff teams',
-        'secondary_count' => 'Browse 40+ products',
+        'secondary_count' => 'Browse our products',
         'illustration' => 'Product illustration with sample data',
         'status_title' => 'Infrastructure, live',
     ],

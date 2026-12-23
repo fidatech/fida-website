@@ -227,19 +227,6 @@ html[dir="rtl"] .site-template-modern :where(h1, h2, h3) {
     font-size: 1rem;
 }
 
-.mx-brand strong {
-    font-weight: 700;
-}
-
-.mx-brand span {
-    color: #4b5d6a;
-    font-weight: 500;
-}
-
-.mx-brand strong {
-    color: var(--mx-navy);
-}
-
 .mx-nav {
     display: flex;
     align-items: center;
@@ -1064,9 +1051,6 @@ a.mx-catalog-row:hover .mx-catalog-name {
         padding-inline: 10px;
     }
 
-    .mx-brand span {
-        font-size: 0.9375rem;
-    }
 .mx-actions-center .mx-button {
         flex: 1 1 100%;
     }
@@ -2121,16 +2105,6 @@ html[dir="rtl"] .mx-page-hero h1 {
 
 /* ---------- Mega-menu (2026-11) ---------- */
 
-/* English menu labels in small caps; Dari and Pashto have no letter case, so they keep their normal size. */
-.mx-nav > .mx-menu > summary:lang(en) {
-    gap: 5px;
-    padding-inline: 8px;
-    font-size: 0.78125rem;
-    font-weight: 600;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
-}
-
 .mx-header-bar {
     position: relative;
 }
@@ -2141,16 +2115,6 @@ html[dir="rtl"] .mx-page-hero h1 {
     font-size: 0.9375rem;
 }
 
-/* Between the compact breakpoint and full width, keep the brand to "Fida" so the menu fits on one line. */
-@media (min-width: 1181px) and (max-width: 1340px) {
-    .mx-brand span {
-        font-size: 0;
-    }
-
-    .mx-brand span strong {
-        font-size: 1rem;
-    }
-}
 
 .mx-mega-menu {
     position: static;
@@ -3027,3 +2991,24 @@ html[dir="rtl"] .mx-page-hero h1 {
 @media (min-width: 1101px) { .site-template-modern .mx-page-hero :is(h1, h1 + p) { max-width: min(740px, 55vw); } }
 @media (max-width: 1100px) { .mx-page-hero::after { display: none; } }
 @media (max-width: 1400px) { .mx-art-margins::before, .sc-feature::before, #what-we-do::before, #academy::before, .mx-section-soft::before, .mx-contact::before { display: none; } }
+
+/* Header: the logo and name stand apart from the menu, in a slightly larger bar. */
+.mx-header-bar { max-width: 1280px; min-height: 74px; padding: 9px 12px; padding-inline-start: 20px; border-radius: 24px; background: rgba(255, 255, 255, .92); }
+.mx-brand { gap: 12px; margin-inline-end: 8px; }
+.mx-brand-name { display: grid; line-height: 1; direction: ltr; text-align: left; }
+.mx-brand-name strong { color: var(--mx-navy); font-size: 1.625rem; font-weight: 800; letter-spacing: -.035em; }
+.mx-brand-name small { margin-top: 5px; color: var(--mx-link); font-size: .6875rem; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; }
+.mx-brand:focus-visible { outline: 3px solid var(--mx-orange); outline-offset: 4px; border-radius: 10px; }
+@media (min-width: 1181px) {
+    .mx-brand { padding-inline-end: 20px; border-inline-end: 1px solid #dfe5ea; }
+    .mx-nav > .mx-menu > summary { padding-inline: 11px; font-size: .9375rem; font-weight: 600; }
+    .mx-nav-tools > .mx-button { min-height: 48px; }
+}
+@media (min-width: 1181px) and (max-width: 1300px) {
+    .mx-brand-name small { display: none; }
+    .mx-nav > .mx-menu > summary { padding-inline: 7px; font-size: .875rem; }
+}
+@media (max-width: 620px) {
+    .mx-header-bar { min-height: 66px; padding-block: 7px; padding-inline: 14px 10px; }
+    .mx-brand-name strong { font-size: 1.4375rem; }
+}

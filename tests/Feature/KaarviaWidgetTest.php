@@ -17,7 +17,7 @@ class KaarviaWidgetTest extends TestCase
 
         foreach (['/', '/fa', '/ps', '/contact'] as $path) {
             $html = $this->get($path)->assertOk()->getContent();
-            $this->assertSame(1, substr_count($html, 'src="https://app.kaarvia.com/widget.js" data-key="IHcbVmsMGbONkCyDk1IbMaTMhYjGY9HH5Wrzmg01" data-position="right" data-offset="96" async'), $path);
+            $this->assertSame(1, substr_count($html, 'src="https://app.kaarvia.com/widget.js?v=20261223" data-key="IHcbVmsMGbONkCyDk1IbMaTMhYjGY9HH5Wrzmg01" data-position="right" data-offset="96" async'), $path);
         }
     }
 }

@@ -9,6 +9,19 @@
     $name = __("showcase.items.{$key}.name");
     $eager = $eager ?? false;
 @endphp
+@if($item['app'])
+<figure class="sc-gallery">
+    <ul class="sc-app-screens" aria-label="{{ __('showcase.screens') }}">
+        @foreach($shots as $shot)
+            <li>
+                <img src="{{ Showcase::image($item, $shot) }}" width="365" height="778" alt="{{ $name }}: {{ $label($shot) }}" loading="lazy" decoding="async">
+                <span aria-hidden="true">{{ $label($shot) }}</span>
+            </li>
+        @endforeach
+    </ul>
+    <figcaption>{{ __('showcase.store_note') }}</figcaption>
+</figure>
+@else
 <figure class="sc-gallery {{ $item['phone'] ? 'sc-gallery-phone' : '' }}" data-showcase-gallery>
     <div class="sc-stage">
         <div class="sc-frame">
@@ -36,3 +49,4 @@
     @endif
     <figcaption>{{ __('showcase.demo_note') }}</figcaption>
 </figure>
+@endif

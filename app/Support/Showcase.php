@@ -5,7 +5,8 @@ namespace App\Support;
 /**
  * The products with screens of the real systems (config website.showcase, texts in lang showcase.php).
  * Screens live in public/images/products/{folder}/{shot}.webp at 1440x900, with a {shot}-720.webp copy
- * for cards, and phone.webp (390x800) when the product has a phone view.
+ * for cards, and phone.webp (390x800) when the product has a phone view. A phone app ('app' => true)
+ * has phone screens only: {shot}.webp at 365x778.
  */
 class Showcase
 {
@@ -14,7 +15,7 @@ class Showcase
     {
         $items = [];
         foreach (config('website.showcase', []) as $key => $item) {
-            $items[$key] = $item + ['key' => $key, 'folder' => $item['folder'] ?? $key];
+            $items[$key] = $item + ['key' => $key, 'folder' => $item['folder'] ?? $key, 'app' => false];
         }
 
         return $items;

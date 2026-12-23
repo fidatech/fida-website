@@ -313,7 +313,8 @@ return [
         ['key' => 'transport', 'url' => '/products#product-transport', 'accent' => '#ea580c', 'status' => 'Logistics'],
         ['key' => 'kasib', 'url' => '/kasib-accounting-software', 'accent' => '#047857', 'status' => 'Accounting'],
         ['key' => 'duebook', 'url' => '/products#product-duebook', 'accent' => '#2563eb', 'status' => 'SaaS'],
-        ['key' => 'sadeq', 'url' => '/products#product-sadeq', 'accent' => '#1d4ed8', 'status' => 'ERP'],
+        ['key' => 'mamilat', 'url' => '/products#product-mamilat', 'accent' => '#1e3a8a', 'status' => 'Mobile'],
+        ['key' => 'solarx', 'url' => '/products#product-solarx', 'accent' => '#1d4ed8', 'status' => 'ERP'],
     ],
     // Screens of the real systems, captured from each running system with its demo data (public/images/products).
     // 'site' is the product's live address; 'page' is its page on this site, if it has one.
@@ -326,7 +327,9 @@ return [
         'transport' => ['site' => 'https://transport.fida.af', 'page' => null, 'shots' => ['containers', 'dashboard', 'costs', 'reports'], 'phone' => true, 'accent' => '#ea580c'],
         'kasib' => ['site' => 'https://kasib.af', 'page' => 'kasib-accounting-software', 'shots' => ['dashboard', 'roznamcha', 'exchange', 'pos'], 'phone' => true, 'accent' => '#047857'],
         'duebook' => ['site' => 'https://getduebook.com', 'page' => null, 'shots' => ['dashboard', 'dues', 'contracts'], 'phone' => true, 'accent' => '#2563eb'],
-        'sadeq' => ['site' => null, 'page' => null, 'shots' => ['dashboard'], 'phone' => true, 'accent' => '#1d4ed8'],
+        // A phone app: 'app' shows its screens as phones, and 'site' is its App Store page.
+        'mamilat' => ['site' => 'https://apps.apple.com/ye/app/mamilat/id6827678113', 'page' => null, 'shots' => ['overview', 'accounts', 'transactions', 'expenses'], 'phone' => false, 'app' => true, 'accent' => '#1e3a8a'],
+        'solarx' => ['site' => null, 'page' => null, 'shots' => ['dashboard'], 'phone' => true, 'accent' => '#1d4ed8'],
     ],
     // Smaller products with a page on this site but no screens yet.
     'more_products' => [

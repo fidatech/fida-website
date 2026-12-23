@@ -20,8 +20,8 @@
 <header class="mx-header">
     <div class="mx-header-bar">
         <a class="mx-brand" href="{{ LocalizedUrl::path('/') }}" aria-label="{{ config('website.name') }}">
-            @include('marketing.templates.modern.partials.logo', ['uid' => 'header', 'height' => 28])
-            <span><strong>{{ config('website.branding.name', 'Fida') }}</strong> Technologies</span>
+            @include('marketing.templates.modern.partials.logo', ['uid' => 'header', 'height' => 42])
+            <span class="mx-brand-name" lang="en"><strong>{{ config('website.branding.name', 'Fida') }}</strong><small>Technologies</small></span>
         </a>
 
         <input type="checkbox" id="mx-nav-toggle" class="mx-nav-toggle" aria-label="{{ __('modern.nav.menu') }}" aria-controls="mx-nav">

@@ -22,7 +22,7 @@
     --mx-gradient: linear-gradient(135deg, #ff961e, #ff7312 55%, #fb4008);
     --mx-gradient-navy: linear-gradient(165deg, #173244, #071823);
     /* Background art: line icons of our work (code, servers, networks), drawn for this site. */
-    --mx-tech: url("/images/patterns/tech.svg");
+    --mx-tech: url("/images/patterns/tech.svg?v=2");
 
     --mx-font: "Inter", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mx-wrap: 1180px;
@@ -55,9 +55,9 @@ body.site-template-modern {
 body.site-template-modern::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
+    inset: -40px 0 auto;
     z-index: 0;
-    height: 720px;
+    height: 760px;
     background: linear-gradient(180deg, #fff4ea 0%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
 }
@@ -225,19 +225,6 @@ html[dir="rtl"] .site-template-modern :where(h1, h2, h3) {
     margin-inline-end: 4px;
     color: var(--mx-navy);
     font-size: 1rem;
-}
-
-.mx-brand strong {
-    font-weight: 700;
-}
-
-.mx-brand span {
-    color: #4b5d6a;
-    font-weight: 500;
-}
-
-.mx-brand strong {
-    color: var(--mx-navy);
 }
 
 .mx-nav {
@@ -1064,9 +1051,6 @@ a.mx-catalog-row:hover .mx-catalog-name {
         padding-inline: 10px;
     }
 
-    .mx-brand span {
-        font-size: 0.9375rem;
-    }
 .mx-actions-center .mx-button {
         flex: 1 1 100%;
     }
@@ -2121,16 +2105,6 @@ html[dir="rtl"] .mx-page-hero h1 {
 
 /* ---------- Mega-menu (2026-11) ---------- */
 
-/* English menu labels in small caps; Dari and Pashto have no letter case, so they keep their normal size. */
-.mx-nav > .mx-menu > summary:lang(en) {
-    gap: 5px;
-    padding-inline: 8px;
-    font-size: 0.78125rem;
-    font-weight: 600;
-    letter-spacing: 0.045em;
-    text-transform: uppercase;
-}
-
 .mx-header-bar {
     position: relative;
 }
@@ -2141,16 +2115,6 @@ html[dir="rtl"] .mx-page-hero h1 {
     font-size: 0.9375rem;
 }
 
-/* Between the compact breakpoint and full width, keep the brand to "Fida" so the menu fits on one line. */
-@media (min-width: 1181px) and (max-width: 1340px) {
-    .mx-brand span {
-        font-size: 0;
-    }
-
-    .mx-brand span strong {
-        font-size: 1rem;
-    }
-}
 
 .mx-mega-menu {
     position: static;
@@ -2688,9 +2652,9 @@ html[dir="rtl"] .mx-page-hero h1 {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--mx-tech) center 0 / 304px 304px;
-    -webkit-mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, 0.5) calc((100% - var(--mx-wrap)) / 2 - 60px), transparent calc((100% - var(--mx-wrap)) / 2), transparent calc((100% + var(--mx-wrap)) / 2), rgba(0, 0, 0, 0.5) calc((100% + var(--mx-wrap)) / 2 + 60px), #000 100%);
-    mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, 0.5) calc((100% - var(--mx-wrap)) / 2 - 60px), transparent calc((100% - var(--mx-wrap)) / 2), transparent calc((100% + var(--mx-wrap)) / 2), rgba(0, 0, 0, 0.5) calc((100% + var(--mx-wrap)) / 2 + 60px), #000 100%);
+    /* One strip on each side, 20px outside the content, so no icon is ever cut by it. */
+    background: var(--mx-tech) calc(50% - 740px) 0 / 260px 480px repeat-y, var(--mx-tech) calc(50% + 740px) 0 / 260px 480px repeat-y;
+    opacity: .8;
     pointer-events: none;
 }
 
@@ -3021,8 +2985,30 @@ html[dir="rtl"] .mx-page-hero h1 {
 .mx-lang > summary { gap: 7px; }
 .mx-lang > summary svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Inner pages: the technology icons fade in beside the title, clear of the text. */
+/* Inner pages: a small circuit of our tools beside the title, clear of the text. */
 .mx-page-hero { position: relative; isolation: isolate; }
-.mx-page-hero::after { content: ""; position: absolute; top: -90px; bottom: 0; inset-inline-end: 0; z-index: -1; width: max(300px, calc(50% - 330px)); background: var(--mx-tech) 0 14px / 304px 304px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); pointer-events: none; }
-[dir=rtl] .mx-page-hero::after { -webkit-mask-image: linear-gradient(270deg, transparent, #000 60%); mask-image: linear-gradient(270deg, transparent, #000 60%); }
+.mx-page-hero::after { content: ""; position: absolute; top: 50%; inset-inline-end: max(12px, calc(50% - 700px)); z-index: -1; width: min(430px, 30vw); aspect-ratio: 560 / 430; transform: translateY(-50%); background: url("/images/patterns/tech-header.svg") center / contain no-repeat; pointer-events: none; }
+@media (min-width: 1101px) { .site-template-modern .mx-page-hero :is(h1, h1 + p) { max-width: min(740px, 55vw); } }
 @media (max-width: 1100px) { .mx-page-hero::after { display: none; } }
+@media (max-width: 1400px) { .mx-art-margins::before, .sc-feature::before, #what-we-do::before, #academy::before, .mx-section-soft::before, .mx-contact::before { display: none; } }
+
+/* Header: the logo and name stand apart from the menu, in a slightly larger bar. */
+.mx-header-bar { max-width: 1280px; min-height: 74px; padding: 9px 12px; padding-inline-start: 20px; border-radius: 24px; background: rgba(255, 255, 255, .92); }
+.mx-brand { gap: 12px; margin-inline-end: 8px; }
+.mx-brand-name { display: grid; line-height: 1; direction: ltr; text-align: left; }
+.mx-brand-name strong { color: var(--mx-navy); font-size: 1.625rem; font-weight: 800; letter-spacing: -.035em; }
+.mx-brand-name small { margin-top: 5px; color: var(--mx-link); font-size: .6875rem; font-weight: 700; letter-spacing: .115em; text-transform: uppercase; }
+.mx-brand:focus-visible { outline: 3px solid var(--mx-orange); outline-offset: 4px; border-radius: 10px; }
+@media (min-width: 1181px) {
+    .mx-brand { padding-inline-end: 20px; border-inline-end: 1px solid #dfe5ea; }
+    .mx-nav > .mx-menu > summary { padding-inline: 11px; font-size: .9375rem; font-weight: 600; }
+    .mx-nav-tools > .mx-button { min-height: 48px; }
+}
+@media (min-width: 1181px) and (max-width: 1300px) {
+    .mx-brand-name small { display: none; }
+    .mx-nav > .mx-menu > summary { padding-inline: 7px; font-size: .875rem; }
+}
+@media (max-width: 620px) {
+    .mx-header-bar { min-height: 66px; padding-block: 7px; padding-inline: 14px 10px; }
+    .mx-brand-name strong { font-size: 1.4375rem; }
+}

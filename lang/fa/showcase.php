@@ -21,6 +21,8 @@ return [
     'featured_chat' => 'دکمه گفتگوی این سایت یک ایجنت Kaarvia است.',
     'badge' => 'Kaarvia: ایجنت‌های هوش مصنوعی که برای کار شما کار می‌کنند',
 
+    'slides' => ['label' => 'سیستم‌های ما', 'previous' => 'سیستم قبلی', 'next' => 'سیستم بعدی', 'pause' => 'توقف نمایش'],
+
     'items' => [
         'kaarvia' => [
             'name' => 'Kaarvia',

@@ -39,7 +39,6 @@ return [
         'lead' => 'We build ERP, finance and industry systems, set up the networks and servers they run on, and train the people who use them. In English, Dari and Pashto.',
         'primary' => 'Request a proposal',
         'secondary' => 'Browse products',
-        'lattice' => 'Eight-point star lattice from Afghan tilework',
         'badge_tag' => 'New',
         'badge' => 'Fida Academy: courses for staff teams',
         'secondary_count' => 'Browse 40+ products',

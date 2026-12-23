@@ -386,3 +386,89 @@ document.querySelectorAll('[data-showcase-gallery]').forEach((gallery) => {
         });
     });
 });
+
+// Hero slideshow: moves the systems along the curved wall. It moves by itself, and stops while the pointer or
+// keyboard focus is on it, when it is off screen, with the pause button, and for people who ask for less motion.
+document.querySelectorAll('[data-hero-slides]').forEach((root) => {
+    const track = root.querySelector('[data-hs-track]');
+    const items = [...root.querySelectorAll('[data-hs-item]')];
+    const captions = [...root.querySelectorAll('[data-hs-caption]')];
+    const captionBox = root.querySelector('[data-hs-captions]');
+    const pause = root.querySelector('[data-hs-pause]');
+    const count = items.length;
+    if (count < 8 || !window.CSS?.supports('width', 'calc(1px * sin(1deg))')) return;
+
+    const offsets = items.map((item) => Number(item.style.getPropertyValue('--i')));
+    let active = 0;
+    let stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let held = false;
+    let onScreen = true;
+
+    const show = (index, byPerson = false) => {
+        active = (index + count) % count;
+        items.forEach((item, i) => {
+            let offset = (i - active + count) % count;
+            if (offset > count / 2 - 1) offset -= count;
+            // A card that goes round the back changes sides out of sight.
+            item.classList.toggle('is-jump', Math.abs(offset - offsets[i]) > count / 2);
+            offsets[i] = offset;
+            item.style.setProperty('--i', offset);
+            item.classList.toggle('is-far', Math.abs(offset) > 3);
+            const link = item.querySelector('a');
+            link.tabIndex = offset === 0 ? 0 : -1;
+            if (offset === 0) item.removeAttribute('aria-hidden');
+            else item.setAttribute('aria-hidden', 'true');
+        });
+        captions.forEach((caption, i) => caption.classList.toggle('is-active', i === active));
+        captionBox.setAttribute('aria-live', byPerson ? 'polite' : 'off');
+    };
+    const setStopped = (value) => {
+        stopped = value;
+        pause.setAttribute('aria-pressed', String(value));
+    };
+
+    root.querySelector('[data-hs-previous]').addEventListener('click', () => show(active - 1, true));
+    root.querySelector('[data-hs-next]').addEventListener('click', () => show(active + 1, true));
+    pause.addEventListener('click', () => setStopped(!stopped));
+    root.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const onCard = track.contains(document.activeElement);
+        show(active + (event.key === 'ArrowRight' ? 1 : -1), true);
+        if (onCard) items[active].querySelector('a').focus({ preventScroll: true });
+    });
+    root.addEventListener('focusin', () => { held = true; });
+    root.addEventListener('focusout', () => { held = false; });
+    track.addEventListener('pointerenter', (event) => { if (event.pointerType === 'mouse') held = true; });
+    track.addEventListener('pointerleave', () => { held = false; });
+
+    // Drag or swipe: one card for each card width.
+    let from = null;
+    let dragged = false;
+    track.addEventListener('pointerdown', (event) => {
+        if (event.button === 0) { from = event.clientX; dragged = false; }
+    });
+    window.addEventListener('pointermove', (event) => {
+        if (from === null) return;
+        const step = items[0].offsetWidth * 0.6;
+        if (Math.abs(event.clientX - from) < step) return;
+        dragged = true;
+        track.classList.add('is-dragging');
+        show(active + (event.clientX < from ? 1 : -1), true);
+        from = event.clientX;
+    });
+    const drop = () => { from = null; track.classList.remove('is-dragging'); };
+    window.addEventListener('pointerup', drop);
+    window.addEventListener('pointercancel', drop);
+    track.addEventListener('click', (event) => {
+        if (dragged) { event.preventDefault(); event.stopPropagation(); dragged = false; }
+    }, true);
+
+    new IntersectionObserver(([entry]) => { onScreen = entry.isIntersecting; }).observe(root);
+    root.querySelector('[data-hs-controls]').hidden = false;
+    setStopped(stopped);
+    show(0);
+    setInterval(() => {
+        if (!stopped && !held && onScreen && !document.hidden && from === null) show(active + 1);
+    }, 3200);
+});

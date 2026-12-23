@@ -23,6 +23,8 @@ return [
     'featured_chat' => 'The chat button on this site is a Kaarvia agent.',
     'badge' => 'Kaarvia: AI agents that work for your business',
 
+    'slides' => ['label' => 'Our systems', 'previous' => 'Previous system', 'next' => 'Next system', 'pause' => 'Stop the slideshow'],
+
     'items' => [
         'kaarvia' => [
             'name' => 'Kaarvia',

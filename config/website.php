@@ -309,6 +309,8 @@ return [
         ['key' => 'prime', 'url' => '/prime-sarafi-software', 'accent' => '#16c7a3', 'status' => 'FinTech'],
         ['key' => 'sarafbook', 'url' => '/products#product-sarafbook', 'accent' => '#0e5266', 'status' => 'FinTech'],
         ['key' => 'realist', 'url' => '/realist-real-estate-erp', 'accent' => '#6f6bff', 'status' => 'ERP'],
+        ['key' => 'tenders', 'url' => '/tenders-af-afghanistan-tenders', 'accent' => '#15803d', 'status' => 'Marketplace'],
+        ['key' => 'zirak', 'url' => '/zirak-ai-courses-dari-pashto', 'accent' => '#5b2fb0', 'status' => 'EdTech'],
         ['key' => 'manufacturing', 'url' => '/products#product-manufacturing', 'accent' => '#2563eb', 'status' => 'ERP'],
         ['key' => 'transport', 'url' => '/products#product-transport', 'accent' => '#ea580c', 'status' => 'Logistics'],
         ['key' => 'kasib', 'url' => '/kasib-accounting-software', 'accent' => '#047857', 'status' => 'Accounting'],
@@ -323,6 +325,21 @@ return [
         'prime' => ['site' => 'https://primesarafi.com', 'page' => 'prime-sarafi-software', 'shots' => ['dashboard', 'journal', 'rates', 'treasury'], 'phone' => true, 'folder' => 'primesarafi', 'accent' => '#1d4ed8'],
         'sarafbook' => ['site' => 'https://sarafbook.com', 'page' => null, 'shots' => ['dashboard', 'exchange', 'hawala', 'statement'], 'phone' => true, 'accent' => '#0e5266'],
         'realist' => ['site' => 'https://realisterp.com', 'page' => 'realist-real-estate-erp', 'shots' => ['sales', 'units', 'owners', 'dashboard'], 'phone' => false, 'accent' => '#2563eb'],
+        'tenders' => ['site' => 'https://tenders.af', 'page' => 'tenders-af-afghanistan-tenders', 'shots' => ['home', 'tender', 'how'], 'phone' => true, 'accent' => '#15803d', 'schema' => [
+            '@type' => 'WebApplication', 'applicationCategory' => 'BusinessApplication',
+            'offers' => [
+                ['@type' => 'Offer', 'name' => 'Free company registration', 'price' => '0', 'priceCurrency' => 'AFN'],
+                ['@type' => 'Offer', 'name' => 'Basic, one month', 'price' => '600', 'priceCurrency' => 'AFN'],
+                ['@type' => 'Offer', 'name' => 'Basic for NGOs and international clients, one month', 'price' => '9', 'priceCurrency' => 'USD'],
+            ],
+        ]],
+        'zirak' => ['site' => 'https://zirak.af', 'page' => 'zirak-ai-courses-dari-pashto', 'shots' => ['home', 'levels', 'level'], 'phone' => true, 'accent' => '#5b2fb0', 'schema' => [
+            '@type' => 'WebApplication', 'applicationCategory' => 'EducationalApplication',
+            'offers' => [
+                ['@type' => 'Offer', 'name' => 'Level 1: AI Basics', 'price' => '0', 'priceCurrency' => 'AFN'],
+                ['@type' => 'Offer', 'name' => 'Zirak Plus, 30 days', 'price' => '999', 'priceCurrency' => 'AFN'],
+            ],
+        ]],
         'manufacturing' => ['site' => 'https://karkhana.fida.af', 'page' => null, 'shots' => ['dashboard', 'production', 'recipes', 'sales'], 'phone' => false, 'accent' => '#2563eb'],
         'transport' => ['site' => 'https://transport.fida.af', 'page' => null, 'shots' => ['containers', 'dashboard', 'costs', 'reports'], 'phone' => true, 'accent' => '#ea580c'],
         'kasib' => ['site' => 'https://kasib.af', 'page' => 'kasib-accounting-software', 'shots' => ['dashboard', 'roznamcha', 'exchange', 'pos'], 'phone' => true, 'accent' => '#047857'],
@@ -331,10 +348,16 @@ return [
         'mamilat' => ['site' => 'https://apps.apple.com/ye/app/mamilat/id6827678113', 'page' => null, 'shots' => ['overview', 'accounts', 'transactions', 'expenses'], 'phone' => false, 'app' => true, 'accent' => '#1e3a8a'],
         'solarx' => ['site' => null, 'page' => null, 'shots' => ['dashboard'], 'phone' => true, 'accent' => '#1d4ed8'],
     ],
+    // Announced and not on sale yet: shown in its own section, never in the product lists.
+    'upcoming' => ['key' => 'kaarvia_security', 'image' => 'images/products/kaarvia-security/console'],
+    // The footer names only these; the rest are one link away on /products.
+    'footer_products' => ['kaarvia', 'prime', 'realist', 'kasib', 'tenders', 'zirak'],
     // The home page slideshow, in this order, with the two colors of each card. White text sits on the first one.
     'hero_slides' => [
         'kaarvia' => ['#12306b', '#3b82f6'],
+        'tenders' => ['#0b3b24', '#1f9d5b'],
         'transport' => ['#b83a08', '#ff9a3d'],
+        'zirak' => ['#3b1f83', '#8b5cf6'],
         'kasib' => ['#065f46', '#22b783'],
         'mamilat' => ['#8f1420', '#ef4a4a'],
         'sarafbook' => ['#0b4a5c', '#22a6b8'],

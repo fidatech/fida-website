@@ -18,6 +18,7 @@ class WebsiteSeeder extends Seeder
         }
 
         $this->call(KasibProductSeeder::class);
+        $this->call(TendersZirakProductSeeder::class);
         $this->call(MarketingContentSeeder::class);
         $this->call(EnterpriseErpAuthoritySeeder::class);
         $this->call(PriorityIndustrySeeder::class);

@@ -44,6 +44,8 @@
 
 @include('marketing.templates.modern.partials.showcase-feature')
 
+@include('marketing.templates.modern.partials.showcase-upcoming')
+
 <section class="mx-section mx-section-soft" id="what-we-do">
     <div class="mx-wrap">
         <header class="mx-section-head">

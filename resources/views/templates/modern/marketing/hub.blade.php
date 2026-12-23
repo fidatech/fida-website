@@ -38,6 +38,7 @@
         @endforeach
     </div>
 </section>
+@include('marketing.templates.modern.partials.showcase-upcoming')
 <section class="mx-section mx-section-tight" aria-labelledby="more-products-title">
     <div class="mx-wrap">
         <header class="mx-section-head">

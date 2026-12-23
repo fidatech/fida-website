@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContentPage;
+use App\Support\Showcase;
 use Illuminate\Http\Response;
 
 class LlmDiscoveryController extends Controller
@@ -98,6 +99,16 @@ class LlmDiscoveryController extends Controller
         foreach ($priority as $page) {
             $lines[] = '- '.$page->translation('title', 'en').': '.url('/'.$page->slug);
         }
+
+        $lines[] = '';
+        $lines[] = '## Products made by Fida Technologies';
+        foreach (Showcase::all() as $key => $item) {
+            $lines[] = '- '.__("showcase.items.{$key}.name", locale: 'en').' ('.__("showcase.items.{$key}.category", locale: 'en').'): '
+                .__("showcase.items.{$key}.tagline", locale: 'en')
+                .($item['site'] ? ' Website: '.$item['site'].'.' : '')
+                .' About: '.($item['page'] ? url('/'.$item['page']) : url('/products').'#'.Showcase::anchor($key));
+        }
+        $lines[] = '- '.__('showcase.upcoming.name', locale: 'en').': '.__('showcase.upcoming.status', locale: 'en').'. '.__('showcase.upcoming.tagline', locale: 'en');
 
         $lines = array_merge($lines, [
             '',

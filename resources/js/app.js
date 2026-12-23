@@ -472,3 +472,51 @@ document.querySelectorAll('[data-hero-slides]').forEach((root) => {
         if (!stopped && !held && onScreen && !document.hidden && from === null) show(active + 1);
     }, 3200);
 });
+
+// Industries belt: a list that scrolls slowly by itself and can also be swiped. The copy that closes the loop is
+// hidden from screen readers and the keyboard. It rests under the pointer, on focus, off screen and when paused.
+document.querySelectorAll('[data-belt]').forEach((belt) => {
+    const track = belt.querySelector('[data-belt-track]');
+    const list = track.querySelector('ul');
+    const pause = belt.querySelector('[data-belt-pause]');
+    if (!list || list.scrollWidth <= track.clientWidth) return;
+
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    copy.inert = true;
+    track.append(copy);
+
+    const direction = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+    let stopped = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let held = false;
+    let onScreen = false;
+    let position = 0;
+    let last = 0;
+
+    const setStopped = (value) => { stopped = value; pause.setAttribute('aria-pressed', String(value)); };
+    pause.addEventListener('click', () => setStopped(!stopped));
+    track.addEventListener('pointerenter', () => { held = true; });
+    track.addEventListener('pointerleave', () => { held = false; });
+    track.addEventListener('touchend', () => { setTimeout(() => { held = false; }, 1500); });
+    track.addEventListener('focusin', () => { held = true; });
+    track.addEventListener('focusout', () => { held = false; });
+
+    const move = (time) => {
+        const passed = Math.min(time - last, 50);
+        last = time;
+        // Someone swiped: carry on from where they left it.
+        if (Math.abs(track.scrollLeft * direction - position) > 2) position = track.scrollLeft * direction;
+        if (!stopped && !held) position += passed * 0.04;
+        if (position >= list.offsetWidth) position -= list.offsetWidth;
+        if (!stopped && !held) track.scrollLeft = position * direction;
+        if (onScreen) requestAnimationFrame(move);
+    };
+    new IntersectionObserver(([entry]) => {
+        const start = entry.isIntersecting && !onScreen;
+        onScreen = entry.isIntersecting;
+        if (start) requestAnimationFrame((time) => { last = time; move(time); });
+    }).observe(track);
+
+    belt.querySelector('[data-belt-controls]').hidden = false;
+    setStopped(stopped);
+});

@@ -21,10 +21,8 @@
     --mx-ok: #11804f;
     --mx-gradient: linear-gradient(135deg, #ff961e, #ff7312 55%, #fb4008);
     --mx-gradient-navy: linear-gradient(165deg, #173244, #071823);
-    /* Background art: a quiet dot grid and the map of Afghanistan (public/images/patterns, Natural Earth outline). */
-    --mx-dots: radial-gradient(circle, rgba(23, 50, 68, 0.17) 1.2px, transparent 1.7px);
-    --mx-dots-light: radial-gradient(circle, rgba(255, 255, 255, 0.2) 1.2px, transparent 1.7px);
-    --mx-map: url("/images/patterns/afghanistan-map.svg");
+    /* Background art: line icons of our work (code, servers, networks), drawn for this site. */
+    --mx-tech: url("/images/patterns/tech.svg");
 
     --mx-font: "Inter", "Noto Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
     --mx-wrap: 1180px;
@@ -53,35 +51,14 @@ body.site-template-modern {
     text-rendering: optimizeLegibility;
 }
 
-/* The aurora: soft logo-orange and navy light behind the header and hero. */
+/* A plain warm light behind the header and the first section. */
 body.site-template-modern::before {
-    content: "";
-    position: absolute;
-    inset: -160px 0 auto;
-    z-index: 0;
-    height: 1180px;
-    background:
-        radial-gradient(560px 360px at 14% 26%, rgba(255, 150, 30, 0.28), transparent 70%),
-        radial-gradient(520px 360px at 86% 14%, rgba(23, 50, 68, 0.2), transparent 70%),
-        radial-gradient(680px 420px at 55% 72%, rgba(251, 64, 8, 0.12), transparent 70%),
-        linear-gradient(180deg, #fff3e8 0%, #fff8f2 45%, rgba(255, 255, 255, 0) 100%);
-    pointer-events: none;
-}
-
-body.site-template-modern::after {
     content: "";
     position: absolute;
     inset: 0 0 auto;
     z-index: 0;
-    height: 900px;
-    background-image: var(--mx-dots);
-    background-size: 24px 24px;
-    background-position: center top;
-    /* The dots stay in the side margins; the text column in the middle stays clean. */
-    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.6) 9%, transparent 17%, transparent 83%, rgba(0, 0, 0, 0.6) 91%, #000 100%), linear-gradient(180deg, #000 55%, transparent 100%);
-    -webkit-mask-composite: source-in;
-    mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.6) 9%, transparent 17%, transparent 83%, rgba(0, 0, 0, 0.6) 91%, #000 100%), linear-gradient(180deg, #000 55%, transparent 100%);
-    mask-composite: intersect;
+    height: 720px;
+    background: linear-gradient(180deg, #fff4ea 0%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
 }
 
@@ -445,72 +422,6 @@ html[dir="rtl"] .site-template-modern :where(h1, h2, h3) {
     text-align: center;
 }
 
-.mx-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 6px 14px 6px 6px;
-    padding-inline-start: 6px;
-    padding-inline-end: 14px;
-    border: 1px solid #eadfd6;
-    border-radius: 999px;
-    background: #fff;
-    box-shadow: 0 6px 16px -12px rgba(7, 24, 35, 0.4);
-    color: #30424f;
-    font-size: 0.875rem;
-    font-weight: 500;
-}
-
-.mx-badge b {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: #fff1e6;
-    color: var(--mx-link);
-    font-weight: 700;
-}
-
-.mx-badge:hover {
-    border-color: var(--mx-orange-light);
-}
-
-.mx-hero h1 {
-    max-width: 30ch;
-    margin: 18px auto 0;
-    color: var(--mx-ink);
-    font-size: clamp(2.4rem, 4.1vw, 3.5rem);
-    text-wrap: balance;
-    font-weight: 800;
-    line-height: 1.06;
-    letter-spacing: -0.045em;
-}
-
-html[dir="rtl"] .mx-hero h1 {
-    max-width: 24ch;
-    line-height: 1.35;
-}
-
-.mx-hero-translations {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 6px 24px;
-    margin-top: 22px;
-    color: var(--mx-muted);
-    font-size: 1rem;
-}
-
-.mx-hero-lead {
-    max-width: 60ch;
-    margin: 18px auto 0;
-    color: #46576a;
-    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
-}
-
-.mx-hero-copy .mx-actions {
-    justify-content: center;
-    margin-top: 32px;
-}
-
 /* Figures */
 
 .mx-figures {
@@ -599,72 +510,6 @@ html[dir="rtl"] .mx-contact h2 {
     font-size: 1.0625rem;
 }
 
-/* Bento */
-
-.mx-bento {
-    display: grid;
-    grid-template-columns: 1.25fr 1fr 1fr;
-    grid-template-areas:
-        "software products infra"
-        "software industries academy";
-    gap: 16px;
-}
-
-.mx-tile {
-    display: flex;
-    flex-direction: column;
-    gap: 18px;
-    padding: 26px;
-    border: 1px solid #e9ecf0;
-    border-radius: var(--mx-radius);
-    background: #fff;
-    box-shadow: 0 20px 40px -32px rgba(7, 24, 35, 0.3);
-}
-
-.mx-tile h3 {
-    color: var(--mx-ink);
-    font-size: 1.3125rem;
-    letter-spacing: -0.02em;
-}
-
-.mx-tile p {
-    margin-top: 6px;
-    color: var(--mx-muted);
-    font-size: 0.9375rem;
-    line-height: 1.55;
-}
-
-.site-template-modern .mx-tile-cta {
-    margin-top: auto;
-    color: var(--mx-link);
-    font-size: 0.9375rem;
-    font-weight: 600;
-}
-
-.mx-tile-software { grid-area: software; }
-.mx-tile-products { grid-area: products; }
-.mx-tile-infra { grid-area: infra; }
-.mx-tile-industries { grid-area: industries; }
-.mx-tile-academy { grid-area: academy; }
-
-.mx-tile-software {
-    border: 0;
-    background: var(--mx-gradient-navy);
-    color: #fff;
-}
-
-.mx-tile-software h3 {
-    color: #fff;
-}
-
-.mx-tile-software p {
-    color: #bcccd6;
-}
-
-.site-template-modern .mx-tile-software .mx-tile-cta {
-    color: var(--mx-orange-light);
-}
-
 .mx-chips {
     display: flex;
     flex-wrap: wrap;
@@ -691,62 +536,6 @@ html[dir="rtl"] .mx-contact h2 {
     background: #fff1e6;
     color: var(--mx-link);
 }
-
-.mx-chips-modules li {
-    padding: 8px 14px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 12px;
-    background: rgba(255, 255, 255, 0.07);
-    color: #e7eef2;
-    font-weight: 600;
-}
-
-.mx-chips-modules li:nth-child(3n+1) {
-    background: rgba(255, 115, 18, 0.18);
-    color: #ffb071;
-}
-
-.mx-tile-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-}
-
-.mx-tile-links a {
-    color: #d3dee6;
-    font-size: 0.875rem;
-}
-
-.mx-tile-links a:hover {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.mx-product-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-}
-
-.mx-product-grid a {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px;
-    border-radius: 12px;
-    background: var(--mx-soft);
-    color: var(--mx-navy);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    line-height: 1.25;
-}
-
-.mx-product-grid a:hover {
-    background: #fff1e6;
-}
-
-.mx-product-grid b,
 .mx-catalog-name b {
     display: grid;
     flex-shrink: 0;
@@ -756,87 +545,6 @@ html[dir="rtl"] .mx-contact h2 {
     border-radius: 8px;
     background: var(--mx-gradient);
     color: #fff;
-    font-size: 0.75rem;
-}
-
-.mx-status-list {
-    display: grid;
-    gap: 8px;
-}
-
-.mx-status-list a {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-    border-radius: 12px;
-    background: var(--mx-soft);
-    color: var(--mx-navy);
-    font-size: 0.8125rem;
-    font-weight: 500;
-}
-
-.mx-status-list a:hover {
-    background: #e9f7f0;
-}
-
-.mx-status-list i {
-    width: 8px;
-    height: 8px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: #22c27a;
-    box-shadow: 0 0 0 4px rgba(34, 194, 122, 0.18);
-}
-
-.mx-course {
-    display: block;
-    padding: 16px;
-    border-radius: 16px;
-    background: var(--mx-soft);
-}
-
-.mx-course:hover {
-    background: #fff1e6;
-}
-
-.mx-course-head,
-.mx-course-foot {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 8px;
-}
-
-.mx-course-head b {
-    color: var(--mx-ink);
-    font-size: 0.9375rem;
-}
-
-.mx-course small {
-    color: var(--mx-muted);
-    font-size: 0.75rem;
-}
-
-.mx-course-bar {
-    display: block;
-    height: 8px;
-    margin: 14px 0 10px;
-    overflow: hidden;
-    border-radius: 99px;
-    background: #e4e9ee;
-}
-
-.mx-course-bar i {
-    display: block;
-    width: 68%;
-    height: 100%;
-    border-radius: 99px;
-    background: var(--mx-gradient);
-}
-
-.mx-course-foot strong {
-    color: var(--mx-link);
     font-size: 0.75rem;
 }
 
@@ -1211,14 +919,6 @@ a.mx-catalog-row:hover .mx-catalog-name {
     .mx-figures > div:nth-child(n+4) {
         border-top: 1px solid var(--mx-line);
     }
-
-    .mx-bento {
-        grid-template-columns: 1fr 1fr;
-        grid-template-areas:
-            "software products"
-            "software infra"
-            "industries academy";
-    }
 }
 
 @media (max-width: 1180px) {
@@ -1367,19 +1067,7 @@ a.mx-catalog-row:hover .mx-catalog-name {
     .mx-brand span {
         font-size: 0.9375rem;
     }
-
-    .mx-hero h1 {
-        font-size: clamp(1.95rem, 8.8vw, 2.4rem);
-    }
-
-    .mx-hero-translations {
-        flex-direction: column;
-        gap: 4px;
-        font-size: 0.9375rem;
-    }
-
-    .mx-hero-copy .mx-actions .mx-button,
-    .mx-actions-center .mx-button {
+.mx-actions-center .mx-button {
         flex: 1 1 100%;
     }
 
@@ -1406,15 +1094,6 @@ a.mx-catalog-row:hover .mx-catalog-name {
 
     .mx-figures > div:last-child {
         grid-column: 1 / -1;
-    }
-
-    .mx-bento {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-areas: "software" "products" "infra" "industries" "academy";
-    }
-
-    .mx-tile {
-        padding: 22px;
     }
 
     .mx-catalog-row {
@@ -2985,11 +2664,12 @@ html[dir="rtl"] .mx-page-hero h1 {
 }
 
 /* ---------- Background art (2026-11, revised) ----------
-   A dot grid and the map of Afghanistan. Rule: art never sits under content.
-   It lives in the side margins, in dedicated bands and behind page headers. */
+   Technology line icons. Rule: art never sits under content.
+   It lives in the side margins of the warm sections. */
 
-/* Shared: dots in the side margins of a full-width section, fading towards the content. */
+/* Shared: the icons in the side margins of a full-width section, fading towards the content. */
 .mx-art-margins,
+.sc-feature,
 #what-we-do,
 #academy,
 .mx-section-soft,
@@ -2999,6 +2679,7 @@ html[dir="rtl"] .mx-page-hero h1 {
 }
 
 .mx-art-margins::before,
+.sc-feature::before,
 #what-we-do::before,
 #academy::before,
 .mx-section-soft::before,
@@ -3007,7 +2688,7 @@ html[dir="rtl"] .mx-page-hero h1 {
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--mx-dots) center 0 / 24px 24px;
+    background: var(--mx-tech) center 0 / 304px 304px;
     -webkit-mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, 0.5) calc((100% - var(--mx-wrap)) / 2 - 60px), transparent calc((100% - var(--mx-wrap)) / 2), transparent calc((100% + var(--mx-wrap)) / 2), rgba(0, 0, 0, 0.5) calc((100% + var(--mx-wrap)) / 2 + 60px), #000 100%);
     mask-image: linear-gradient(90deg, #000 0, rgba(0, 0, 0, 0.5) calc((100% - var(--mx-wrap)) / 2 - 60px), transparent calc((100% - var(--mx-wrap)) / 2), transparent calc((100% + var(--mx-wrap)) / 2), rgba(0, 0, 0, 0.5) calc((100% + var(--mx-wrap)) / 2 + 60px), #000 100%);
     pointer-events: none;
@@ -3030,7 +2711,7 @@ html[dir="rtl"] .mx-page-hero h1 {
     position: relative;
 }
 
-/* Soft sections: warm paper with the dots in the side margins. */
+/* Soft sections: warm paper with the icons in the side margins. */
 .mx-section-soft {
     background: linear-gradient(180deg, #fbf7f3, #f6f1ec);
 }
@@ -3049,10 +2730,8 @@ html[dir="rtl"] .mx-page-hero h1 {
     background: #fff;
     box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.5);
 }
-
 /* ----- Navy panels: a soft ember glow only; text stays on a clean background. ----- */
 .mx-academy-panel,
-.mx-tile-software,
 .mx-cta-card {
     background:
         radial-gradient(380px 260px at 100% 100%, rgba(255, 115, 18, 0.24), transparent 70%),
@@ -3060,7 +2739,6 @@ html[dir="rtl"] .mx-page-hero h1 {
 }
 
 [dir="rtl"] .mx-academy-panel,
-[dir="rtl"] .mx-tile-software,
 [dir="rtl"] .mx-cta-card {
     background:
         radial-gradient(380px 260px at 0% 100%, rgba(255, 115, 18, 0.24), transparent 70%),
@@ -3085,39 +2763,12 @@ html[dir="rtl"] .mx-page-hero h1 {
 .mx-steps li::before {
     position: relative;
     z-index: 3;
-    box-shadow: 0 0 0 6px #fff;
+    box-shadow: 0 0 0 6px #f9f5f0;
 }
 
-.mx-chips-tracks a {
-    border: 1px solid #f1e3d6;
-    background: #fff;
-}
-
-/* Inner pages: the map in the margin of the page header. */
 .mx-page-hero {
     position: relative;
     isolation: isolate;
-}
-
-.mx-page-hero::after {
-    content: "";
-    position: absolute;
-    top: 24px;
-    inset-inline-end: max(16px, calc(50% - 650px));
-    z-index: -1;
-    width: 360px;
-    height: 280px;
-    background: var(--mx-map) center / contain no-repeat;
-    pointer-events: none;
-}
-
-@media (max-width: 1100px) {
-    .mx-page-hero::after {
-        top: 8px;
-        width: 200px;
-        height: 156px;
-        opacity: 0.4;
-    }
 }
 
 @media (max-width: 900px) {
@@ -3127,14 +2778,6 @@ html[dir="rtl"] .mx-page-hero h1 {
 
     .mx-section-head::before {
         top: -22px;
-    }
-}
-
-/* Small screens have no side margins to hold the dots: keep the text area clean. */
-@media (max-width: 900px) {
-    body.site-template-modern::after {
-        -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 7%, transparent 93%, #000 100%), linear-gradient(180deg, #000 55%, transparent 100%);
-        mask-image: linear-gradient(90deg, #000 0%, transparent 7%, transparent 93%, #000 100%), linear-gradient(180deg, #000 55%, transparent 100%);
     }
 }
 
@@ -3226,12 +2869,6 @@ html[dir="rtl"] .mx-page-hero h1 {
 /* Hero: the systems on a curved wall. --i is a card's distance from the middle; app.js moves it, and because
    it is a registered number the cards slide along the curve. Without trigonometry support it is a plain scroll row. */
 @property --i { syntax: "<number>"; inherits: true; initial-value: 0; }
-
-.mx-hero-copy { position: relative; z-index: 0; margin-top: clamp(36px, 4vw, 56px); }
-.mx-hero-copy::before { content: ""; position: absolute; top: -40px; left: 50%; z-index: -1; width: min(620px, 96vw); aspect-ratio: 521 / 403; transform: translateX(-50%); background: var(--mx-map) center / contain no-repeat; opacity: .4; pointer-events: none; }
-.mx-hero-translations { margin-top: 16px; }
-.mx-hero-lead { margin-top: 12px; }
-.mx-hero-copy .mx-actions { margin-top: 22px; }
 
 .hs { --w: clamp(150px, 14.6vw, 280px); position: relative; overflow-x: clip; }
 .hs-track { display: flex; gap: 16px; margin: 0; padding: 0 16px; overflow-x: auto; list-style: none; direction: ltr; }
@@ -3332,3 +2969,60 @@ html[dir="rtl"] .mx-page-hero h1 {
     .site-template-modern .mx-mega-products .mx-mega-side .mx-grid { grid-template-columns: minmax(0, 1fr); }
 }
 .sc-product-screens .sc-gallery { max-width: 980px; }
+
+/* Home headline: what we do on one side, how on the other */
+.mx-headline { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1.15fr); gap: 20px clamp(28px, 4vw, 56px); align-items: end; padding-block: clamp(20px, 2.6vw, 36px) clamp(4px, 1vw, 12px); text-align: start; }
+.mx-headline h1 { color: var(--mx-ink); font-size: clamp(2.125rem, 3.5vw, 3.125rem); font-weight: 750; line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
+.mx-headline h1 span { display: block; }
+.mx-headline h1 .is-quiet { color: #6b7b87; }
+.mx-headline p { padding-inline-start: 20px; border-inline-start: 3px solid var(--mx-orange); color: #46576a; font-size: 1.0625rem; line-height: 1.6; }
+[dir=rtl] .mx-headline h1 { line-height: 1.35; letter-spacing: 0; }
+.mx-hero .mx-actions-center { margin-top: 0; }
+.mx-hero .mx-figures { margin-top: clamp(32px, 4vw, 48px); }
+
+/* Everything your organization runs on: two groups of four cards, then the industries on a moving belt */
+.mx-area { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px clamp(32px, 5vw, 72px); }
+.mx-area + .mx-area { margin-top: clamp(48px, 6vw, 80px); }
+.mx-area-intro h3 { font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+.mx-area-intro p { max-width: 38ch; margin-top: 10px; color: var(--mx-muted); }
+.mx-area-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.mx-area-cards a { display: flex; flex-direction: column; height: 100%; padding: 24px; border: 1px solid var(--mx-line); border-radius: 20px; background: #fff; color: var(--mx-muted); font-size: .9688rem; line-height: 1.5; text-decoration: none; transition: border-color .18s ease, box-shadow .18s ease; }
+.mx-area-cards a:hover { border-color: #ffb98a; box-shadow: 0 18px 36px -26px rgba(15, 33, 48, .5); }
+.mx-area-cards strong { margin: 18px 0 4px; color: var(--mx-ink); font-size: 1.125rem; line-height: 1.3; }
+.mx-area-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: #fff1e6; color: var(--mx-link); }
+.mx-area + .mx-area .mx-area-cards a { border-color: transparent; background: var(--mx-navy); color: #c5d2dc; }
+.mx-area + .mx-area .mx-area-cards a:hover { background: #1f425a; }
+.mx-area + .mx-area .mx-area-cards strong { color: #fff; }
+.mx-area + .mx-area .mx-area-icon { background: rgba(255, 255, 255, .1); color: #ffb35c; }
+.mx-area-cards a:focus-visible, .mx-belt a:focus-visible { outline: 3px solid var(--mx-orange); outline-offset: 3px; }
+
+.mx-belt { margin-top: clamp(56px, 7vw, 88px); }
+.mx-belt-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.mx-belt-head h3 { flex: 1 1 260px; font-size: clamp(1.5rem, 2.2vw, 1.875rem); font-weight: 700; letter-spacing: -.02em; }
+.mx-belt-head a { display: inline-flex; align-items: center; min-height: 44px; color: var(--mx-link); font-weight: 650; text-underline-offset: 4px; }
+.mx-belt-track { display: flex; margin-top: 20px; padding-block: 4px 12px; overflow-x: auto; scrollbar-width: none; }
+.mx-belt-track::-webkit-scrollbar { display: none; }
+.mx-belt-track ul { display: flex; flex: none; }
+.mx-belt-track li { padding-inline-start: 14px; }
+.mx-belt-track a { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; width: 208px; height: 100%; min-height: 128px; padding: 20px; border: 1px solid var(--mx-line); border-radius: 18px; background: #f7f9fb; color: var(--mx-ink); font-weight: 650; line-height: 1.3; text-decoration: none; }
+.mx-belt-track a:hover { border-color: #ffb98a; background: #fff; }
+.mx-belt-track svg { color: var(--mx-link); }
+@media (max-width: 860px) {
+    .mx-headline, .mx-area { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 520px) {
+    .mx-area-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .mx-area-cards a { display: grid; grid-template-columns: 48px minmax(0, 1fr); column-gap: 16px; padding: 18px; }
+    .mx-area-cards strong { margin: 0 0 2px; }
+    .mx-area-icon { grid-row: span 2; }
+    .mx-belt-track a { width: 168px; }
+}
+
+.mx-lang > summary { gap: 7px; }
+.mx-lang > summary svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Inner pages: the technology icons fade in beside the title, clear of the text. */
+.mx-page-hero { position: relative; isolation: isolate; }
+.mx-page-hero::after { content: ""; position: absolute; top: -90px; bottom: 0; inset-inline-end: 0; z-index: -1; width: max(300px, calc(50% - 330px)); background: var(--mx-tech) 0 14px / 304px 304px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 60%); mask-image: linear-gradient(90deg, transparent, #000 60%); pointer-events: none; }
+[dir=rtl] .mx-page-hero::after { -webkit-mask-image: linear-gradient(270deg, transparent, #000 60%); mask-image: linear-gradient(270deg, transparent, #000 60%); }
+@media (max-width: 1100px) { .mx-page-hero::after { display: none; } }

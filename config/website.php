@@ -389,6 +389,11 @@ return [
 
     // Lapis 2026 template. Figures are stated company facts; edit here as they grow.
     'modern' => [
+        // The two groups of "Everything your organization runs on" on the home page: four pages each.
+        'home_areas' => [
+            'software' => ['erp-systems-afghanistan', 'custom-software-development-afghanistan', 'accounting-software-afghanistan', 'mobile-app-development-afghanistan'],
+            'infrastructure' => ['network-infrastructure-operations-afghanistan', 'data-center-it-infrastructure-afghanistan', 'cloud-server-infrastructure-afghanistan', 'cybersecurity-solutions-afghanistan'],
+        ],
         'figures' => [
             ['value' => '40+', 'key' => 'products'],
             ['value' => '32', 'key' => 'solutions'],

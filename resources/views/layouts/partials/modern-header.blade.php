@@ -210,7 +210,7 @@
                     <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
                 </a>
                 <details class="mx-menu mx-lang">
-                    <summary aria-label="{{ __('modern.nav.language') }}">{{ $currentLocale === 'en' ? 'EN' : ($locales[$currentLocale]['native'] ?? strtoupper($currentLocale)) }}</summary>
+                    <summary>{!! \App\Support\ModernIcons::svg('languages', 20) !!}<span class="mx-visually-hidden">{{ __('modern.nav.language') }}: </span><span>{{ $currentLocale === 'en' ? 'EN' : ($locales[$currentLocale]['native'] ?? strtoupper($currentLocale)) }}</span></summary>
                     <div class="mx-panel mx-panel-end">
                         <ul class="mx-links">
                             @foreach($locales as $code => $language)

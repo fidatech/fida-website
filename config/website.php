@@ -331,6 +331,19 @@ return [
         'mamilat' => ['site' => 'https://apps.apple.com/ye/app/mamilat/id6827678113', 'page' => null, 'shots' => ['overview', 'accounts', 'transactions', 'expenses'], 'phone' => false, 'app' => true, 'accent' => '#1e3a8a'],
         'solarx' => ['site' => null, 'page' => null, 'shots' => ['dashboard'], 'phone' => true, 'accent' => '#1d4ed8'],
     ],
+    // The home page slideshow, in this order, with the two colors of each card. White text sits on the first one.
+    'hero_slides' => [
+        'kaarvia' => ['#12306b', '#3b82f6'],
+        'transport' => ['#b83a08', '#ff9a3d'],
+        'kasib' => ['#065f46', '#22b783'],
+        'mamilat' => ['#8f1420', '#ef4a4a'],
+        'sarafbook' => ['#0b4a5c', '#22a6b8'],
+        'solarx' => ['#8a4b06', '#f2b01e'],
+        'prime' => ['#1e3a9e', '#5b8cff'],
+        'duebook' => ['#8a1550', '#e8579a'],
+        'realist' => ['#0f2a3c', '#4f7f9c'],
+        'manufacturing' => ['#7a3412', '#df8a4e'],
+    ],
     // Smaller products with a page on this site but no screens yet.
     'more_products' => [
         ['key' => 'darmal', 'url' => '/darmal-pharmacy-erp', 'accent' => '#2c8cff', 'status' => 'HealthTech'],

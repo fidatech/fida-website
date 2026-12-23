@@ -70,4 +70,28 @@ class Showcase
     {
         return $url ? preg_replace('/^www\./', '', (string) parse_url($url, PHP_URL_HOST)) : null;
     }
+
+    /**
+     * The hero slideshow, in the order of config website.hero_slides: each product with its two card colors
+     * and its place around the first card (0 in the middle, negative on the left).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function slides(): array
+    {
+        $slides = [];
+        $config = array_intersect_key(config('website.hero_slides', []), self::all());
+        foreach (array_keys($config) as $index => $key) {
+            $item = self::find($key);
+            $phone = $item['app'] ? $item['shots'][0] : ($item['phone'] ? 'phone' : null);
+            $slides[] = $item + [
+                'colors' => $config[$key],
+                'offset' => $index > count($config) / 2 - 1 ? $index - count($config) : $index,
+                'on_phone' => $phone !== null,
+                'image' => self::image($item, $phone ?? $item['shots'][0], $phone === null),
+            ];
+        }
+
+        return $slides;
+    }
 }

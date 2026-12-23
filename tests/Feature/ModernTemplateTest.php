@@ -40,6 +40,8 @@ class ModernTemplateTest extends TestCase
             ->assertDontSee('Petromin ERP')
             ->assertDontSee('Purchase request #219')
             ->assertDontSee('Product illustration with sample data')
+            ->assertSee('data-hero-slides', false)
+            ->assertSee('href="'.url('/products').'#product-solarx" draggable="false"', false)
             ->assertSee('action="'.route('leads.store').'"', false)
             ->assertDontSee('SECURE CHANNEL / 256-BIT')
             ->assertDontSee('FIDA SYSTEM STATUS');

@@ -21,6 +21,8 @@ return [
     'featured_chat' => 'د دې سایټ د خبرو تڼۍ د Kaarvia یو اېجنټ دی.',
     'badge' => 'Kaarvia: د مصنوعي ځیرکتیا اېجنټان چې ستاسو د کار لپاره کار کوي',
 
+    'slides' => ['label' => 'زموږ سیسټمونه', 'previous' => 'مخکینی سیسټم', 'next' => 'بل سیسټم', 'pause' => 'نندارې ته درېدل'],
+
     'items' => [
         'kaarvia' => [
             'name' => 'Kaarvia',

@@ -799,14 +799,14 @@ html[data-color-mode="light"] .analytics-consent p { color: #5d6673; }
     }
 }
 
-/* Floating WhatsApp contact */
+/* Floating WhatsApp contact: beside the 60px Kaarvia chat button, which sits 20px from the corner */
 .floating-whatsapp {
     position: fixed;
-    right: max(22px, env(safe-area-inset-right));
-    bottom: max(22px, env(safe-area-inset-bottom));
+    right: calc(max(20px, env(safe-area-inset-right)) + 72px);
+    bottom: max(20px, env(safe-area-inset-bottom));
     z-index: 70;
-    width: 58px;
-    height: 58px;
+    width: 60px;
+    height: 60px;
     display: grid;
     place-items: center;
     border: 1px solid rgba(255,255,255,.18);
@@ -851,12 +851,6 @@ html[data-color-mode="light"] .analytics-consent p { color: #5d6673; }
     transform: translateX(0);
 }
 @media (max-width: 680px) {
-    .floating-whatsapp {
-        right: max(16px, env(safe-area-inset-right));
-        bottom: max(16px, env(safe-area-inset-bottom));
-        width: 54px;
-        height: 54px;
-    }
     .floating-whatsapp svg {
         width: 29px;
         height: 29px;
@@ -1481,4 +1475,13 @@ html[data-color-mode="light"] .analytics-consent p { color: #5d6673; }
     .products-section .product-card .product-copy h3 {
         font-size: 16px;
     }
+}
+
+/* The chat button's label opens above it, so it never covers the WhatsApp button beside it. */
+.kv-launch .kv-tip {
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 10px);
+    left: auto;
+    transform: none;
 }

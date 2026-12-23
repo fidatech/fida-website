@@ -1654,13 +1654,13 @@ a.mx-catalog-row:hover .mx-catalog-name {
 
 .site-template-modern .floating-whatsapp {
     position: fixed;
-    inset-inline-end: 20px;
-    bottom: 20px;
+    right: calc(max(20px, env(safe-area-inset-right)) + 72px);
+    bottom: max(20px, env(safe-area-inset-bottom));
     z-index: 40;
     display: grid;
     place-items: center;
-    width: 52px;
-    height: 52px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     background: #1f9e5a;
     color: #fff;

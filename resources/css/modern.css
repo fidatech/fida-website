@@ -55,9 +55,9 @@ body.site-template-modern {
 body.site-template-modern::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
+    inset: -40px 0 auto;
     z-index: 0;
-    height: 720px;
+    height: 760px;
     background: linear-gradient(180deg, #fff4ea 0%, rgba(255, 255, 255, 0) 100%);
     pointer-events: none;
 }

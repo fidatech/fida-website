@@ -8,6 +8,8 @@ return [
     'intro' => 'These screens come from the systems themselves, filled with demo data. Most have a live site or a demo you can open now.',
     'demo_note' => 'Screens of the real system with demo data. Names and figures are invented.',
     'visit' => 'Open :host',
+    'visit_store' => 'Open on the App Store',
+    'store_note' => 'Screens from the app’s page on the App Store.',
     'details' => 'Read more',
     'ask_demo' => 'Ask for a demo',
     'screens' => 'Screens',
@@ -78,7 +80,7 @@ return [
             'name' => 'Karkhana',
             'category' => 'Manufacturing ERP',
             'tagline' => 'Recipes, production batches, lab checks, stock, purchases, sales and accounting for factories.',
-            'summary' => 'Each production batch takes its raw materials from the recipe, gets a cost for every unit made and passes a lab check before it is sold. Purchases, sales invoices, payroll and the books are in the same system. The public demo opens signed in and goes back to its demo data every 24 hours.',
+            'summary' => 'Each production batch takes its raw materials from the recipe, gets a cost for every unit made and passes a lab check before it is sold. Purchases, sales invoices, payroll and the books are in the same system. The public demo has its sign-in details already filled in, and goes back to its demo data every 24 hours.',
             'points' => [
                 'Recipes with the cost of each finished product',
                 'Production batches with lab results',
@@ -126,11 +128,24 @@ return [
             ],
             'shots' => ['dashboard' => 'Dashboard', 'dues' => 'Due and renewals', 'contracts' => 'Contracts'],
         ],
-        'sadeq' => [
-            'name' => 'Sadeq',
-            'category' => 'Solar and electrical companies',
-            'tagline' => 'Projects, payments from the owner, materials, expenses, staff and profit sharing for solar companies.',
-            'summary' => 'Built for a solar company in Afghanistan. A project keeps its contract amount, the payments that come in over time, the materials and expenses it used, and shares the profit between the staff who worked on it. It works in Pashto with Shamsi dates.',
+        'mamilat' => [
+            'name' => 'Mamilat',
+            'category' => 'Business and cash app',
+            'tagline' => 'Who owes you, who you owe and the cash in hand, on your phone.',
+            'summary' => 'Mamilat is for shop owners and small businesses. Each customer or supplier has an account with its own balance, every credit and debit is recorded with a date and a note, and the overview shows receivables, payables and cash in hand. The app is on the App Store for iPhone and iPad, free to download.',
+            'points' => [
+                'Receivables, payables and cash on one screen',
+                'Customer and supplier accounts in more than one currency',
+                'Business expenses with their own accounts and reports',
+                'Account statements to share, and cloud backup',
+            ],
+            'shots' => ['overview' => 'Overview', 'accounts' => 'Accounts', 'transactions' => 'Transactions', 'expenses' => 'Expenses'],
+        ],
+        'solarx' => [
+            'name' => 'SolarX',
+            'category' => 'Solar integration companies',
+            'tagline' => 'Projects, payments from the owner, materials, expenses, staff and profit sharing for companies that install solar systems.',
+            'summary' => 'SolarX is made for solar integration companies in Afghanistan. A project keeps its contract amount, the payments that come in over time, the materials and expenses it used, and shares the profit between the staff who worked on it. It works in Pashto with Shamsi dates.',
             'points' => [
                 'Projects with contract, payments and profit',
                 'Materials and material purchases',

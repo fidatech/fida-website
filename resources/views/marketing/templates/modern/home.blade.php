@@ -76,7 +76,7 @@
                 </div>
                 <ul class="mx-product-grid">
                     @foreach(\App\Support\Showcase::all() as $key => $item)
-                        <li><a href="{{ LocalizedUrl::path('/products') }}#product-{{ $key }}" data-track-event="product_view" data-track-label="{{ $key }}"><b aria-hidden="true">{{ mb_strtoupper(mb_substr(__("showcase.items.{$key}.name"), 0, 1)) }}</b>{{ __("showcase.items.{$key}.name") }}</a></li>
+                        <li><a href="{{ LocalizedUrl::path('/products') }}#{{ $key === 'kaarvia' ? 'kaarvia' : 'product-'.$key }}" data-track-event="product_view" data-track-label="{{ $key }}"><b aria-hidden="true">{{ mb_strtoupper(mb_substr(__("showcase.items.{$key}.name"), 0, 1)) }}</b>{{ __("showcase.items.{$key}.name") }}</a></li>
                     @endforeach
                 </ul>
                 <a class="mx-tile-cta" href="{{ LocalizedUrl::path('/products') }}">{{ __('modern.bento.products_cta') }}</a>

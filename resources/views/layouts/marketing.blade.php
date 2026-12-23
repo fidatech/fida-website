@@ -531,6 +531,6 @@
     @endif
 
     {{-- Kaarvia chat widget: kept on the right, above the floating WhatsApp button so both stay visible and clickable --}}
-    <script src="https://app.kaarvia.com/widget.js" data-key="IHcbVmsMGbONkCyDk1IbMaTMhYjGY9HH5Wrzmg01" data-position="right" data-offset="{{ $floatingWhatsapp ? 96 : 20 }}" async></script>
+    <script src="https://app.kaarvia.com/widget.js?v=20261223" data-key="IHcbVmsMGbONkCyDk1IbMaTMhYjGY9HH5Wrzmg01" data-position="right" data-offset="{{ $floatingWhatsapp ? 96 : 20 }}" async></script>
 </body>
 </html>

@@ -392,11 +392,9 @@ document.querySelectorAll('[data-showcase-gallery]').forEach((gallery) => {
 document.querySelectorAll('[data-hero-slides]').forEach((root) => {
     const track = root.querySelector('[data-hs-track]');
     const items = [...root.querySelectorAll('[data-hs-item]')];
-    const captions = [...root.querySelectorAll('[data-hs-caption]')];
-    const captionBox = root.querySelector('[data-hs-captions]');
     const pause = root.querySelector('[data-hs-pause]');
     const count = items.length;
-    if (count < 8 || !window.CSS?.supports('width', 'calc(1px * sin(1deg))')) return;
+    if (count < 10 || !window.CSS?.supports('width', 'calc(1px * sin(1deg))')) return;
 
     const offsets = items.map((item) => Number(item.style.getPropertyValue('--i')));
     let active = 0;
@@ -404,7 +402,7 @@ document.querySelectorAll('[data-hero-slides]').forEach((root) => {
     let held = false;
     let onScreen = true;
 
-    const show = (index, byPerson = false) => {
+    const show = (index) => {
         active = (index + count) % count;
         items.forEach((item, i) => {
             let offset = (i - active + count) % count;
@@ -413,28 +411,26 @@ document.querySelectorAll('[data-hero-slides]').forEach((root) => {
             item.classList.toggle('is-jump', Math.abs(offset - offsets[i]) > count / 2);
             offsets[i] = offset;
             item.style.setProperty('--i', offset);
-            item.classList.toggle('is-far', Math.abs(offset) > 3);
+            item.classList.toggle('is-far', Math.abs(offset) > 4);
             const link = item.querySelector('a');
             link.tabIndex = offset === 0 ? 0 : -1;
             if (offset === 0) item.removeAttribute('aria-hidden');
             else item.setAttribute('aria-hidden', 'true');
         });
-        captions.forEach((caption, i) => caption.classList.toggle('is-active', i === active));
-        captionBox.setAttribute('aria-live', byPerson ? 'polite' : 'off');
     };
     const setStopped = (value) => {
         stopped = value;
         pause.setAttribute('aria-pressed', String(value));
     };
 
-    root.querySelector('[data-hs-previous]').addEventListener('click', () => show(active - 1, true));
-    root.querySelector('[data-hs-next]').addEventListener('click', () => show(active + 1, true));
+    root.querySelector('[data-hs-previous]').addEventListener('click', () => show(active - 1));
+    root.querySelector('[data-hs-next]').addEventListener('click', () => show(active + 1));
     pause.addEventListener('click', () => setStopped(!stopped));
     root.addEventListener('keydown', (event) => {
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
         event.preventDefault();
         const onCard = track.contains(document.activeElement);
-        show(active + (event.key === 'ArrowRight' ? 1 : -1), true);
+        show(active + (event.key === 'ArrowRight' ? 1 : -1));
         if (onCard) items[active].querySelector('a').focus({ preventScroll: true });
     });
     root.addEventListener('focusin', () => { held = true; });
@@ -454,7 +450,7 @@ document.querySelectorAll('[data-hero-slides]').forEach((root) => {
         if (Math.abs(event.clientX - from) < step) return;
         dragged = true;
         track.classList.add('is-dragging');
-        show(active + (event.clientX < from ? 1 : -1), true);
+        show(active + (event.clientX < from ? 1 : -1));
         from = event.clientX;
     });
     const drop = () => { from = null; track.classList.remove('is-dragging'); };

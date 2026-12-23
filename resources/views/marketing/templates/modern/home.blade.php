@@ -14,19 +14,23 @@
 @section('content')
 <section class="mx-hero">
     <div class="mx-wrap mx-headline">
-        <h1>
-            @foreach(__('modern.hero.title_parts') as $part)
-                <span @class(['is-quiet' => $part['quiet']])>{{ $part['text'] }}</span>
-            @endforeach
-        </h1>
-        <p>{{ __('modern.hero.lead') }}</p>
+        <p class="mx-headline-eyebrow">{{ __('modern.hero.eyebrow') }}</p>
+        <h1>{{ __('modern.hero.title') }}</h1>
+        <p class="mx-headline-lead">{{ __('modern.hero.short_lead') }}</p>
+        <a class="mx-pill" href="{{ LocalizedUrl::path('/products') }}" data-track-event="cta_click" data-track-label="modern_hero_products">
+            {{ __('modern.hero.secondary_count') }}
+            <span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
     </div>
     @include('marketing.templates.modern.partials.hero-slides')
     <div class="mx-wrap">
-        <div class="mx-actions mx-actions-center">
-            <a class="mx-button mx-button-primary" href="{{ LocalizedUrl::path('/contact') }}#contact" data-track-event="cta_click" data-track-label="modern_hero_proposal">{{ __('modern.hero.primary') }}</a>
-            <a class="mx-button mx-button-light" href="{{ LocalizedUrl::path('/products') }}" data-track-event="cta_click" data-track-label="modern_hero_products">{{ __('modern.hero.secondary_count') }}</a>
-        </div>
+        <ol class="mx-four">
+            @foreach(config('website.modern.hero_four', []) as $key => $url)
+                <li><a href="{{ LocalizedUrl::path($url[0]).($url[1] ?? '') }}"><b><i>#</i>{{ str_pad((string) $loop->iteration, 2, '0', STR_PAD_LEFT) }}</b><span>{{ __("modern.hero.four.{$key}") }}</span></a></li>
+            @endforeach
+        </ol>
+    </div>
+    <div class="mx-wrap">
         <dl class="mx-figures" aria-label="{{ __('modern.figures.label') }}">
             @foreach(config('website.modern.figures', []) as $figure)
                 <div>

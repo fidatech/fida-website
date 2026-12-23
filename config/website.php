@@ -389,6 +389,13 @@ return [
 
     // Lapis 2026 template. Figures are stated company facts; edit here as they grow.
     'modern' => [
+        // The numbered row under the home page slideshow: path, then an optional query.
+        'hero_four' => [
+            'software' => ['/erp-systems-afghanistan'],
+            'infrastructure' => ['/network-infrastructure-operations-afghanistan'],
+            'training' => ['/contact', '?request=training#contact'],
+            'support' => ['/managed-it-services-afghanistan'],
+        ],
         // The two groups of "Everything your organization runs on" on the home page: four pages each.
         'home_areas' => [
             'software' => ['erp-systems-afghanistan', 'custom-software-development-afghanistan', 'accounting-software-afghanistan', 'mobile-app-development-afghanistan'],

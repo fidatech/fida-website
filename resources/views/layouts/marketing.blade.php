@@ -119,7 +119,7 @@
     @if($modernTemplate)
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600..800&amp;family=Inter:opsz,wght@14..32,400..800&amp;family=Noto+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
         @vite('resources/css/modern.css')
     @endif
 </head>

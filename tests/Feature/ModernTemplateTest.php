@@ -125,6 +125,25 @@ class ModernTemplateTest extends TestCase
         $this->get('/fa/prime-sarafi-software')->assertOk()->assertSee('dir="rtl"', false)->assertSee('class="mx-profile"', false);
     }
 
+    public function test_tenders_and_zirak_have_search_pages_and_the_upcoming_product_is_marked(): void
+    {
+        foreach ([
+            'tenders-af-afghanistan-tenders' => ['https://tenders.af', 'BusinessApplication', 'What is Tenders.af?'],
+            'zirak-ai-courses-dari-pashto' => ['https://zirak.af', 'EducationalApplication', 'What is Zirak?'],
+        ] as $slug => [$site, $category, $question]) {
+            foreach (['', '/fa', '/ps'] as $prefix) {
+                $this->get("{$prefix}/{$slug}")->assertOk()->assertSee('"sameAs":"'.$site.'"', false)->assertSee('FAQPage', false)->assertSee($category, false);
+            }
+            $this->get("/{$slug}")->assertSee($question)->assertSee('"@type":"Offer"', false)->assertSee('hreflang="ps-AF"', false);
+            $this->get('/llms.txt')->assertSee($site.'.')->assertSee("/{$slug}");
+            $this->get('/sitemaps/products.xml')->assertSee("/{$slug}");
+            $this->get('/products')->assertSee("/{$slug}", false)->assertSee('"@type":"ItemList"', false);
+        }
+
+        $this->get('/')->assertSee('id="upcoming"', false)->assertSee('In development, not on sale yet');
+        $this->get('/llms.txt')->assertSee('Kaarvia Security Enterprise: In development, not on sale yet.');
+    }
+
     public function test_kasib_is_listed_and_has_localized_product_pages(): void
     {
         foreach ([
@@ -140,7 +159,7 @@ class ModernTemplateTest extends TestCase
 
             $this->get($prefix.'/products')
                 ->assertOk()
-                ->assertSee($title)
+                ->assertSee('id="product-kasib"', false)
                 ->assertSee($path, false);
 
             $this->get($path)

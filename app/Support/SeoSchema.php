@@ -205,6 +205,30 @@ final class SeoSchema
             if ($page->socialImage()) {
                 $graph[array_key_last($graph)]['image'] = ['@id' => $imageId];
             }
+
+            // A product with its own site: say that both addresses are the same thing, and show its screens and prices.
+            if ($showcase = Showcase::forPage($page->slug)) {
+                $graph[array_key_last($graph)] = array_merge($graph[array_key_last($graph)], array_filter([
+                    'alternateName' => __("showcase.items.{$showcase['key']}.name"),
+                    'sameAs' => $showcase['site'],
+                    'screenshot' => array_map(fn (string $shot): string => Showcase::image($showcase, $shot), $showcase['shots']),
+                ]), $showcase['schema'] ?? []);
+            }
+        }
+
+        if ($page->slug === 'products') {
+            $graph[$webPageIndex]['mainEntity'] = ['@id' => $canonical.'#items'];
+            $graph[] = [
+                '@type' => 'ItemList',
+                '@id' => $canonical.'#items',
+                'numberOfItems' => count(Showcase::all()),
+                'itemListElement' => collect(Showcase::all())->values()->map(fn (array $item, int $index): array => [
+                    '@type' => 'ListItem',
+                    'position' => $index + 1,
+                    'name' => __("showcase.items.{$item['key']}.name"),
+                    'url' => $item['page'] ? LocalizedUrl::path('/'.$item['page']) : $canonical.'#'.Showcase::anchor($item['key']),
+                ])->all(),
+            ];
         }
 
         if (in_array($page->type, ['article', 'case-study'], true)) {

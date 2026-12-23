@@ -15,9 +15,9 @@
         ])
     @endif
     @if($showcaseItem = \App\Support\Showcase::forPage($page->slug))
-        <section class="sc-product-screens" aria-label="{{ __('showcase.screens') }}">
+        <section class="mx-wrap sc-product-screens" aria-label="{{ __('showcase.screens') }}">
             @include('marketing.templates.modern.partials.showcase-gallery', ['item' => $showcaseItem])
-            @include('marketing.templates.modern.partials.showcase-links', ['item' => $showcaseItem, 'primary' => false])
+            @include('marketing.templates.modern.partials.showcase-links', ['item' => $showcaseItem, 'primary' => false, 'own' => true])
         </section>
     @endif
 @endsection

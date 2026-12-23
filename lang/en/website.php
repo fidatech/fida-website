@@ -92,6 +92,8 @@ return [
         'kasib' => ['name' => 'Kasib — Accounting & Inventory Software', 'description' => 'Track sales, purchases, stock and customer and supplier accounts in one place.'],
         'kaarvia' => ['name' => 'Kaarvia — AI Agents for Business', 'description' => 'AI agents that answer customers and draft quotations, with your approval before anything goes out.'],
         'sarafbook' => ['name' => 'SarafBook — Sarafi Accounting', 'description' => 'Accounts, exchange, hawala and customer statements in every currency.'],
+        'tenders' => ['name' => 'Tenders.af — Tenders in Afghanistan', 'description' => 'Tenders from NGOs, UN agencies, government and companies, with alerts.'],
+        'zirak' => ['name' => 'Zirak — AI Classes in Dari and Pashto', 'description' => 'Five levels, from a first chat with AI to paid work.'],
         'manufacturing' => ['name' => 'Karkhana — Manufacturing ERP', 'description' => 'Recipes, production batches, lab checks, stock, sales and accounting for factories.'],
         'transport' => ['name' => 'Fida Transport — Cargo & Transit System', 'description' => 'Containers from loading to warehouse, with agents’ costs, customers and freight profit.'],
         'duebook' => ['name' => 'DueBook — Renewals & Client Payments', 'description' => 'Who should pay, how much and when, with reminders before each due date.'],

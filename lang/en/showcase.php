@@ -23,6 +23,17 @@ return [
     'featured_chat' => 'The chat button on this site is a Kaarvia agent.',
     'badge' => 'Kaarvia: AI agents that work for your business',
 
+    'upcoming' => [
+        'tag' => 'Upcoming',
+        'status' => 'In development, not on sale yet',
+        'name' => 'Kaarvia Security Enterprise',
+        'tagline' => 'AI agents that help an institution’s own security team read its alerts, while people make every decision.',
+        'summary' => 'It collects approved alerts from the security tools an institution already has, groups related ones into cases and prepares the findings with their evidence. A person confirms, approves and closes each case. It installs on the institution’s own servers.',
+        'points' => ['Works beside the security tools already in place', 'Installed inside your own network', 'Every decision has a named person and a record'],
+        'cta' => 'Ask to hear when it is ready',
+        'note' => 'An early version with fictional data.',
+    ],
+
     'slides' => ['label' => 'Our systems', 'previous' => 'Previous system', 'next' => 'Next system', 'pause' => 'Stop the slideshow'],
 
     'items' => [
@@ -77,6 +88,32 @@ return [
                 'Separate cash for sales and finance',
             ],
             'shots' => ['sales' => 'Project sales dashboard', 'units' => 'Available units', 'owners' => 'Owners’ dashboard', 'dashboard' => 'Dashboard'],
+        ],
+        'tenders' => [
+            'name' => 'Tenders.af',
+            'category' => 'Tenders in Afghanistan',
+            'tagline' => 'Tenders from NGOs, UN agencies, government and private buyers in one place, sent to you by email and WhatsApp.',
+            'summary' => 'A company registers for free, chooses its sectors and provinces, and hears about the tenders that match. Buyers can post a tender free of charge at the moment. The full details, the documents and a bid price calculator open on a paid plan, from 600 AFN a month.',
+            'points' => [
+                'Search by sector, province, kind of tender and buyer',
+                'Alerts by email and WhatsApp for your sectors',
+                'A free company directory with checked licences',
+                'Prices in afghani, and in dollars for NGOs',
+            ],
+            'shots' => ['home' => 'Home and province map', 'tender' => 'A tender', 'how' => 'How it works'],
+        ],
+        'zirak' => [
+            'name' => 'Zirak',
+            'category' => 'AI classes in Dari and Pashto',
+            'tagline' => 'Learn to use AI step by step in Dari and Pashto, from your first chat to paid work.',
+            'summary' => 'Zirak is an online institute for Afghanistan. Its AI path has five levels, each with short classes, practice, a test and a certificate. Level 1 is free. Zirak Plus opens every level and course for 999 AFN for 30 days, paid with HesabPay.',
+            'points' => [
+                'Level 1 is free for beginners',
+                'An AI tutor that answers questions about the class',
+                'Made for phones and slow internet',
+                'Certificates anyone can check online',
+            ],
+            'shots' => ['home' => 'Home', 'levels' => 'The five levels', 'level' => 'Level 1: AI Basics'],
         ],
         'manufacturing' => [
             'name' => 'Karkhana',

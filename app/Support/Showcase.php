@@ -54,6 +54,12 @@ class Showcase
         return $item['site'] ?? LocalizedUrl::path('/products').'#product-'.$item['key'];
     }
 
+    /** The id of a product's place on /products. */
+    public static function anchor(string $key): string
+    {
+        return $key === 'kaarvia' ? 'kaarvia' : 'product-'.$key;
+    }
+
     /** A URL from config('website.products'): external addresses are kept as they are. */
     public static function url(string $url): string
     {

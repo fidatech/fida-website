@@ -3,7 +3,7 @@
 <ul class="sc-cards">
     @foreach(Showcase::all() as $key => $item)
         @continue($key === 'kaarvia')
-        <li style="--sc-accent: {{ $item['accent'] }}">
+        <li style="--sc-accent: {{ $item['accent'] }}; {{ \App\Support\TopicArt::backdrop($key) }}">
             <a href="{{ LocalizedUrl::path('/products') }}#product-{{ $key }}" data-track-event="product_view" data-track-label="{{ $key }}">
                 @if($item['app'])
                     <span class="sc-card-shot sc-card-app">

@@ -370,19 +370,21 @@ document.querySelectorAll('[data-form-elapsed]').forEach((field) => {
     });
 });
 
-// Product screens: a click on a small screen shows it in the large frame. Without this script the
-// small screens are plain links to the image.
+// Product screens: all of them already lie on the monitor, so choosing one only fades it in.
 document.querySelectorAll('[data-showcase-gallery]').forEach((gallery) => {
-    const main = gallery.querySelector('[data-showcase-main]');
-    gallery.querySelectorAll('[data-showcase-thumb]').forEach((thumb) => {
-        thumb.addEventListener('click', (event) => {
-            if (!main || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const screens = [...gallery.querySelectorAll('[data-showcase-screen]')];
+    const links = [...gallery.querySelectorAll('[data-showcase-thumb]')];
+    links.forEach((link, index) => {
+        link.addEventListener('click', (event) => {
+            if (!screens[index] || event.metaKey || event.ctrlKey || event.shiftKey) return;
             event.preventDefault();
-            main.srcset = thumb.dataset.srcset;
-            main.src = thumb.dataset.src;
-            main.alt = thumb.dataset.alt;
-            gallery.querySelectorAll('[data-showcase-thumb]').forEach((other) => other.removeAttribute('aria-current'));
-            thumb.setAttribute('aria-current', 'true');
+            screens.forEach((screen, i) => {
+                screen.classList.toggle('is-shown', i === index);
+                screen.toggleAttribute('aria-hidden', i !== index);
+                if (i !== index) screen.setAttribute('aria-hidden', 'true');
+            });
+            links.forEach((other) => other.removeAttribute('aria-current'));
+            link.setAttribute('aria-current', 'true');
         });
     });
 });

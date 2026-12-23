@@ -8,7 +8,7 @@
     $interest = $interest ?? null;
     $proposalUrl = LocalizedUrl::path('/contact').($interest ? '?'.http_build_query(['interest' => $interest]) : '').'#contact';
 @endphp
-<section class="mx-page-hero">
+<section class="mx-page-hero" style="{{ \App\Support\TopicArt::header($interest ?? request()->path()) }}">
     <div class="mx-wrap">
         <nav class="mx-crumbs" aria-label="{{ __('website.page.breadcrumbs') }}">
             <a href="{{ LocalizedUrl::path('/') }}">{{ __('website.page.home') }}</a>

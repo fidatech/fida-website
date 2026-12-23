@@ -369,3 +369,20 @@ document.querySelectorAll('[data-form-elapsed]').forEach((field) => {
         field.value = String(Math.round(performance.now() - formOpenedAt));
     });
 });
+
+// Product screens: a click on a small screen shows it in the large frame. Without this script the
+// small screens are plain links to the image.
+document.querySelectorAll('[data-showcase-gallery]').forEach((gallery) => {
+    const main = gallery.querySelector('[data-showcase-main]');
+    gallery.querySelectorAll('[data-showcase-thumb]').forEach((thumb) => {
+        thumb.addEventListener('click', (event) => {
+            if (!main || event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            main.srcset = thumb.dataset.srcset;
+            main.src = thumb.dataset.src;
+            main.alt = thumb.dataset.alt;
+            gallery.querySelectorAll('[data-showcase-thumb]').forEach((other) => other.removeAttribute('aria-current'));
+            thumb.setAttribute('aria-current', 'true');
+        });
+    });
+});

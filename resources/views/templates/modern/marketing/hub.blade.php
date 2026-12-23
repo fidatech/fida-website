@@ -24,7 +24,39 @@
 </section>
 @endif
 
-@if(config("website.content_hubs.{$hubLayout}"))
+@if($hubLayout === 'products')
+@include('marketing.templates.modern.partials.showcase-feature', ['eager' => true])
+<section class="mx-section mx-section-soft sc-list" aria-labelledby="showcase-title">
+    <div class="mx-wrap">
+        <header class="mx-section-head">
+            <h2 id="showcase-title">{{ __('showcase.title') }}</h2>
+            <p>{{ __('showcase.intro') }}</p>
+        </header>
+        @foreach(\App\Support\Showcase::all() as $key => $item)
+            @continue($key === 'kaarvia')
+            @include('marketing.templates.modern.partials.showcase-row', ['item' => $item])
+        @endforeach
+    </div>
+</section>
+<section class="mx-section mx-section-tight" aria-labelledby="more-products-title">
+    <div class="mx-wrap">
+        <header class="mx-section-head">
+            <h2 id="more-products-title">{{ __('showcase.more_title') }}</h2>
+            <p>{{ __('showcase.more_intro') }}</p>
+        </header>
+        <div class="mx-card-grid">
+            @foreach(config('website.more_products', []) as $product)
+                <a class="mx-card" href="{{ LocalizedUrl::path($product['url']) }}">
+                    <span class="mx-card-icon" aria-hidden="true">{{ mb_strtoupper(mb_substr($product['key'], 0, 1)) }}</span>
+                    <h3>{{ __("website.products.{$product['key']}.name") }}</h3>
+                    <p>{{ __("website.products.{$product['key']}.description") }}</p>
+                    <b>{{ __('website.solutions.learn_more') }}</b>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+@elseif(config("website.content_hubs.{$hubLayout}"))
 <section class="mx-section">
     <div class="mx-wrap">
         <header class="mx-section-head">

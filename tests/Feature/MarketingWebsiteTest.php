@@ -713,17 +713,23 @@ class MarketingWebsiteTest extends TestCase
     public function test_products_hub_and_menus_show_the_broader_portfolio(): void
     {
         $this->seed(WebsiteSeeder::class);
+        // The live site runs the modern template, which shows the product screens.
+        config()->set('website.appearance.default_template', 'modern');
 
         $this->get('/products')
             ->assertOk()
             ->assertSee('Explore Fida software products and the wider portfolio')
-            ->assertSee('<li id="system-petromin-erp">', false)
+            ->assertSee('id="kaarvia"', false)
+            ->assertSee('images/products/kaarvia/console.webp', false)
+            ->assertSee('id="product-sarafbook"', false)
+            ->assertSee('href="https://getduebook.com"', false)
+            ->assertSee('images/products/transport/containers.webp', false)
             ->assertSee('<li id="system-contentos">', false)
-            ->assertSee('/products#system-petromin-erp')
             ->assertSee('Darmal — Pharmacy &amp; Pharmaceutical ERP', false)
             ->assertSee('Ograyi — Account Manager (Mobile App)')
-            ->assertSee('Prime Sarafi — Sarafi Management System')
-            ->assertSee('Realist ERP — Real Estate Management System')
+            ->assertDontSee('Petromin ERP')
+            ->assertDontSee('YuanRemit')
+            ->assertDontSee('Chilgoza')
             ->assertDontSee('<li id="system-real-estate-company-website-platform">', false)
             ->assertDontSee('<li id="system-technology-company-website-platform">', false);
 
@@ -1525,10 +1531,14 @@ class MarketingWebsiteTest extends TestCase
         $this->get('/projects')
             ->assertOk()
             ->assertSee('Realist ERP')
-            ->assertSee('Petromin ERP')
-            ->assertSee('Tameer ERP')
-            ->assertSee('YuanRemit')
-            ->assertSee('CargoFlow')
+            ->assertDontSee('Petromin ERP')
+            ->assertDontSee('Tameer ERP')
+            ->assertDontSee('YuanRemit')
+            ->assertDontSee('CargoFlow')
+            ->assertDontSee('Fida Business Suite')
+            ->assertDontSee('Chilgoza Market System')
+            ->assertDontSee('Fida Mining ERP')
+            ->assertDontSee('WeSarafi')
             ->assertSee('Approval-Based Expense System')
             ->assertSee('Salt Mining ERP')
             ->assertSee('Carton Factory ERP')
@@ -1540,12 +1550,12 @@ class MarketingWebsiteTest extends TestCase
         $this->get('/fa/projects')
             ->assertOk()
             ->assertSee('محصولات و پروژه‌ها')
-            ->assertSee('Petromin ERP');
+            ->assertDontSee('Petromin ERP');
 
         $this->get('/ps/projects')
             ->assertOk()
             ->assertSee('محصولات او پروژې')
-            ->assertSee('CargoFlow');
+            ->assertDontSee('CargoFlow');
     }
 
     public function test_software_company_keyword_cluster_has_distinct_topics_and_useful_content(): void

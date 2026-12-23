@@ -14,4 +14,10 @@
             'chips' => $productProfile['features'],
         ])
     @endif
+    @if($showcaseItem = \App\Support\Showcase::forPage($page->slug))
+        <section class="sc-product-screens" aria-label="{{ __('showcase.screens') }}">
+            @include('marketing.templates.modern.partials.showcase-gallery', ['item' => $showcaseItem])
+            @include('marketing.templates.modern.partials.showcase-links', ['item' => $showcaseItem, 'primary' => false])
+        </section>
+    @endif
 @endsection

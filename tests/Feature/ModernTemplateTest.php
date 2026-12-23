@@ -34,7 +34,12 @@ class ModernTemplateTest extends TestCase
             ->assertSee('Fida Academy')
             ->assertSee('Linux administration')
             ->assertSee('Prime Sarafi')
-            ->assertSee('Petromin ERP')
+            ->assertSee('id="kaarvia"', false)
+            ->assertSee('href="https://kaarvia.com"', false)
+            ->assertSee('images/products/kasib/dashboard-720.webp', false)
+            ->assertDontSee('Petromin ERP')
+            ->assertDontSee('Purchase request #219')
+            ->assertDontSee('Product illustration with sample data')
             ->assertSee('action="'.route('leads.store').'"', false)
             ->assertDontSee('SECURE CHANNEL / 256-BIT')
             ->assertDontSee('FIDA SYSTEM STATUS');

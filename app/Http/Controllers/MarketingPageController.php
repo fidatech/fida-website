@@ -156,11 +156,14 @@ class MarketingPageController extends Controller
             return null;
         }
 
-        // The four detailed product profiles already appear above the catalogue.
-        // Bespoke company websites belong to the Projects hub.
+        // The products with screens and the smaller product pages already appear above the catalogue.
+        // Bespoke company websites belong to the Projects hub. The rest are systems the company no
+        // longer shows (hidden at the owner's request, December 2026).
         $exclude = [
             'Realist ERP', 'Prime Sarafi', 'Darmal ERP', 'OGRAYI',
             'Real Estate Company Website Platform', 'Technology Company Website Platform',
+            'Petromin ERP', 'Tameer ERP', 'WeSarafi', 'YuanRemit', 'CargoFlow',
+            'Fida Business Suite', 'Chilgoza Market System', 'Fida Mining ERP',
         ];
 
         foreach ($exclude as $name) {

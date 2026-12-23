@@ -6,7 +6,6 @@
 
     $currentLocale = app()->getLocale();
     $otherLocales = collect(config('website.locales'))->except($currentLocale);
-    $systems = config('website.portfolio_systems', []);
     $tracks = config('website.modern.academy_tracks', []);
     $trainingUrl = fn (string $interest) => LocalizedUrl::path('/contact').'?request=training&interest='.$interest.'#contact';
     $softwareLinks = $solutionPages['software']->take(8);
@@ -17,7 +16,7 @@
 @section('content')
 <section class="mx-hero">
     <div class="mx-wrap mx-hero-copy">
-        <a class="mx-badge" href="{{ $trainingUrl('academy') }}"><b>{{ __('modern.hero.badge_tag') }}</b>{{ __('modern.hero.badge') }}</a>
+        <a class="mx-badge" href="#kaarvia" data-track-event="cta_click" data-track-label="hero_kaarvia"><b>{{ __('showcase.featured_tag') }}</b>{{ __('showcase.badge') }}</a>
         <h1>{{ __('modern.hero.title') }}</h1>
         <p class="mx-hero-translations">
             @foreach($otherLocales as $code => $language)
@@ -31,7 +30,6 @@
         </div>
     </div>
     <div class="mx-wrap">
-        @include('marketing.templates.modern.partials.product-stage')
         <dl class="mx-figures" aria-label="{{ __('modern.figures.label') }}">
             @foreach(config('website.modern.figures', []) as $figure)
                 <div>
@@ -43,7 +41,9 @@
     </div>
 </section>
 
-<section class="mx-section" id="what-we-do">
+@include('marketing.templates.modern.partials.showcase-feature')
+
+<section class="mx-section mx-section-soft" id="what-we-do">
     <div class="mx-wrap">
         <header class="mx-section-head">
             <h2>{{ __('modern.bento.title') }}</h2>
@@ -61,12 +61,6 @@
                         <li>{{ $module }}</li>
                     @endforeach
                 </ul>
-                <div class="mx-flow" aria-hidden="true" lang="en" dir="ltr">
-                    <div><i>✓</i>Purchase request #219 · Finance<b>Approved</b></div>
-                    <div><i>✓</i>Payroll · October · 142 staff<b>Posted</b></div>
-                    <div><i class="wait">2</i>Stock transfer · Kabul → Mazar<b class="wait">Awaiting</b></div>
-                    <div><i>✓</i>Donor report · Q3 · INGO<b>Sent</b></div>
-                </div>
                 <ul class="mx-tile-links">
                     @foreach($softwareLinks as $navPage)
                         <li><a href="{{ LocalizedUrl::path('/'.$navPage->slug) }}">{{ ModernNav::label($navPage->translation('title')) }}</a></li>
@@ -81,11 +75,8 @@
                     <p>{{ __('modern.bento.products_description') }}</p>
                 </div>
                 <ul class="mx-product-grid">
-                    @foreach($products as $product)
-                        <li><a href="{{ LocalizedUrl::path($product['url']) }}" data-track-event="product_view" data-track-label="{{ $product['key'] }}"><b aria-hidden="true">{{ mb_strtoupper(mb_substr($product['key'], 0, 1)) }}</b>{{ ModernNav::productShortName(__("website.products.{$product['key']}.name")) }}</a></li>
-                    @endforeach
-                    @foreach(array_slice($systems, 0, 6) as $system)
-                        <li><a href="{{ LocalizedUrl::path('/products') }}#system-{{ $system['slug'] }}"><b aria-hidden="true">{{ mb_strtoupper(mb_substr($system['name'], 0, 1)) }}</b>{{ ModernNav::systemName($system) }}</a></li>
+                    @foreach(\App\Support\Showcase::all() as $key => $item)
+                        <li><a href="{{ LocalizedUrl::path('/products') }}#product-{{ $key }}" data-track-event="product_view" data-track-label="{{ $key }}"><b aria-hidden="true">{{ mb_strtoupper(mb_substr(__("showcase.items.{$key}.name"), 0, 1)) }}</b>{{ __("showcase.items.{$key}.name") }}</a></li>
                     @endforeach
                 </ul>
                 <a class="mx-tile-cta" href="{{ LocalizedUrl::path('/products') }}">{{ __('modern.bento.products_cta') }}</a>
@@ -124,8 +115,7 @@
                 </div>
                 <a class="mx-course" href="{{ $trainingUrl('academy-linux') }}">
                     <span class="mx-course-head"><b>{{ __('modern.academy.tracks.linux.title') }}</b><small>{{ __('modern.bento.course_meta') }}</small></span>
-                    <span class="mx-course-bar" aria-hidden="true"><i></i></span>
-                    <span class="mx-course-foot"><small>{{ __('modern.bento.course_progress') }}</small><strong>{{ __('modern.bento.certificate') }}</strong></span>
+                    <span class="mx-course-foot"><strong>{{ __('modern.bento.certificate') }}</strong></span>
                 </a>
                 <ul class="mx-chips mx-chips-tracks">
                     @foreach(array_diff($tracks, ['linux']) as $track)
@@ -138,38 +128,21 @@
     </div>
 </section>
 
-<section class="mx-section mx-section-soft" id="products">
+<section class="mx-section" id="products" aria-labelledby="products-title">
     <div class="mx-wrap">
         <header class="mx-section-head">
-            <h2>{{ __('modern.products.title') }}</h2>
-            <p>{{ __('modern.products.intro') }}</p>
+            <h2 id="products-title">{{ __('showcase.title') }}</h2>
+            <p>{{ __('showcase.intro') }}</p>
         </header>
-        <div class="mx-catalog" role="table" aria-label="{{ __('modern.nav.products') }}">
-            <div class="mx-catalog-row mx-catalog-head" role="row">
-                <span role="columnheader">{{ __('modern.products.col_name') }}</span>
-                <span role="columnheader">{{ __('modern.products.col_does') }}</span>
-            </div>
-            @foreach($products as $product)
-                <a class="mx-catalog-row mx-catalog-flagship" role="row" href="{{ LocalizedUrl::path($product['url']) }}" data-track-event="product_view" data-track-label="{{ $product['key'] }}">
-                    <span role="cell" class="mx-catalog-name"><b aria-hidden="true">{{ mb_strtoupper(mb_substr($product['key'], 0, 1)) }}</b>{{ __("website.products.{$product['key']}.name") }}</span>
-                    <span role="cell">{{ __("website.products.{$product['key']}.description") }}</span>
-                </a>
-            @endforeach
-            @foreach(array_slice($systems, 0, 8) as $system)
-                <a class="mx-catalog-row" role="row" href="{{ LocalizedUrl::path('/products') }}#system-{{ $system['slug'] }}">
-                    <span role="cell" class="mx-catalog-name"><b aria-hidden="true">{{ mb_strtoupper(mb_substr($system['name'], 0, 1)) }}</b>{{ ModernNav::systemName($system) }}</span>
-                    <span role="cell">{{ ModernNav::systemDescription($system) }}</span>
-                </a>
-            @endforeach
-        </div>
+        @include('marketing.templates.modern.partials.showcase-cards')
         <div class="mx-actions mx-actions-center">
-            <a class="mx-button mx-button-dark" href="{{ LocalizedUrl::path('/products') }}">{{ __('modern.products.all') }}</a>
+            <a class="mx-button mx-button-dark" href="{{ LocalizedUrl::path('/products') }}">{{ __('showcase.all') }}</a>
             <a class="mx-button mx-button-light" href="{{ LocalizedUrl::path('/contact') }}?request=erp#contact">{{ __('modern.products.demo') }}</a>
         </div>
     </div>
 </section>
 
-<section class="mx-section" id="academy">
+<section class="mx-section mx-section-soft" id="academy">
     <div class="mx-wrap mx-academy">
         <div class="mx-academy-panel">
             <h2>{{ __('modern.academy.title') }}</h2>
@@ -194,7 +167,7 @@
     </div>
 </section>
 
-<section class="mx-section mx-section-soft" id="process">
+<section class="mx-section" id="process">
     <div class="mx-wrap">
         <header class="mx-section-head">
             <h2>{{ __('modern.process.title') }}</h2>

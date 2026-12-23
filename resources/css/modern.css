@@ -2898,6 +2898,17 @@ html[dir="rtl"] .mx-page-hero h1 {
 .sc-upcoming h2 { font-size: clamp(26px, 3vw, 36px); line-height: 1.15; }
 @media (max-width: 900px) { .sc-upcoming { grid-template-columns: minmax(0, 1fr); } }
 
+/* Planned work: a quiet strip under the announced product */
+.sc-planned { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 20px 28px; align-items: center; margin-top: 20px; padding: clamp(22px, 2.6vw, 34px) clamp(24px, 3.6vw, 48px); border: 1px solid #dde4ea; border-radius: 28px; background: #fff; }
+.sc-planned-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 18px; background: #f1ecfd; color: #5b2fc4; }
+.sc-planned-tag { margin: 0 0 4px !important; color: #5b2fc4 !important; font-size: 13px !important; font-weight: 700; }
+.sc-planned h3 { margin: 0 0 6px; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; }
+.sc-planned p { margin: 0; max-width: 62ch; }
+.sc-planned ul { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0; padding: 0; list-style: none; }
+.sc-planned li { display: inline-flex; align-items: center; gap: 7px; color: var(--mx-ink); font-size: 15px; font-weight: 600; }
+.sc-planned li svg { color: #5b2fc4; }
+@media (max-width: 900px) { .sc-planned { grid-template-columns: minmax(0, 1fr); justify-items: start; } }
+
 /* Products menu: two columns of products, so it fits on a laptop screen. */
 @media (min-width: 1101px) {
     .site-template-modern .mx-mega-products { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }

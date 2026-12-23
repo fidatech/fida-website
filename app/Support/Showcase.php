@@ -21,6 +21,12 @@ class Showcase
         return $items;
     }
 
+    /** How many systems /products lists; announced and planned ones are not counted. */
+    public static function count(): int
+    {
+        return count(self::all()) + count(config('website.more_products', [])) + count(config('website.portfolio_systems', []));
+    }
+
     /** @return array<string, mixed>|null */
     public static function find(string $key): ?array
     {

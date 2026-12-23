@@ -34,6 +34,15 @@ return [
         'note' => 'An early version with fictional data.',
     ],
 
+    'planned' => [
+        'tag' => 'Planned',
+        'name' => 'AI video production',
+        'summary' => 'After that comes a system that produces videos with AI. Development has not started yet, so tell us what you would use it for.',
+        'uses_label' => 'What it is meant for',
+        'uses' => ['ads' => 'Advertisements', 'training' => 'Staff training', 'courses' => 'Online courses', 'films' => 'Film making'],
+        'cta' => 'Tell us what you need',
+    ],
+
     'slides' => ['label' => 'Our systems', 'previous' => 'Previous system', 'next' => 'Next system', 'pause' => 'Stop the slideshow'],
 
     'items' => [

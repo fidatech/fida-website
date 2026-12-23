@@ -35,7 +35,7 @@
             @foreach(config('website.modern.figures', []) as $figure)
                 <div>
                     <dt>{{ __("modern.figures.{$figure['key']}") }}</dt>
-                    <dd><bdi dir="ltr">{{ $figure['value'] }}</bdi></dd>
+                    <dd><bdi dir="ltr">{{ $figure['value'] ?? \App\Support\Showcase::count() }}</bdi></dd>
                 </div>
             @endforeach
         </dl>

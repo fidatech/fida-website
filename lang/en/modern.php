@@ -67,7 +67,7 @@ return [
     ],
     'figures' => [
         'label' => 'Fida Technologies in numbers',
-        'products' => 'products in use',
+        'products' => 'systems built by our team',
         'solutions' => 'software and infrastructure solutions',
         'industries' => 'industries served',
         'sarafi' => 'sarafi and exchange clients',
@@ -88,7 +88,6 @@ return [
         'intro' => 'Each product handles the daily work of one kind of business. We configure it, move your existing records over and train your staff.',
         'col_name' => 'Product',
         'col_does' => 'What it handles',
-        'all' => 'Browse all 40+ products',
         'demo' => 'Book a demo',
     ],
     'academy' => [
@@ -165,7 +164,7 @@ return [
         'help' => 'Not sure where to start?',
         'help_link' => 'Talk to our team',
         'software' => ['kicker' => 'Software', 'title' => '32 solutions, one team', 'text' => 'ERP, finance, HR and industry systems, built and supported in Kabul.', 'cta' => 'All software solutions'],
-        'products' => ['kicker' => 'Products', 'title' => '40+ ready systems', 'text' => 'Configured for your business, with your records moved over and staff trained.', 'cta' => 'Browse all products'],
+        'products' => ['kicker' => 'Products', 'title' => ':count systems built by our team', 'text' => 'Configured for your business, with your records moved over and staff trained.', 'cta' => 'Browse all products'],
         'infrastructure' => ['kicker' => 'Infrastructure', 'title' => 'Networks, servers and security', 'text' => 'Networks, servers, cloud and security, designed and managed by the same team.', 'cta' => 'Plan a project'],
         'industries' => ['kicker' => 'Industries', 'title' => '20+ sectors served', 'text' => 'Workflows already shaped for how each sector works in Afghanistan.', 'cta' => 'All industries'],
         'academy' => ['kicker' => 'Fida Academy', 'title' => 'Skills taught by working engineers', 'text' => 'Practical courses for individuals and staff teams, in Dari, Pashto and English.', 'cta' => 'Ask about a course'],

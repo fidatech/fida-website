@@ -350,6 +350,8 @@ return [
     ],
     // Announced and not on sale yet: shown in its own section, never in the product lists.
     'upcoming' => ['key' => 'kaarvia_security', 'image' => 'images/products/kaarvia-security/console'],
+    // Planned work without a product or screens yet: the topics shown with it, and the icon of each (texts in lang showcase.php).
+    'planned' => ['key' => 'ai_video', 'uses' => ['ads' => 'growth', 'training' => 'users', 'courses' => 'cap', 'films' => 'film']],
     // The footer names only these; the rest are one link away on /products.
     'footer_products' => ['kaarvia', 'prime', 'realist', 'kasib', 'tenders', 'zirak'],
     // The home page slideshow, in this order, with the two colors of each card. White text sits on the first one.
@@ -402,7 +404,8 @@ return [
             'infrastructure' => ['network-infrastructure-operations-afghanistan', 'data-center-it-infrastructure-afghanistan', 'cloud-server-infrastructure-afghanistan', 'cybersecurity-solutions-afghanistan'],
         ],
         'figures' => [
-            ['value' => '40+', 'key' => 'products'],
+            // null: counted from the products listed on /products (Showcase::count()).
+            ['value' => null, 'key' => 'products'],
             ['value' => '32', 'key' => 'solutions'],
             ['value' => '20+', 'key' => 'industries'],
             ['value' => '30+', 'key' => 'sarafi'],

@@ -28,8 +28,8 @@ class ModernTemplateTest extends TestCase
             ->assertOk()
             ->assertViewIs('marketing.templates.modern.home')
             ->assertSee('site-template-modern', false)
-            ->assertSeeInOrder(['Software, infrastructure and training', 'for organizations in Afghanistan.'])
-            ->assertSeeInOrder(['data-hero-slides', 'class="mx-figures"', 'id="academy"', 'id="what-we-do"', 'data-belt'], false)
+            ->assertSee('Software, infrastructure and training for organizations in Afghanistan.')
+            ->assertSeeInOrder(['data-hero-slides', 'class="mx-four"', 'class="mx-figures"', 'id="academy"', 'id="what-we-do"', 'data-belt'], false)
             ->assertSee('Everything your organization runs on')
             ->assertSee('Infrastructure and security')
             ->assertSee('Fida Academy')
@@ -51,9 +51,7 @@ class ModernTemplateTest extends TestCase
     public function test_the_homepage_headline_is_shown_in_each_language(): void
     {
         foreach (['en' => '/', 'fa' => '/fa', 'ps' => '/ps'] as $locale => $path) {
-            $parts = array_column(trans('modern.hero.title_parts', [], $locale), 'text');
-            $this->assertSame(trans('modern.hero.title', [], $locale), implode(' ', $parts));
-            $this->get($path)->assertOk()->assertSeeInOrder($parts);
+            $this->get($path)->assertOk()->assertSeeInOrder([trans('modern.hero.eyebrow', [], $locale), trans('modern.hero.title', [], $locale), trans('modern.hero.four.support', [], $locale)]);
         }
 
         $this->get('/ps')

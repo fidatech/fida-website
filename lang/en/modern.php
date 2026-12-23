@@ -36,10 +36,9 @@ return [
     ],
     'hero' => [
         'title' => 'Software, infrastructure and training for organizations in Afghanistan.',
-        'title_parts' => [
-            ['text' => 'Software, infrastructure and training', 'quiet' => false],
-            ['text' => 'for organizations in Afghanistan.', 'quiet' => true],
-        ],
+        'eyebrow' => 'Fida Technologies',
+        'short_lead' => 'ERP and business systems, networks and staff training, in English, Dari and Pashto.',
+        'four' => ['software' => 'Software and ERP', 'infrastructure' => 'Networks and Security', 'training' => 'Staff Training', 'support' => 'Ongoing Support'],
         'lead' => 'We build ERP, finance and industry systems, set up the networks and servers they run on, and train the people who use them. In English, Dari and Pashto.',
         'primary' => 'Request a proposal',
         'secondary' => 'Browse products',

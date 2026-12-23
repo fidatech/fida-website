@@ -7,6 +7,9 @@ namespace App\Support;
  */
 final class TopicArt
 {
+    /** Raise it when the drawings change, so browsers do not keep the old ones. */
+    private const VERSION = 2;
+
     /** The first keyword found in the slug decides, so the narrower words come first. */
     private const KEYWORDS = [
         'cybersecurity' => 'security', 'security' => 'security',
@@ -68,6 +71,6 @@ final class TopicArt
 
     private static function file(string $name): string
     {
-        return "/images/art/{$name}.svg";
+        return "/images/art/{$name}.svg?v=".self::VERSION;
     }
 }

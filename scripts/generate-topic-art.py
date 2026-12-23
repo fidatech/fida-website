@@ -57,7 +57,7 @@ def mark(kind, x, y, size, color, width=1.6):
 
 
 def chip(kind, x, y, size, tone, shape):
-    fill, ink, edge = {'light': ('#fff', NAVY, '#cfd9e1'), 'navy': (NAVY, '#ffb35c', NAVY), 'orange': (ORANGE, '#fff', ORANGE)}[tone]
+    fill, ink, edge = {'light': ('#fff', NAVY, '#9fb0bc'), 'navy': ('#fff', NAVY, NAVY), 'orange': ('#fff', ORANGE, ORANGE)}[tone]
     radius = size / 2 if shape == 'round' else size * .28
     return f'<rect x="{x - size / 2:.1f}" y="{y - size / 2:.1f}" width="{size}" height="{size}" rx="{radius:.1f}" fill="{fill}" stroke="{edge}" stroke-width="1.4"/>' + mark(kind, x, y, size * .5, ink)
 

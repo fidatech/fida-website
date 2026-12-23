@@ -442,7 +442,7 @@ html[dir="rtl"] .site-template-modern :where(h1, h2, h3) {
 /* ---------- Hero ---------- */
 
 .mx-hero {
-    padding-top: clamp(36px, 4vw, 52px);
+    padding-top: clamp(12px, 1.6vw, 24px);
     text-align: center;
 }
 
@@ -3357,13 +3357,13 @@ html[dir="rtl"] .mx-page-hero h1 {
    it is a registered number the cards slide along the curve. Without trigonometry support it is a plain scroll row. */
 @property --i { syntax: "<number>"; inherits: true; initial-value: 0; }
 
-.mx-hero-copy { position: relative; z-index: 2; }
-.mx-hero::before { content: ""; position: absolute; top: 0; left: 50%; z-index: -1; width: min(760px, 96vw); aspect-ratio: 521 / 403; transform: translateX(-50%); background: var(--mx-map) center / contain no-repeat; opacity: .4; pointer-events: none; }
+.mx-hero-copy { position: relative; z-index: 0; margin-top: clamp(36px, 4vw, 56px); }
+.mx-hero-copy::before { content: ""; position: absolute; top: -40px; left: 50%; z-index: -1; width: min(620px, 96vw); aspect-ratio: 521 / 403; transform: translateX(-50%); background: var(--mx-map) center / contain no-repeat; opacity: .4; pointer-events: none; }
 .mx-hero-translations { margin-top: 16px; }
 .mx-hero-lead { margin-top: 12px; }
 .mx-hero-copy .mx-actions { margin-top: 22px; }
 
-.hs { --w: clamp(150px, 14.6vw, 280px); position: relative; margin-top: clamp(20px, 2.4vw, 36px); overflow-x: clip; }
+.hs { --w: clamp(150px, 14.6vw, 280px); position: relative; overflow-x: clip; }
 .hs-track { display: flex; gap: 16px; margin: 0; padding: 0 16px; overflow-x: auto; list-style: none; direction: ltr; }
 .hs-item { flex: none; }
 .hs .hs-card { position: relative; display: block; width: var(--w); height: calc(var(--w) * 1.32); overflow: hidden; border-radius: calc(var(--w) * .1); background: linear-gradient(165deg, var(--a), var(--b)); color: #fff; font-size: calc(var(--w) / 15); line-height: 1.3; text-align: start; text-decoration: none; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; outline: 1px solid transparent; }
@@ -3382,7 +3382,7 @@ html[dir="rtl"] .mx-page-hero h1 {
     .hs-item.is-jump { transition: none; }
 }
 
-.hs-foot { position: relative; z-index: 2; display: grid; justify-items: center; gap: 14px; margin-top: 6px; }
+.hs-foot { position: relative; z-index: 2; display: grid; justify-items: center; gap: 12px; margin-top: 0; }
 .hs-captions { display: grid; }
 .hs-caption { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity .4s ease; }
 .hs-caption.is-active { visibility: visible; opacity: 1; }
@@ -3397,7 +3397,7 @@ html[dir="rtl"] .mx-page-hero h1 {
 .hs-controls svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .hs-controls [aria-pressed=true] .hs-pause, .hs-controls [aria-pressed=false] .hs-play { display: none; }
 
-.mx-hero > .mx-wrap:last-child { margin-top: clamp(32px, 4vw, 52px); }
+.mx-hero > .mx-wrap:last-child { position: relative; z-index: 1; margin-top: clamp(32px, 4vw, 52px); }
 .mx-figures { border: 1px solid #f0e6dd; box-shadow: 0 24px 50px -34px rgba(15, 33, 48, .4); }
 
 @media (max-width: 620px) {
@@ -3406,4 +3406,7 @@ html[dir="rtl"] .mx-page-hero h1 {
 }
 @media (prefers-reduced-motion: reduce) {
     .hs-item, .hs-caption { transition: none; }
+}
+@media (max-width: 900px) {
+    .site-template-modern .mx-figures > div { padding-inline: 18px; }
 }

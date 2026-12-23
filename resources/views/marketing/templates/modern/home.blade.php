@@ -15,6 +15,7 @@
 
 @section('content')
 <section class="mx-hero">
+    @include('marketing.templates.modern.partials.hero-slides')
     <div class="mx-wrap mx-hero-copy">
         <a class="mx-badge" href="#kaarvia" data-track-event="cta_click" data-track-label="hero_kaarvia"><b>{{ __('showcase.featured_tag') }}</b>{{ __('showcase.badge') }}</a>
         <h1>{{ __('modern.hero.title') }}</h1>
@@ -29,7 +30,6 @@
             <a class="mx-button mx-button-light" href="{{ LocalizedUrl::path('/products') }}" data-track-event="cta_click" data-track-label="modern_hero_products">{{ __('modern.hero.secondary_count') }}</a>
         </div>
     </div>
-    @include('marketing.templates.modern.partials.hero-slides')
     <div class="mx-wrap">
         <dl class="mx-figures" aria-label="{{ __('modern.figures.label') }}">
             @foreach(config('website.modern.figures', []) as $figure)

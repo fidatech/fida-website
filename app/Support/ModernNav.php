@@ -21,7 +21,8 @@ final class ModernNav
 
     public static function label(string $title): string
     {
-        $label = trim($title);
+        // Pashto puts the country first: "په افغانستان کې د روغتون …" becomes "روغتون …".
+        $label = preg_replace('/^په افغانستان کې (?:د )?/u', '', trim($title)) ?? trim($title);
 
         foreach (self::LOCATION_SUFFIXES as $suffix) {
             if (mb_strlen($label) > mb_strlen($suffix) && str_ends_with($label, $suffix)) {
@@ -58,12 +59,16 @@ final class ModernNav
 
     /**
      * Industry chips: "Construction ERP Software in Afghanistan" becomes "Construction".
-     * Only English wording is trimmed; Dari and Pashto titles keep their full short label.
+     * In Dari the software words come first, in Pashto last.
      */
     public static function industryShortName(string $title): string
     {
         $label = self::label($title);
-        $trimmed = preg_replace('/\s+(ERP\s+Software|Software\s+Systems|Management\s+Software|Management\s+System|OSS\/BSS\s+Software|Software)$/u', '', $label);
+        $trimmed = preg_replace([
+            '/\s+(ERP\s+Software|Software\s+Systems|Management\s+Software|Management\s+System|OSS\/BSS\s+Software|Software)$/u',
+            '/^(سیستم‌های نرم‌افزاری|سیستم مدیریت|نرم‌افزار(?: ERP| OSS\/BSS| مدیریت)?)\s+/u',
+            '/(?:\s+(?:ERP|OSS\/BSS|مدیریت))?\s+(?:سافټویر سیسټمونه|سافټویر|سیسټم)$/u',
+        ], '', $label);
 
         return is_string($trimmed) && $trimmed !== '' ? $trimmed : $label;
     }

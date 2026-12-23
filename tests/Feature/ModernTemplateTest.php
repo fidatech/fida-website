@@ -28,7 +28,8 @@ class ModernTemplateTest extends TestCase
             ->assertOk()
             ->assertViewIs('marketing.templates.modern.home')
             ->assertSee('site-template-modern', false)
-            ->assertSee('Software, infrastructure and training for organizations in Afghanistan.')
+            ->assertSeeInOrder(['Software, infrastructure and training', 'for organizations in Afghanistan.'])
+            ->assertSeeInOrder(['data-hero-slides', 'class="mx-figures"', 'id="academy"', 'id="what-we-do"', 'data-belt'], false)
             ->assertSee('Everything your organization runs on')
             ->assertSee('Infrastructure and security')
             ->assertSee('Fida Academy')
@@ -47,19 +48,13 @@ class ModernTemplateTest extends TestCase
             ->assertDontSee('FIDA SYSTEM STATUS');
     }
 
-    public function test_the_homepage_shows_the_headline_in_the_other_two_languages(): void
+    public function test_the_homepage_headline_is_shown_in_each_language(): void
     {
-        $this->get('/')
-            ->assertOk()
-            ->assertSee('lang="fa" dir="rtl"', false)
-            ->assertSee('lang="ps" dir="rtl"', false)
-            ->assertSee(trans('modern.hero.title', [], 'fa'));
-
-        $this->get('/fa')
-            ->assertOk()
-            ->assertSee('dir="rtl"', false)
-            ->assertSee(trans('modern.hero.title', [], 'fa'))
-            ->assertSee('lang="en" dir="ltr"', false);
+        foreach (['en' => '/', 'fa' => '/fa', 'ps' => '/ps'] as $locale => $path) {
+            $parts = array_column(trans('modern.hero.title_parts', [], $locale), 'text');
+            $this->assertSame(trans('modern.hero.title', [], $locale), implode(' ', $parts));
+            $this->get($path)->assertOk()->assertSeeInOrder($parts);
+        }
 
         $this->get('/ps')
             ->assertOk()
@@ -74,7 +69,11 @@ class ModernTemplateTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('>ERP Systems</a>', false);
+            ->assertSee('<strong>ERP Systems</strong>', false);
+
+        $this->assertSame('ERP سیسټمونه', ModernNav::label('په افغانستان کې ERP سیسټمونه'));
+        $this->assertSame('روغتون', ModernNav::industryShortName('په افغانستان کې د روغتون مدیریت سیسټم'));
+        $this->assertSame('معادن و صنایع استخراجی', ModernNav::industryShortName('نرم‌افزار معادن و صنایع استخراجی در افغانستان'));
     }
 
     public function test_infrastructure_solutions_are_separated_from_software_in_the_menu(): void

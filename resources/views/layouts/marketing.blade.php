@@ -530,5 +530,7 @@
         </a>
     @endif
 
+    {{-- Kaarvia chat widget --}}
+    <script src="https://app.kaarvia.com/widget.js" data-key="IHcbVmsMGbONkCyDk1IbMaTMhYjGY9HH5Wrzmg01" async></script>
 </body>
 </html>

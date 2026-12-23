@@ -518,7 +518,7 @@
             href="{{ $whatsappUrl }}"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Chat with {{ config('website.name') }} on WhatsApp"
+            aria-label="{{ match ($locale) { 'fa' => 'گفتگو با '.config('website.name').' در واتساپ', 'ps' => 'په واټساپ کې له '.config('website.name').' سره خبرې وکړئ', default => 'Chat with '.config('website.name').' on WhatsApp' } }}"
             title="WhatsApp"
             data-track-event="whatsapp_click"
             data-track-label="floating_whatsapp"
@@ -530,7 +530,7 @@
         </a>
     @endif
 
-    {{-- Kaarvia chat widget --}}
-    <script src="https://app.kaarvia.com/widget.js" data-key="IHcbVmsMGbONkCyDk1IbMaTMhYjGY9HH5Wrzmg01" async></script>
+    {{-- Kaarvia chat widget: kept on the right, above the floating WhatsApp button so both stay visible and clickable --}}
+    <script src="https://app.kaarvia.com/widget.js" data-key="IHcbVmsMGbONkCyDk1IbMaTMhYjGY9HH5Wrzmg01" data-position="right" data-offset="{{ $floatingWhatsapp ? 96 : 20 }}" async></script>
 </body>
 </html>

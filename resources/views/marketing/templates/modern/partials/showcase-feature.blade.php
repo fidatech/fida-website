@@ -1,7 +1,7 @@
 {{-- Kaarvia, shown first on the home and products pages. --}}
 @php $item = \App\Support\Showcase::find('kaarvia'); $t = 'showcase.items.kaarvia'; @endphp
 @if($item)
-<section class="mx-section sc-feature" id="kaarvia" aria-labelledby="kaarvia-title">
+<section class="mx-section sc-feature" id="kaarvia" style="{{ \App\Support\TopicArt::margins('ai') }}" aria-labelledby="kaarvia-title">
     <div class="mx-wrap sc-feature-grid">
         <div class="sc-copy">
             <p class="sc-eyebrow"><b>{{ __('showcase.featured_tag') }}</b>{{ __('showcase.featured_eyebrow') }}</p>

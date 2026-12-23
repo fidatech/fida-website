@@ -60,7 +60,7 @@
     </div>
 </section>
 
-<section class="mx-section mx-section-soft" id="academy">
+<section class="mx-section mx-section-soft" id="academy" style="{{ \App\Support\TopicArt::margins('learning') }}">
     <div class="mx-wrap mx-academy">
         <div class="mx-academy-panel">
             <h2>{{ __('modern.academy.title') }}</h2>
@@ -85,7 +85,7 @@
     </div>
 </section>
 
-<section class="mx-section" id="what-we-do" aria-labelledby="what-we-do-title">
+<section class="mx-section" id="what-we-do" style="{{ \App\Support\TopicArt::margins('software', 'infrastructure') }}" aria-labelledby="what-we-do-title">
     <div class="mx-wrap">
         <header class="mx-section-head">
             <h2 id="what-we-do-title">{{ __('modern.bento.title') }}</h2>
@@ -130,7 +130,7 @@
     </section>
 </section>
 
-<section class="mx-section mx-section-soft" id="process">
+<section class="mx-section mx-section-soft" id="process" style="{{ \App\Support\TopicArt::margins('contact', 'factory') }}">
     <div class="mx-wrap">
         <header class="mx-section-head">
             <h2>{{ __('modern.process.title') }}</h2>

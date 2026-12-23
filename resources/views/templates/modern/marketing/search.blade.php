@@ -1,7 +1,7 @@
 @extends('layouts.marketing')
 
 @section('content')
-<section class="mx-page-hero">
+<section class="mx-page-hero" style="{{ \App\Support\TopicArt::header('search') }}">
     <div class="mx-wrap">
         <nav class="mx-crumbs" aria-label="{{ __('website.page.breadcrumbs') }}">
             <a href="{{ App\Support\LocalizedUrl::path('/') }}">{{ __('website.page.home') }}</a>

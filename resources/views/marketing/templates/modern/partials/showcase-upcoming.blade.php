@@ -14,10 +14,12 @@
                 </ul>
                 <a class="mx-button mx-button-light" href="{{ LocalizedUrl::path('/contact') }}?request=erp&interest={{ $upcoming['key'] }}#contact" data-track-event="cta_click" data-track-label="upcoming_{{ $upcoming['key'] }}">{{ __("{$t}.cta") }}</a>
             </div>
-            <figure class="sc-gallery">
-                <div class="sc-frame">
-                    <span class="sc-frame-bar" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <img src="{{ asset($upcoming['image'].'.webp') }}" srcset="{{ asset($upcoming['image'].'-720.webp') }} 720w, {{ asset($upcoming['image'].'.webp') }} 1440w" sizes="(max-width: 900px) 100vw, 640px" width="1440" height="900" alt="{{ __("{$t}.name") }}: {{ __("{$t}.note") }}" loading="lazy" decoding="async">
+            <figure class="sc-gallery" style="--sc-accent: #1d4ed8; {{ \App\Support\TopicArt::backdrop($upcoming['key']) }}">
+                <div class="sc-backdrop">
+                    <div class="sc-monitor">
+                        <div class="sc-display"><img class="is-shown" src="{{ asset($upcoming['image'].'.webp') }}" srcset="{{ asset($upcoming['image'].'-720.webp') }} 720w, {{ asset($upcoming['image'].'.webp') }} 1440w" sizes="(max-width: 900px) 100vw, 640px" width="1440" height="900" alt="{{ __("{$t}.name") }}: {{ __("{$t}.note") }}" loading="lazy" decoding="async"></div>
+                        <span class="sc-stand" aria-hidden="true"></span>
+                    </div>
                 </div>
                 <figcaption>{{ __("{$t}.note") }}</figcaption>
             </figure>

@@ -7,7 +7,7 @@
         <div class="mx-card-grid">
             @foreach($relatedPages as $relatedPage)
                 <a class="mx-card" href="{{ App\Support\LocalizedUrl::path('/'.$relatedPage->slug) }}">
-                    <span class="mx-card-type">{{ config("website.content_types.{$relatedPage->type}.singular", Str::headline($relatedPage->type)) }}</span>
+                    <span class="mx-card-type">{{ __("modern.types.{$relatedPage->type}") }}</span>
                     <h3>{{ $relatedPage->translation('title') }}</h3>
                     <p>{{ $relatedPage->translation('summary') }}</p>
                     @if($relatedPage->type === 'article' && ($relatedPage->articleCategory || $relatedPage->byline()))

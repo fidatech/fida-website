@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'seo' => ['home' => ['title' => 'د سازماني ټکنالوژۍ شرکت افغانستان | Fida Technologies', 'description' => 'Fida Technologies د دولت، NGO او سازمانونو لپاره سافټویر او ERP، وېب او موبایل، AI، IoT، ډیټا سنټر، شبکه، کلاوډ، سایبري امنیت، تجهیزات او ادغام برابروي.'], 'social_image_alt' => 'Fida Technologies: په افغانستان کې ERP، سوداګریز سافټویر او IT زیربنا'],
+    'seo' => ['home' => ['title' => 'په افغانستان کې د سافټویر شرکت | ERP، صرافي، حسابداري | فدا', 'description' => 'فدا تکنالوژي په کابل کې د ERP، حسابدارۍ، صرافۍ، ګودام، وېب‌سایټ او موبایل اپ سافټویر جوړوي، شبکه او سرور لګوي او کارکوونکي روزي.'], 'social_image_alt' => 'Fida Technologies: په افغانستان کې ERP، سوداګریز سافټویر او IT زیربنا'],
     'nav' => ['home' => 'کور', 'about' => 'زموږ په اړه', 'company' => 'شرکت', 'services' => 'خدمتونه', 'projects' => 'پروژې', 'pricing' => 'بیې', 'contact' => 'اړیکه', 'solutions' => 'حللارې', 'products' => 'محصولات', 'industries' => 'سکتورونه', 'case_studies' => 'قضیوي مطالعې', 'articles' => 'لیدلوري', 'process' => 'کاري بهیر', 'proposal' => 'د وړاندیز غوښتنه', 'menu' => 'مېنو پرانیستل', 'light_mode' => 'ورځنی حالت', 'dark_mode' => 'شپنی حالت', 'all_services' => 'ټول خدمتونه', 'all_solutions' => 'ټولې حللارې', 'all_products' => 'ټول محصولات', 'all_industries' => 'ټول سکتورونه', 'all_articles' => 'ټول لیدلوري', 'company_facts' => 'د شرکت معلومات', 'answers' => 'د فدا ځوابونه'],
     'accessibility' => ['skip_to_content' => 'اصلي منځپانګې ته لاړ شئ', 'home' => 'د :company کورپاڼه', 'primary_navigation' => 'اصلي مېنو', 'change_language' => 'ژبه بدله کړئ', 'mobile_navigation' => 'د موبایل مېنو', 'pagination' => 'پاڼه بندي', 'technology_core' => 'د فدا د سوداګریزې ټکنالوژۍ هسته', 'capabilities' => 'د فدا وړتیاوې'],
     'mobile_cta' => ['proposal' => 'وړاندیز وغواړئ', 'solutions' => 'حللارې'],
@@ -37,14 +37,14 @@ return [
         'web' => ['title' => 'د وېب جوړول او ډیجیټل پلېټفارمونه', 'description' => 'شرکتي وېب‌سایټونه، د دولت او NGO پورټلونه، SaaS او خوندي وېب اپلېکېشنونه.'],
         'mobile' => ['title' => 'د موبایل اپلېکېشن جوړول', 'description' => 'Android او iOS اپلېکېشنونه د ساحوي ټیمونو، عملیاتو، مشتریانو او تړلو خدمتونو لپاره.'],
         'ai' => ['title' => 'AI او هوښیار اتومات', 'description' => 'AI مرستیالان، د اسنادو پروسس، د پوهې لټون او کنټرول شوی کاري اتومات.'],
-        'iot' => ['title' => 'IoT او هوښیار زیربنا', 'description' => 'سنسورونه، telemetry، د شتمنیو څارنه او د هوښیارې زیربنا ادغام.'],
-        'datacenter' => ['title' => 'ډیټا سنټر او IT زیربنا', 'description' => 'سرور خونې، rack، compute، storage، UPS، backup او monitoring.'],
-        'network' => ['title' => 'د شبکې زیربنا او عملیات', 'description' => 'LAN، WAN، routing، switching، Wi‑Fi، structured cabling او د شبکې اداره.'],
-        'cloud' => ['title' => 'د کلاوډ او سرور زیربنا', 'description' => 'سرورونه، virtualization، private cloud، hybrid infrastructure، backup او recovery.'],
-        'cybersecurity' => ['title' => 'سایبري او د زیربنا امنیت', 'description' => 'Firewall، endpoint، identity، hardening، logging او امنیتي پلي کول.'],
-        'hardware' => ['title' => 'سازماني تجهیزات او د ټکنالوژۍ عرضه', 'description' => 'سرورونه، شبکې تجهیزات، workstation، storage، UPS او پروژوي ټکنالوژي.'],
-        'integration' => ['title' => 'د سیسټمونو ادغام او پلي کول', 'description' => 'سافټویر، API، زیربنا او devices د ازموینې، commissioning او سپارنې سره ونښلوئ.'],
-        'managed' => ['title' => 'IT مشوره، ملاتړ او مدیریت شوي خدمتونه', 'description' => 'ارزونه، اداره، monitoring، maintenance، ملاتړ، روزنه او documentation.'],
+        'iot' => ['title' => 'IoT او هوښیار زیربنا', 'description' => 'سنسورونه، د سنسورونو معلومات، د شتمنیو څارنه او د هوښیارې زیربنا ادغام.'],
+        'datacenter' => ['title' => 'ډیټا سنټر او IT زیربنا', 'description' => 'سرور خونې، رک، سرور، زېرمه، UPS، بکاپ او څارنه.'],
+        'network' => ['title' => 'د شبکې زیربنا او عملیات', 'description' => 'LAN، WAN، د شبکې لارې ټاکل، سویچ، Wi‑Fi، منظم کېبل‌کشي او د شبکې اداره.'],
+        'cloud' => ['title' => 'د کلاوډ او سرور زیربنا', 'description' => 'سرورونه، مجازي سرور، خصوصي کلاوډ، ګډه زیربنا، بکاپ او بېرته راګرځول.'],
+        'cybersecurity' => ['title' => 'سایبري او د زیربنا امنیت', 'description' => 'فایروال، د کارکوونکو کمپیوټرونه، هویت، د سیسټم ټینګول، د پېښو ثبت او امنیتي پلي کول.'],
+        'hardware' => ['title' => 'سازماني تجهیزات او د ټکنالوژۍ عرضه', 'description' => 'سرورونه، شبکې تجهیزات، د دفتر کمپیوټر، زېرمه، UPS او پروژوي ټکنالوژي.'],
+        'integration' => ['title' => 'د سیسټمونو ادغام او پلي کول', 'description' => 'سافټویر، API، زیربنا او دستګاوې د ازموینې، په کار اچول او سپارنې سره ونښلوئ.'],
+        'managed' => ['title' => 'IT مشوره، ملاتړ او مدیریت شوي خدمتونه', 'description' => 'ارزونه، اداره، څارنه، ساتنه، ملاتړ، روزنه او اسناد.'],
         'learn_more' => 'نور معلومات',
     ],
     'products' => [

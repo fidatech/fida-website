@@ -354,6 +354,7 @@ final class SeoSchema
                 'name' => config('website.name').' Kabul office',
                 'address' => $organization['address'],
                 'hasMap' => config('website.google_maps_url'),
+                'geo' => ['@type' => 'GeoCoordinates', 'latitude' => config('website.address.latitude'), 'longitude' => config('website.address.longitude')],
                 'identifier' => array_filter([
                     '@type' => 'PropertyValue',
                     'propertyID' => 'Google Place ID',
@@ -372,12 +373,20 @@ final class SeoSchema
             $organization['sameAs'] = $sameAs;
         }
 
-        if (config('website.branding.logo_url')) {
-            $organization['logo'] = [
-                '@type' => 'ImageObject',
-                'url' => config('website.branding.logo_url'),
-            ];
-        }
+        $organization['logo'] = [
+            '@type' => 'ImageObject',
+            'url' => config('website.branding.logo_url') ?: asset('images/fida-logo.png'),
+        ];
+        $organization['image'] = config('website.social_image');
+
+        // The products are brands of this company, each with its own site and its page here.
+        $organization['brand'] = collect(Showcase::all())->map(fn (array $item, string $key): array => array_filter([
+            '@type' => 'Brand',
+            'name' => __("showcase.items.{$key}.name", locale: 'en'),
+            'description' => __("showcase.items.{$key}.tagline", locale: 'en'),
+            'url' => $item['page'] ? url('/'.$item['page']) : null,
+            'sameAs' => $item['site'],
+        ]))->values()->all();
 
         return $organization;
     }

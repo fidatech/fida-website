@@ -4,22 +4,23 @@ namespace Tests\Feature;
 
 use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\EnforceCanonicalHost;
+use App\Mail\NewLeadNotificationMail;
 use App\Models\ArticleAuthor;
 use App\Models\ArticleCategory;
 use App\Models\ContentPage;
 use App\Models\Lead;
 use App\Support\DiscoveryPublisher;
+use Database\Seeders\ConstructionRealEstateIndustrySeeder;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\EducationLaboratorySolutionSeeder;
 use Database\Seeders\EnterpriseAuthoritySeeder;
 use Database\Seeders\EnterpriseCoreSeeder;
 use Database\Seeders\EnterpriseErpAuthoritySeeder;
 use Database\Seeders\EnterpriseInsightsSeeder;
 use Database\Seeders\EnterpriseSolutionLibrarySeeder;
 use Database\Seeders\EnterpriseTrustSeeder;
-use Database\Seeders\ConstructionRealEstateIndustrySeeder;
-use Database\Seeders\EducationLaboratorySolutionSeeder;
-use Database\Seeders\ManufacturingHealthcareIndustrySeeder;
 use Database\Seeders\FinanceLogisticsIndustrySeeder;
+use Database\Seeders\ManufacturingHealthcareIndustrySeeder;
 use Database\Seeders\OperationsRelationshipSolutionSeeder;
 use Database\Seeders\PriorityIndustrySeeder;
 use Database\Seeders\ProgrammeAccountabilitySolutionSeeder;
@@ -27,11 +28,10 @@ use Database\Seeders\RegulatedCommerceIndustrySeeder;
 use Database\Seeders\ResourceInfrastructureIndustrySeeder;
 use Database\Seeders\TradeTelecommunicationsIndustrySeeder;
 use Database\Seeders\WebsiteSeeder;
-use App\Mail\NewLeadNotificationMail;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class MarketingWebsiteTest extends TestCase
@@ -143,9 +143,9 @@ class MarketingWebsiteTest extends TestCase
         $script = file_get_contents(resource_path('js/app.js'));
         $stylesheet = file_get_contents(resource_path('css/app.css'));
 
-        $this->assertStringContainsString("window.scrollTo({", $script);
-        $this->assertStringContainsString("window.scrollY > 520", $script);
-        $this->assertStringContainsString(".back-to-top.is-visible", $stylesheet);
+        $this->assertStringContainsString('window.scrollTo({', $script);
+        $this->assertStringContainsString('window.scrollY > 520', $script);
+        $this->assertStringContainsString('.back-to-top.is-visible', $stylesheet);
     }
 
     public function test_default_locale_prefix_redirects_directly_to_the_canonical_english_url(): void
@@ -804,7 +804,7 @@ class MarketingWebsiteTest extends TestCase
             ->assertSee('/solutions')
             ->assertSee('/products')
             ->assertSee('/industries')
-            ->assertSee('/case-studies')
+            ->assertDontSee('/case-studies')
             ->assertSee('/articles')
             ->assertSee('/pricing')
             ->assertSee('/contact')
@@ -1244,7 +1244,7 @@ class MarketingWebsiteTest extends TestCase
             ->assertSee('erp-procurement-tender-guide-afghanistan')
             ->assertSee('erp-data-migration-checklist-afghanistan')
             ->assertSee('software-security-requirements-checklist-afghanistan')
-            ->assertSee('/articles/category/software-security-resilience');
+            ->assertDontSee('/articles/category/software-security-resilience');
     }
 
     public function test_enterprise_insight_seeder_preserves_cms_edits(): void
@@ -1522,8 +1522,7 @@ class MarketingWebsiteTest extends TestCase
 
         $this->artisan('website:indexnow')->assertSuccessful();
 
-        Http::assertSent(fn ($request): bool =>
-            $request['host'] === parse_url(url('/'), PHP_URL_HOST)
+        Http::assertSent(fn ($request): bool => $request['host'] === parse_url(url('/'), PHP_URL_HOST)
             && $request['key'] === '0123456789abcdef0123456789abcdef'
             && in_array(url('/erp-systems-afghanistan'), $request['urlList'], true)
         );
@@ -2236,8 +2235,9 @@ class MarketingWebsiteTest extends TestCase
             $this->assertSame('industry', $page->type);
             $this->assertSame('published', $page->status);
             $this->assertCount(6, $page->faqs('en'));
-            $this->assertCount(6, $page->faqs('fa'));
-            $this->assertCount(6, $page->faqs('ps'));
+            // Dari and Pashto show only the questions that have a written translation.
+            $this->assertCount(3, $page->faqs('fa'));
+            $this->assertCount(3, $page->faqs('ps'));
             $this->assertNotEmpty($page->translation('body', 'fa'));
             $this->assertNotEmpty($page->translation('body', 'ps'));
             $this->assertCount(8, $page->industryProfile('en')['capabilities']);
@@ -2260,13 +2260,12 @@ class MarketingWebsiteTest extends TestCase
 
         $this->get('/fa/telecommunications-oss-bss-software-afghanistan')
             ->assertOk()
-            ->assertSee('نرم‌افزار telecommunications باید service intent را به activation، experience و revenue وصل کند')
-            ->assertSee('mobile core')
+            ->assertSee('OSS و BSS یعنی چه؟')
             ->assertSee('ATRA');
 
         $this->get('/ps/telecommunications-oss-bss-software-afghanistan')
             ->assertOk()
-            ->assertSee('telecommunications سافټویر باید service intent له activation، experience او revenue سره ونښلوي');
+            ->assertSee('OSS او BSS څه معنا لري؟');
 
         $industrySitemap = $this->get('/sitemaps/industries.xml')->assertOk();
 

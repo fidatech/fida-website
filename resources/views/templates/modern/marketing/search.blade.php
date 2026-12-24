@@ -37,7 +37,7 @@
             <div class="mx-card-grid">
                 @foreach($pages as $resultPage)
                     <a class="mx-card" href="{{ App\Support\LocalizedUrl::path('/'.$resultPage->slug) }}">
-                        <span class="mx-card-type">{{ config("website.content_types.{$resultPage->type}.singular", $resultPage->type) }}</span>
+                        <span class="mx-card-type">{{ __("modern.types.{$resultPage->type}") }}</span>
                         <h3>{{ $resultPage->translation('title') }}</h3>
                         <p>{{ $resultPage->translation('summary') }}</p>
                         <b>{{ __('website.solutions.learn_more') }}</b>

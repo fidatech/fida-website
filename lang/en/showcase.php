@@ -43,6 +43,9 @@ return [
         'cta' => 'Tell us what you need',
     ],
 
+    // Facts on a product's own page.
+    'page' => ['web' => 'Website, on phone and computer', 'ios' => 'iPhone and iPad', 'self' => 'Sign up on its own website', 'demo' => 'Shown in an online meeting', 'available' => 'Available now'],
+
     'slides' => ['label' => 'Our systems', 'previous' => 'Previous system', 'next' => 'Next system', 'pause' => 'Stop the slideshow'],
 
     'items' => [

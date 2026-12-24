@@ -8,6 +8,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class ArticleCategory extends Model
 {
+    /** A category page with fewer articles is almost empty, so search engines are asked not to index it. */
+    public const INDEXABLE_FROM = 2;
+
     protected $fillable = [
         'slug',
         'name',

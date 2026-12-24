@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ArticleAuthor;
 use App\Models\ArticleCategory;
 use App\Models\ContentPage;
+use App\Support\Showcase;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Response;
 use Illuminate\Support\Carbon;
@@ -79,8 +80,10 @@ class SitemapController extends Controller
             ->whereIn('type', $definition['types'])
             ->orderBy('updated_at', 'desc')
             ->get()
+            ->reject(fn (ContentPage $page): bool => str_starts_with($page->robotsDirective(), 'noindex'))
             ->map(fn (ContentPage $page): array => [
                 'path' => '/'.$page->slug,
+                'images' => $this->screens($page),
                 'last_modified' => $page->sitemap_last_modified_at ?? $page->updated_at,
                 'change_frequency' => $page->sitemapChangeFrequency($definition['change_frequency'] ?? null),
                 'priority' => $page->sitemapPriority((float) ($definition['priority'] ?? 0.8)),
@@ -96,6 +99,14 @@ class SitemapController extends Controller
         }
 
         return $entries;
+    }
+
+    /** The screenshots shown on a product's page. */
+    private function screens(ContentPage $page): array
+    {
+        $item = $page->type === 'product' ? Showcase::forPage($page->slug) : null;
+
+        return $item ? array_map(fn (string $shot): string => Showcase::image($item, $shot), $item['shots']) : [];
     }
 
     private function categoryEntries(): Collection
@@ -121,7 +132,7 @@ class SitemapController extends Controller
     private function categoryQuery(): Builder
     {
         return ArticleCategory::active()
-            ->whereHas('articles', fn (Builder $query): Builder => $query->published()->sitemapEligible()->where('type', 'article'))
+            ->whereHas('articles', fn (Builder $query): Builder => $query->published()->sitemapEligible()->where('type', 'article'), '>=', ArticleCategory::INDEXABLE_FROM)
             ->orderBy('updated_at', 'desc');
     }
 

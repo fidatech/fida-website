@@ -31,7 +31,7 @@ return [
         ),
     )))),
     'social_image' => env('WEBSITE_SOCIAL_IMAGE')
-        ?: rtrim((string) env('APP_URL', 'https://fida.af'), '/').'/images/fida-social-preview.png',
+        ?: rtrim((string) env('APP_URL', 'https://fida.af'), '/').'/images/fida-technologies-share.png',
     'search_verification' => [
         'google' => env('GOOGLE_SITE_VERIFICATION') ?: 'F0cT_VdKUh1-o_nsWRSipQk1U5vbYY2-BTF5vBBeRTk',
         'bing' => env('BING_SITE_VERIFICATION') ?: '2A05B340FC940798859EA867B14DACD9',
@@ -112,6 +112,8 @@ return [
         'postal_code' => '1001',
         'country' => 'Afghanistan',
         'country_code' => 'AF',
+        'latitude' => 34.5143264,
+        'longitude' => 69.1840542,
     ],
     'google_place_id' => env('WEBSITE_GOOGLE_PLACE_ID', 'ChIJXbIoYrBp0TgRht8HEX79Cto'),
     'google_maps_url' => env('WEBSITE_GOOGLE_MAPS_URL', 'https://www.google.com/maps/search/?api=1&query=34.5143264%2C69.1840542'),
@@ -321,9 +323,9 @@ return [
     // Screens of the real systems, captured from each running system with its demo data (public/images/products).
     // 'site' is the product's live address; 'page' is its page on this site, if it has one.
     'showcase' => [
-        'kaarvia' => ['site' => 'https://kaarvia.com', 'page' => null, 'shots' => ['console', 'gallery', 'approvals', 'agents'], 'phone' => false, 'accent' => '#2563eb'],
+        'kaarvia' => ['site' => 'https://kaarvia.com', 'page' => 'kaarvia-ai-agents-for-business', 'shots' => ['console', 'gallery', 'approvals', 'agents'], 'phone' => false, 'accent' => '#2563eb'],
         'prime' => ['site' => 'https://primesarafi.com', 'page' => 'prime-sarafi-software', 'shots' => ['dashboard', 'journal', 'rates', 'treasury'], 'phone' => true, 'folder' => 'primesarafi', 'accent' => '#1d4ed8'],
-        'sarafbook' => ['site' => 'https://sarafbook.com', 'page' => null, 'shots' => ['dashboard', 'exchange', 'hawala', 'statement'], 'phone' => true, 'accent' => '#0e5266'],
+        'sarafbook' => ['site' => 'https://sarafbook.com', 'page' => 'sarafbook-sarafi-accounting-software', 'shots' => ['dashboard', 'exchange', 'hawala', 'statement'], 'phone' => true, 'accent' => '#0e5266'],
         'realist' => ['site' => 'https://realisterp.com', 'page' => 'realist-real-estate-erp', 'shots' => ['sales', 'units', 'owners', 'dashboard'], 'phone' => false, 'accent' => '#2563eb'],
         'tenders' => ['site' => 'https://tenders.af', 'page' => 'tenders-af-afghanistan-tenders', 'shots' => ['home', 'tender', 'how'], 'phone' => true, 'accent' => '#15803d', 'schema' => [
             '@type' => 'WebApplication', 'applicationCategory' => 'BusinessApplication',
@@ -340,13 +342,19 @@ return [
                 ['@type' => 'Offer', 'name' => 'Zirak Plus, 30 days', 'price' => '999', 'priceCurrency' => 'AFN'],
             ],
         ]],
-        'manufacturing' => ['site' => 'https://karkhana.fida.af', 'page' => null, 'shots' => ['dashboard', 'production', 'recipes', 'sales'], 'phone' => false, 'accent' => '#2563eb'],
-        'transport' => ['site' => 'https://transport.fida.af', 'page' => null, 'shots' => ['containers', 'dashboard', 'costs', 'reports'], 'phone' => true, 'accent' => '#ea580c'],
+        'manufacturing' => ['site' => 'https://karkhana.fida.af', 'page' => 'karkhana-manufacturing-erp', 'shots' => ['dashboard', 'production', 'recipes', 'sales'], 'phone' => false, 'accent' => '#2563eb'],
+        'transport' => ['site' => 'https://transport.fida.af', 'page' => 'fida-transport-container-cargo-software', 'shots' => ['containers', 'dashboard', 'costs', 'reports'], 'phone' => true, 'accent' => '#ea580c'],
         'kasib' => ['site' => 'https://kasib.af', 'page' => 'kasib-accounting-software', 'shots' => ['dashboard', 'roznamcha', 'exchange', 'pos'], 'phone' => true, 'accent' => '#047857'],
-        'duebook' => ['site' => 'https://getduebook.com', 'page' => null, 'shots' => ['dashboard', 'dues', 'contracts'], 'phone' => true, 'accent' => '#2563eb'],
+        'duebook' => ['site' => 'https://getduebook.com', 'page' => 'duebook-renewals-payment-reminders', 'shots' => ['dashboard', 'dues', 'contracts'], 'phone' => true, 'accent' => '#2563eb', 'schema' => [
+            '@type' => 'WebApplication', 'applicationCategory' => 'BusinessApplication',
+            'offers' => [['@type' => 'Offer', 'name' => 'Free plan', 'price' => '0', 'priceCurrency' => 'USD']],
+        ]],
         // A phone app: 'app' shows its screens as phones, and 'site' is its App Store page.
-        'mamilat' => ['site' => 'https://apps.apple.com/ye/app/mamilat/id6827678113', 'page' => null, 'shots' => ['overview', 'accounts', 'transactions', 'expenses'], 'phone' => false, 'app' => true, 'accent' => '#1e3a8a'],
-        'solarx' => ['site' => null, 'page' => null, 'shots' => ['dashboard'], 'phone' => true, 'accent' => '#1d4ed8'],
+        'mamilat' => ['site' => 'https://apps.apple.com/ye/app/mamilat/id6827678113', 'page' => 'mamilat-business-cash-app', 'shots' => ['overview', 'accounts', 'transactions', 'expenses'], 'phone' => false, 'app' => true, 'accent' => '#1e3a8a', 'schema' => [
+            '@type' => 'MobileApplication', 'applicationCategory' => 'FinanceApplication', 'operatingSystem' => 'iOS, iPadOS',
+            'offers' => [['@type' => 'Offer', 'name' => 'Download on the App Store', 'price' => '0', 'priceCurrency' => 'USD']],
+        ]],
+        'solarx' => ['site' => null, 'page' => 'solarx-solar-company-software', 'shots' => ['dashboard'], 'phone' => true, 'accent' => '#1d4ed8'],
     ],
     // Announced and not on sale yet: shown in its own section, never in the product lists.
     'upcoming' => ['key' => 'kaarvia_security', 'image' => 'images/products/kaarvia-security/console'],

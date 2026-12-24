@@ -123,6 +123,7 @@ class ContentPage extends Model
         $fallbackLocale = config('website.default_locale');
 
         return collect(data_get($this->metadata, 'faqs', []))
+            ->reject(fn (array $faq): bool => in_array($locale, $faq['hidden_in'] ?? [], true))
             ->map(function (array $faq) use ($locale, $fallbackLocale): array {
                 $question = trim((string) data_get($faq, "question.{$locale}"));
                 $answer = trim((string) data_get($faq, "answer.{$locale}"));
@@ -174,6 +175,11 @@ class ContentPage extends Model
 
     public function robotsDirective(): string
     {
+        // The case studies page has nothing to show until a client approves the first one.
+        if ($this->slug === 'case-studies' && ! self::published()->where('type', 'case-study')->exists()) {
+            return 'noindex,follow,noarchive';
+        }
+
         $directive = trim((string) $this->robots_directive);
 
         return array_key_exists($directive, config('website.discovery.robots'))

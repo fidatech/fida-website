@@ -13,6 +13,12 @@ class LocalLanguagePagesTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->withoutVite();
+    }
+
     public function test_dari_and_pashto_pages_are_written_in_dari_and_pashto(): void
     {
         $this->seed(DatabaseSeeder::class);

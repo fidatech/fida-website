@@ -63,7 +63,9 @@ class ArticleTaxonomyController extends Controller
             'description' => $metaDescription ?: $description,
             'canonical' => $canonical,
             'type' => 'website',
-            'robots' => config('website.discovery.default_robots'),
+            'robots' => $articles->count() < ArticleCategory::INDEXABLE_FROM
+                ? 'noindex,follow,noarchive'
+                : config('website.discovery.default_robots'),
             'image' => config('website.social_image'),
         ];
 

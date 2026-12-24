@@ -128,6 +128,7 @@ return [
         'file_hint' => 'PDF, DOCX, XLSX or ZIP, up to 15 MB',
         'faq_title' => 'Procurement questions',
     ],
+    'types' => ['solution' => 'Solution', 'service' => 'Service', 'product' => 'Product', 'industry' => 'Industry', 'case-study' => 'Case study', 'article' => 'Guide', 'page' => 'Page'],
     'footer' => [
         'cta_title' => 'Have a system in mind?',
         'cta_text' => 'Tell us how your organization works today. We reply in English, Dari or Pashto.',

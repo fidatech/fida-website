@@ -1,0 +1,299 @@
+# kaarvia-ai-agents-for-business
+@en
+t: Kaarvia: AI Agents for Business
+mt: AI Agents for Business: Sales, Support, Quotations | Kaarvia
+s: Kaarvia gives a business ready-made AI agents that answer customers, draft quotations and write reports. Nothing important goes out before a person approves it.
+m: Kaarvia AI agents answer customers, draft quotations and write reports from your own documents and prices, with your approval and a monthly spending cap.
+h: What is Kaarvia?
+p: Kaarvia is an AI agent platform for businesses, made by Fida Technologies. An agent is an AI helper with one clear job, such as answering visitors on your website or writing a first draft of a proposal. You choose agents from a gallery of ten and give them your own documents, products and prices.
+h: What can the agents do?
+l: Answer customers in the chat on your website|Draft quotations and proposals from your price list|Draft emails and replies for your team to check|Prepare reports from the information you give them|Hand a conversation to a person when they cannot answer
+h: How do you stay in control?
+p: An agent answers from the documents you approved. Messages, quotations and posts wait in an approvals inbox until someone says yes. You also set a monthly spending cap; when it is reached, the agents stop. Every run is recorded, so you can see what an agent did and what it cost.
+h: How do you start?
+p: Sign up at kaarvia.com, or write to us and we will help you choose the first agent and prepare its documents. The chat on this website is a Kaarvia agent, so you can try one now.
+q0: Can an AI agent answer customers on my website? ~ Yes. You add one line of code to the site and the Kaarvia chat appears in the corner. It answers from your approved documents, products and prices.
+q1: Can the agent send a wrong price to a customer? ~ Quotations wait for approval by a person before they go out. In the chat, the agent uses the products and prices you gave it, so keep that list up to date.
+q2: Is there a limit on what the AI can cost me? ~ Yes. You set a monthly cap. When it is used up, the agents stop until the next month or until you raise it.
+@fa
+t: Kaarvia: ایجنت‌های هوش مصنوعی برای کسب‌وکار
+mt: ایجنت هوش مصنوعی برای کسب‌وکار | Kaarvia
+s: Kaarvia ایجنت‌های آماده هوش مصنوعی می‌دهد که به مشتری جواب می‌دهند، قیمت‌نامه و گزارش می‌نویسند و پیش از فرستادن هر چیز مهم منتظر تأیید شما می‌مانند.
+h: Kaarvia چیست؟
+p: Kaarvia پلتفرم ایجنت‌های هوش مصنوعی برای کسب‌وکار است که فدا تکنالوژی ساخته است. ایجنت یک همکار هوش مصنوعی با یک وظیفه روشن است، مثلاً جواب دادن به بازدیدکنندگان سایت یا نوشتن نسخه اول یک پیشنهاد. شما از میان ده ایجنت آماده انتخاب می‌کنید و اسناد، محصولات و قیمت‌های خود را به آن می‌دهید.
+h: ایجنت‌ها چه کار می‌توانند؟
+l: جواب دادن به مشتری در چت ویب‌سایت شما|نوشتن قیمت‌نامه و پیشنهاد از روی لست قیمت شما|نوشتن ایمیل و جواب برای بررسی تیم شما|ساختن گزارش از معلوماتی که می‌دهید|سپردن گفتگو به یک شخص، وقتی جواب را نمی‌دانند
+h: کنترول چگونه در دست شما می‌ماند؟
+p: ایجنت از اسنادی جواب می‌دهد که شما تأیید کرده‌اید. پیام، قیمت‌نامه و پست در صندوق تأیید می‌ماند تا کسی آن را قبول کند. سقف مصرف ماهانه هم تعیین می‌کنید و با رسیدن به آن، ایجنت‌ها می‌ایستند. هر کار ثبت می‌شود تا ببینید چه انجام شده و چند مصرف داشته است.
+h: چگونه شروع کنیم؟
+p: در kaarvia.com ثبت‌نام کنید یا به ما بنویسید تا در انتخاب اولین ایجنت و آماده کردن اسناد آن کمک کنیم. چت همین سایت یک ایجنت Kaarvia است و می‌توانید همین حالا آن را امتحان کنید.
+q0: آیا ایجنت هوش مصنوعی می‌تواند در سایت من به مشتری جواب بدهد؟ ~ بلی. یک سطر کد به سایت اضافه می‌کنید و چت Kaarvia در گوشه صفحه می‌آید. جواب آن از اسناد، محصولات و قیمت‌های تأییدشده شماست.
+q1: آیا ممکن است قیمت اشتباه به مشتری بفرستد؟ ~ قیمت‌نامه پیش از فرستادن منتظر تأیید یک شخص می‌ماند. در چت، ایجنت از محصولات و قیمت‌هایی کار می‌گیرد که شما داده‌اید، پس آن لست را تازه نگه دارید.
+q2: آیا مصرف هوش مصنوعی سقف دارد؟ ~ بلی. سقف ماهانه را شما تعیین می‌کنید. با تمام شدن آن، ایجنت‌ها تا ماه بعد یا تا بالا بردن سقف می‌ایستند.
+@ps
+t: Kaarvia: د سوداګرۍ لپاره د مصنوعي ځیرکتیا اېجنټان
+mt: د سوداګرۍ لپاره د مصنوعي ځیرکتیا اېجنټ | Kaarvia
+s: Kaarvia د مصنوعي ځیرکتیا چمتو اېجنټان ورکوي چې پېرودونکو ته ځواب وایي، د بیې پاڼه او راپور لیکي او د هر مهم شي له لېږلو مخکې ستاسو تایید ته انتظار باسي.
+h: Kaarvia څه شی دی؟
+p: Kaarvia د سوداګرۍ لپاره د مصنوعي ځیرکتیا د اېجنټانو پلېټفارم دی چې فدا تکنالوژي جوړ کړی. اېجنټ د مصنوعي ځیرکتیا یو همکار دی چې یوه روښانه دنده لري، لکه د سایټ کتونکو ته ځواب ورکول یا د وړاندیز د لومړۍ نسخې لیکل. تاسو له لسو چمتو اېجنټانو ټاکنه کوئ او خپل اسناد، محصولات او بیې ورکوئ.
+h: اېجنټان څه کولای شي؟
+l: ستاسو د وېب‌سایټ په چټ کې پېرودونکي ته ځواب ورکول|ستاسو د بیو له لېسته د بیې پاڼه او وړاندیز لیکل|ستاسو د ټیم د کتنې لپاره برېښنالیک او ځواب لیکل|له هغو معلوماتو راپور جوړول چې تاسو یې ورکوئ|کله چې ځواب نه پوهېږي، خبرې یوه کس ته سپارل
+h: کنټرول څنګه ستاسو په لاس کې پاتې کېږي؟
+p: اېجنټ له هغو اسنادو ځواب ورکوي چې تاسو تایید کړي. پیغام، د بیې پاڼه او پوسټ د تایید په صندوق کې پاتې کېږي چې څوک یې ومني. د میاشتني لګښت حد هم ټاکئ او چې ورته ورسېږي، اېجنټان درېږي. هر کار ثبتېږي، نو وینئ چې څه شوي او څومره لګښت یې کړی.
+h: څنګه پیل وکړو؟
+p: په kaarvia.com کې نوم لیکنه وکړئ یا موږ ته ولیکئ چې د لومړي اېجنټ په ټاکلو او د اسنادو په چمتو کولو کې مرسته وکړو. د همدې سایټ چټ د Kaarvia یو اېجنټ دی او همدا اوس یې ازمویلای شئ.
+q0: ایا د مصنوعي ځیرکتیا اېجنټ زما په سایټ کې پېرودونکي ته ځواب ورکولای شي؟ ~ هو. په سایټ کې یوه کرښه کوډ ورزیاتوئ او د Kaarvia چټ د پاڼې په کونج کې راځي. ځواب یې ستاسو له تایید شویو اسنادو، محصولاتو او بیو وي.
+q1: ایا کېدای شي پېرودونکي ته ناسمه بیه ولېږي؟ ~ د بیې پاڼه له لېږلو مخکې د یوه کس تایید ته انتظار باسي. په چټ کې اېجنټ له هغو محصولاتو او بیو کار اخلي چې تاسو ورکړې، نو هغه لېست تازه ساتئ.
+q2: ایا د مصنوعي ځیرکتیا لګښت حد لري؟ ~ هو. میاشتنی حد تاسو ټاکئ. چې پوره شي، اېجنټان تر بلې میاشتې یا د حد تر لوړولو پورې درېږي.
+
+# sarafbook-sarafi-accounting-software
+@en
+t: SarafBook: Sarafi Accounting Software
+mt: Sarafi Accounting Software with Hawala & Exchange | SarafBook
+s: SarafBook keeps the accounts of a money exchange office: customers, journal, exchange, hawala, expenses and statements in every currency, in Dari, Pashto and English.
+m: Sarafi accounting software for exchange offices: customer accounts, exchange, hawala with print slips and WhatsApp, and statements in every currency. Dari and Pashto.
+h: What is SarafBook?
+p: SarafBook is accounting software for sarafis, made by Fida Technologies in Kabul. It is the new version of a Sarafi system that more than 20 offices have used for years. It opens in the browser on a computer or a phone.
+h: What does an exchange office do with it?
+l: See who owes money and who is owed, for every currency on one screen|Record exchange and see its profit in US dollars|Send and receive hawala, print the slip and share it on WhatsApp|Give a customer a clear statement of account|Record office expenses|Use Hijri Shamsi or Gregorian dates
+h: Can an office move from the old system?
+p: Yes. The office brings its records with it. After the move, balances and customer statements are checked against its last backup, so the numbers in the new system match the old ones. Each office has its own separate database.
+h: SarafBook or PrimeSarafi?
+p: Choose SarafBook when your main need is accounts, hawala and customer statements. Choose PrimeSarafi when you also need daily opening and closing, customer files with KYC, approval limits and reports for Da Afghanistan Bank.
+q0: Does SarafBook work in Dari and Pashto? ~ Yes. It works in Dari, Pashto and English, with Hijri Shamsi and Gregorian dates.
+q1: Can other offices see my data? ~ No. Each office has its own database, separate from the others.
+@fa
+t: SarafBook: نرم‌افزار حسابداری صرافی
+mt: نرم‌افزار صرافی افغانستان: حواله و تبادله | SarafBook
+s: SarafBook حساب صرافی را به همه اسعار نگه می‌دارد: مشتریان، روزنامچه، تبادله، حواله، مصارف و صورت‌حساب، به دری، پشتو و انگلیسی.
+h: SarafBook چیست؟
+p: SarafBook نرم‌افزار حسابداری برای صرافان است که فدا تکنالوژی در کابل ساخته است. این سیستم نسخه جدید سیستم صرافی است که بیش از ۲۰ دفتر سال‌ها از آن کار گرفته‌اند. در کمپیوتر و موبایل باز می‌شود.
+h: صرافی با آن چه کار می‌کند؟
+l: دیدن طلب و بدهی هر اسعار در یک صفحه|ثبت تبادله و دیدن مفاد آن به دالر|حواله صادره و وارده، چاپ رسید و فرستادن در واتساپ|دادن صورت‌حساب روشن به مشتری|ثبت مصارف دفتر|تاریخ هجری شمسی یا میلادی
+h: آیا معلومات سیستم قدیم انتقال می‌شود؟
+p: بلی. دفتر معلومات خود را با خود می‌آورد. بعد از انتقال، بیلانس‌ها و صورت‌حساب مشتریان با آخرین بکاپ مقایسه می‌شود تا عدد سیستم نو با سیستم قدیم یکی باشد. هر دفتر دیتابیس جدا دارد.
+h: SarafBook یا PrimeSarafi؟
+p: اگر کار اصلی شما حساب، حواله و صورت‌حساب مشتری است، SarafBook را بگیرید. اگر باز و بسته کردن روز، دوسیه مشتری، سقف تأیید و گزارش د افغانستان بانک هم می‌خواهید، PrimeSarafi مناسب‌تر است.
+q0: آیا SarafBook به دری و پشتو کار می‌کند؟ ~ بلی، به دری، پشتو و انگلیسی، با تاریخ هجری شمسی و میلادی.
+q1: آیا دفترهای دیگر معلومات مرا می‌بینند؟ ~ نه. هر دفتر دیتابیس خودش را دارد که از دیگران جداست.
+@ps
+t: SarafBook: د صرافۍ د حسابدارۍ سافټویر
+mt: د صرافۍ سافټویر: حواله، تبادله او حساب | SarafBook
+s: SarafBook د صرافۍ حساب په ټولو اسعارو ساتي: پېرودونکي، روزنامچه، تبادله، حواله، لګښتونه او صورت‌حساب، په پښتو، دري او انګلیسي.
+h: SarafBook څه شی دی؟
+p: SarafBook د صرافانو لپاره د حسابدارۍ سافټویر دی چې فدا تکنالوژي په کابل کې جوړ کړی. دا د هغه صرافي سیسټم نوې نسخه ده چې له ۲۰ څخه زیاتو دفترونو کلونه کارولې. په کمپیوټر او موبایل کې پرانیستل کېږي.
+h: صرافي څه پرې کوي؟
+l: د هرې اسعارو طلب او پور په یوه پاڼه کې کتل|د تبادلې ثبت او په ډالرو د ګټې کتل|تللې او راغلې حواله، د رسید چاپ او په واټساپ لېږل|پېرودونکي ته روښانه صورت‌حساب ورکول|د دفتر د لګښتونو ثبت|هجري شمسي یا میلادي نېټه
+h: ایا د زاړه سیسټم معلومات لېږدول کېږي؟
+p: هو. دفتر خپل معلومات له ځان سره راوړي. له لېږد وروسته بیلانسونه او د پېرودونکو صورت‌حسابونه له وروستي بکاپ سره پرتله کېږي چې د نوي او زاړه سیسټم شمېرې یو شان وي. هر دفتر جلا ډیټابېس لري.
+h: SarafBook یا PrimeSarafi؟
+p: که ستاسو اصلي کار حساب، حواله او د پېرودونکي صورت‌حساب وي، SarafBook واخلئ. که د ورځې پرانیستل او تړل، د پېرودونکي دوسیه، د تایید حد او د افغانستان بانک راپور هم غواړئ، PrimeSarafi غوره دی.
+q0: ایا SarafBook په پښتو او دري کار کوي؟ ~ هو، په پښتو، دري او انګلیسي، له هجري شمسي او میلادي نېټو سره.
+q1: ایا نور دفترونه زما معلومات ویني؟ ~ نه. هر دفتر خپل ډیټابېس لري چې له نورو جلا دی.
+
+# karkhana-manufacturing-erp
+@en
+t: Karkhana: Manufacturing ERP
+mt: Manufacturing ERP for Factories in Afghanistan | Karkhana
+s: Karkhana is an ERP for factories in Afghanistan. It covers recipes, production batches, lab checks, stock, purchases, sales, payroll and accounting, and has an open demo.
+m: Factory ERP for Afghanistan: recipes, production batches, lab results, stock, sales, payroll and accounting in English, Dari and Pashto. Open the free demo.
+h: What is Karkhana?
+p: Karkhana is a manufacturing ERP made by Fida Technologies. Its main question is a simple one: what did each finished unit really cost? A production batch takes its raw materials from the recipe, so the cost of every unit is counted as the batch is made.
+h: What does it cover?
+l: Recipes with materials, quantities and the cost of each product|Production batches with lab results before the goods are sold|Raw materials and finished goods by warehouse and batch|Purchases with transport and customs costs|Quotations, sales invoices, deliveries and returns|Payroll, who owes whom, profit and loss and balance sheet
+h: Will it work on slow internet?
+p: Yes, it was made for it. The pages are light and load no outside files, so after the first visit each page needs only a few kilobytes.
+h: Can I try it first?
+p: Yes. Open karkhana.fida.af. The sign-in details are already filled in, and the demo returns to its sample data every 24 hours.
+q0: Which factories is Karkhana for? ~ For factories that make a product from a recipe or formula and sell it in batches. If your process is different, tell us how you work and we will say honestly whether it fits.
+q1: Does Karkhana work in Dari and Pashto? ~ Yes. Each user can choose English, Dari or Pashto.
+@fa
+t: Karkhana: ERP فابریکه
+mt: نرم‌افزار فابریکه در افغانستان با دیموی باز | Karkhana
+s: Karkhana سیستم ERP برای فابریکه‌های افغانستان است: فرمول، دسته تولید، لابراتوار، گدام، خرید، فروش، معاش و حسابداری، با دیموی باز.
+h: Karkhana چیست؟
+p: Karkhana سیستم فابریکه است که فدا تکنالوژی ساخته است. سؤال اصلی آن ساده است: هر واحد محصول واقعاً چند تمام شد؟ دسته تولید مواد خام خود را از فرمول می‌گیرد و قیمت هر واحد همان وقت حساب می‌شود.
+h: چه بخش‌هایی دارد؟
+l: فرمول با مواد، مقدار و قیمت هر محصول|دسته تولید با نتیجه لابراتوار پیش از فروش|مواد خام و محصول آماده به گدام و بچ|خرید با کرایه و مصارف گمرک|قیمت‌نامه، فاکتور فروش، تحویل و برگشت|معاش، طلب و بدهی، سود و زیان و بیلانس‌شیت
+h: با انترنت ضعیف کار می‌کند؟
+p: بلی، برای همین ساخته شده است. صفحه‌ها سبک است و فایل بیرونی ندارد. بعد از بار اول، هر صفحه تنها چند کیلوبایت مصرف می‌کند.
+h: می‌توانم اول آن را ببینم؟
+p: بلی. karkhana.fida.af را باز کنید. معلومات ورود از پیش نوشته شده است و دیمو هر ۲۴ ساعت به معلومات نمونه برمی‌گردد.
+q0: Karkhana برای کدام فابریکه‌هاست؟ ~ برای فابریکه‌ای که محصول را از روی فرمول می‌سازد و دسته‌دسته می‌فروشد. اگر روش شما فرق دارد، بگویید چگونه کار می‌کنید تا روشن بگوییم مناسب است یا نه.
+q1: آیا به دری و پشتو کار می‌کند؟ ~ بلی. هر کاربر می‌تواند دری، پشتو یا انگلیسی را انتخاب کند.
+@ps
+t: Karkhana: د فابریکې ERP
+mt: په افغانستان کې د فابریکې سافټویر له ډیمو سره | Karkhana
+s: Karkhana د افغانستان د فابریکو لپاره د ERP سیسټم دی: فورمول، تولیدي دسته، لابراتوار، ګودام، پېرود، پلور، معاش او حسابداري، له پرانیستې ډیمو سره.
+h: Karkhana څه شی دی؟
+p: Karkhana د فابریکې سیسټم دی چې فدا تکنالوژي جوړ کړی. اصلي پوښتنه یې ساده ده: د محصول هر واحد په رښتیا په څو تمام شو؟ تولیدي دسته خپل خام مواد له فورمول اخلي او د هر واحد بیه هماغه وخت حسابېږي.
+h: کومې برخې لري؟
+l: فورمول د هر محصول له موادو، اندازې او بیې سره|تولیدي دسته له پلور مخکې د لابراتوار له پایلې سره|خام مواد او چمتو محصول د ګودام او بچ له مخې|پېرود له کرایې او د ګمرک له لګښتونو سره|د بیې پاڼه، د پلور فاکتور، سپارنه او بېرته راګرځول|معاش، طلب او پور، ګټه او زیان او بیلانس شیټ
+h: په کمزوري انټرنېټ کار کوي؟
+p: هو، د همدې لپاره جوړ شوی. پاڼې یې سپکې دي او بهرني فایلونه نه لري. له لومړي ځل وروسته هره پاڼه یوازې څو کیلوبایټه اخلي.
+h: لومړی یې کتلای شم؟
+p: هو. karkhana.fida.af پرانیزئ. د ننوتلو معلومات له مخکې لیکل شوي دي او ډیمو هر ۲۴ ساعته بېرته نمونه‌يي معلوماتو ته ګرځي.
+q0: Karkhana د کومو فابریکو لپاره دی؟ ~ د هغې فابریکې لپاره چې محصول له فورمول جوړوي او په دستو یې پلوري. که ستاسو لاره توپیر لري، ووایئ چې څنګه کار کوئ چې روښانه درته ووایو چې مناسب دی که نه.
+q1: ایا په پښتو او دري کار کوي؟ ~ هو. هر کاروونکی پښتو، دري یا انګلیسي ټاکلای شي.
+
+# fida-transport-container-cargo-software
+@en
+t: Fida Transport: Container and Transit Software
+mt: Container & Transit Software for Afghanistan | Fida Transport
+s: Fida Transport follows containers from China, Dubai, Turkey and Iran to Afghanistan, with goods, customs, agents, delivery notes and the profit of each container.
+m: Software for transport companies bringing containers to Afghanistan: tracking, packing lists, customs costs, agents, GRN, delivery notes and profit per container.
+h: Who is Fida Transport for?
+p: It is for transport and transit companies that bring containers to Afghanistan and have offices in more than one city, for example Guangzhou, Dubai and Kabul. Each company has its own address and its own database.
+h: What does it do?
+l: Follow a container: loading, sealed, shipped, at the border, customs, arrived, unloaded|Record each customer’s goods by carton, CBM or kilogram, with the freight charge|Print commercial invoices, packing lists and loading lists|Record costs paid by the company or by an agent with his own money|Hand goods over with a GRN and signed delivery notes|Show the profit of each container and the balance of every customer and agent
+h: How are the agents’ accounts kept?
+p: When an agent pays customs or transport from his own pocket, the cost goes to the container and the amount is written as owed to the agent. It stays there until he is paid, in the currency you choose.
+q0: Can one container hold goods of several customers? ~ Yes. A container can be full or shared, and each customer’s goods and charges are kept separately.
+q1: Does it work in Dari and Pashto? ~ Yes. It works in Dari, Pashto and English, with Shamsi or Gregorian dates.
+@fa
+t: Fida Transport: نرم‌افزار کانتینر و ترانزیت
+mt: نرم‌افزار کانتینر، ترانزیت و بارچالانی | Fida Transport
+s: Fida Transport کانتینر را از چین، دبی، ترکیه و ایران تا افغانستان دنبال می‌کند، با اجناس، گمرک، نماینده‌ها، تحویلی و مفاد هر کانتینر.
+h: Fida Transport برای کیست؟
+p: برای شرکت‌های ترانسپورتی و ترانزیتی که کانتینر به افغانستان می‌آورند و در چند شهر دفتر دارند، مثلاً گوانگژو، دبی و کابل. هر شرکت آدرس و دیتابیس جدا دارد.
+h: چه کار می‌کند؟
+l: دنبال کردن کانتینر: بارگیری، مهر، حرکت، سرحد، گمرک، رسیدن و تخلیه|ثبت اجناس هر مشتری به کارتن، CBM یا کیلو با کرایه آن|چاپ فاکتور، پکینگ‌لیست و لست بارگیری|ثبت مصارفی که شرکت یا نماینده از جیب خود داده است|تسلیم اجناس با GRN و تحویلی امضاشده|مفاد هر کانتینر و بیلانس هر مشتری و نماینده
+h: حساب نماینده چگونه نگه داشته می‌شود؟
+p: وقتی نماینده محصول گمرک یا کرایه را از پول خود می‌دهد، مصرف به کانتینر و مبلغ به طلب نماینده نوشته می‌شود. این طلب تا وقت پرداخت، به همان اسعاری که انتخاب می‌کنید، باقی می‌ماند.
+q0: آیا اجناس چند مشتری در یک کانتینر ثبت می‌شود؟ ~ بلی. کانتینر می‌تواند مکمل یا مشترک باشد و اجناس و کرایه هر مشتری جدا می‌ماند.
+q1: آیا به دری و پشتو کار می‌کند؟ ~ بلی، به دری، پشتو و انگلیسی، با تاریخ شمسی یا میلادی.
+@ps
+t: Fida Transport: د کانټېنر او ترانزیټ سافټویر
+mt: د کانټېنر، ترانزیټ او بارچالانۍ سافټویر | Fida Transport
+s: Fida Transport کانټېنر له چین، دوبۍ، ترکیې او ایران څخه تر افغانستان پورې څاري، له اجناسو، ګمرک، استازو، سپارنې او د هر کانټېنر له ګټې سره.
+h: Fida Transport د چا لپاره دی؟
+p: د هغو ټرانسپورټي او ترانزیټي شرکتونو لپاره چې افغانستان ته کانټېنر راوړي او په څو ښارونو کې دفتر لري، لکه ګوانګژو، دوبۍ او کابل. هر شرکت خپله پته او جلا ډیټابېس لري.
+h: څه کار کوي؟
+l: د کانټېنر څارل: بارول، مهر، روانېدل، سرحد، ګمرک، رسېدل او تشول|د هر پېرودونکي د اجناسو ثبت په کارتن، CBM یا کیلو له کرایې سره|د فاکتور، پکینګ‌لېست او د بارولو د لېست چاپ|د هغو لګښتونو ثبت چې شرکت یا استازي له خپل جیبه ورکړي|د GRN او لاسلیک شوې سپارنې سره د اجناسو تسلیمول|د هر کانټېنر ګټه او د هر پېرودونکي او استازي بیلانس
+h: د استازي حساب څنګه ساتل کېږي؟
+p: کله چې استازی د ګمرک محصول یا کرایه له خپلو پیسو ورکړي، لګښت پر کانټېنر او مبلغ د استازي په طلب لیکل کېږي. دا طلب تر ورکړې پورې، په هغو اسعارو چې تاسو یې ټاکئ، پاتې کېږي.
+q0: ایا په یوه کانټېنر کې د څو پېرودونکو اجناس ثبتېږي؟ ~ هو. کانټېنر بشپړ یا ګډ کېدای شي او د هر پېرودونکي اجناس او کرایه جلا پاتې کېږي.
+q1: ایا په پښتو او دري کار کوي؟ ~ هو، په پښتو، دري او انګلیسي، له شمسي یا میلادي نېټې سره.
+
+# duebook-renewals-payment-reminders
+@en
+t: DueBook: Renewals and Payment Reminders
+mt: Client Renewal & Payment Reminder Software | DueBook
+s: DueBook shows which clients should pay you and when. It is for hosting, software support, rent, memberships and any service that is paid again on a date.
+m: Track client contracts, renewals and late payments. Email before each due date, WhatsApp reminder in one click, and a free plan. DueBook by Fida Technologies.
+h: What is DueBook?
+p: DueBook is an online system for people who sell services that are paid again and again. You write down each client, the contract, the amount and the next due date. DueBook then shows who is late and who should pay in the next 7, 30 or 90 days.
+h: What does it do?
+l: Send an email before a payment is due|Open a ready WhatsApp reminder with one click|Record a payment and move the contract to its next date|Keep a scan of the signed contract with the client|Record income, expenses and loans, each currency on its own|Show the money expected in each of the next 12 months
+h: Who uses a system like this?
+p: Hosting and domain sellers, software support companies, landlords, gyms, schools and any small business with monthly or yearly clients.
+h: Is it free?
+p: There is a free plan to start with, and it has no end date. Paid plans allow more clients and users; the current prices are on getduebook.com.
+q0: Does DueBook collect the payment for me? ~ No. It reminds you and your client, and records the payment after you receive it.
+q1: Which languages does DueBook use? ~ The system is in English today and works on a phone and a computer.
+@fa
+t: DueBook: تمدید قرارداد و یادآوری پرداخت
+mt: یادآوری پرداخت و تمدید قرارداد مشتریان | DueBook
+s: DueBook نشان می‌دهد کدام مشتری چه وقت باید پول بدهد. برای هاستینگ، پشتیبانی نرم‌افزار، کرایه، عضویت و هر خدمتی که در یک تاریخ دوباره پرداخت می‌شود.
+h: DueBook چیست؟
+p: DueBook سیستم آنلاین برای کسانی است که خدمات تکراری می‌فروشند. شما مشتری، قرارداد، مبلغ و تاریخ بعدی را می‌نویسید. DueBook نشان می‌دهد چه کسی ناوقت کرده و چه کسی در ۷، ۳۰ یا ۹۰ روز آینده باید پرداخت کند.
+h: چه کار می‌کند؟
+l: فرستادن ایمیل پیش از رسیدن تاریخ|باز کردن پیام آماده واتساپ با یک کلیک|ثبت پرداخت و بردن قرارداد به تاریخ بعدی|نگه داشتن اسکن قرارداد امضاشده|ثبت عاید، مصارف و قرض، هر اسعار جدا|نشان دادن پولی که در ۱۲ ماه آینده می‌رسد
+h: چه کسانی از آن کار می‌گیرند؟
+p: فروشندگان هاستینگ و دومین، شرکت‌های پشتیبانی نرم‌افزار، صاحبان جایداد، جیم‌ها، مکاتب و هر کسب‌وکار کوچک که مشتری ماهانه یا سالانه دارد.
+h: آیا رایگان است؟
+p: برای شروع پلان رایگان دارد و تاریخ ختم ندارد. پلان پولی مشتری و کاربر بیشتر می‌گیرد و قیمت فعلی آن در getduebook.com است.
+q0: آیا DueBook پول را از مشتری می‌گیرد؟ ~ نه. به شما و مشتری یادآوری می‌کند و بعد از این که پول را گرفتید، آن را ثبت می‌کند.
+q1: DueBook به کدام زبان است؟ ~ سیستم فعلاً به انگلیسی است و در موبایل و کمپیوتر کار می‌کند.
+@ps
+t: DueBook: د قرارداد تمدید او د ورکړې یادونه
+mt: د ورکړې یادونه او د قرارداد تمدید | DueBook
+s: DueBook ښيي چې کوم پېرودونکی کله باید پیسې درکړي. د هوسټینګ، د سافټویر د ملاتړ، کرایې، غړیتوب او هر هغه خدمت لپاره چې په یوه نېټه بیا ورکول کېږي.
+h: DueBook څه شی دی؟
+p: DueBook د هغو کسانو لپاره آنلاین سیسټم دی چې تکراري خدمتونه پلوري. تاسو پېرودونکی، قرارداد، مبلغ او راتلونکې نېټه لیکئ. DueBook ښيي چې چا ځنډ کړی او څوک باید په راتلونکو ۷، ۳۰ یا ۹۰ ورځو کې پیسې ورکړي.
+h: څه کار کوي؟
+l: د نېټې له رسېدو مخکې برېښنالیک لېږل|په یوه کلیک د واټساپ چمتو پیغام پرانیستل|د ورکړې ثبت او قرارداد راتلونکې نېټې ته وړل|د لاسلیک شوي قرارداد د سکن ساتل|د عاید، لګښت او پور ثبت، هره اسعارو جلا|هغه پیسې ښودل چې په راتلونکو ۱۲ میاشتو کې رسېږي
+h: څوک یې کاروي؟
+p: د هوسټینګ او ډومېن پلورونکي، د سافټویر د ملاتړ شرکتونه، د جایداد خاوندان، جیمونه، ښوونځي او هره کوچنۍ سوداګري چې میاشتني یا کلني پېرودونکي لري.
+h: ایا وړیا دی؟
+p: د پیل لپاره وړیا پلان لري او د پای نېټه نه لري. په پیسو پلان کې زیات پېرودونکي او کاروونکي ځایېږي او اوسنۍ بیه یې په getduebook.com کې ده.
+q0: ایا DueBook له پېرودونکي پیسې اخلي؟ ~ نه. تاسو او پېرودونکي ته یادونه کوي او چې پیسې مو واخیستې، ثبتوي یې.
+q1: DueBook په کومه ژبه دی؟ ~ سیسټم اوس په انګلیسي دی او په موبایل او کمپیوټر کې کار کوي.
+
+# mamilat-business-cash-app
+@en
+t: Mamilat: Credit and Cash App for Small Business
+mt: Credit, Debit & Cash App for Shop Owners | Mamilat
+s: Mamilat is an iPhone and iPad app for shop owners. It shows who owes you, who you owe and the cash in hand, and is free to download on the App Store.
+m: Mamilat is a phone app for shop owners: customer and supplier accounts, credit and debit, expenses, statements and cash in hand. Free on the App Store.
+h: What is Mamilat?
+p: Mamilat replaces the notebook that a shop keeps for credit. Every customer and supplier has an account with its own balance, and each entry has a date and a note, so there is no argument later about an amount.
+h: What can you do with it?
+l: See receivables, payables and cash in hand on the first screen|Keep customer and supplier accounts in more than one currency|Record business expenses with their own accounts and reports|Share an account statement with a customer|Keep a backup in the cloud
+h: Mamilat or Kasib?
+p: Mamilat is a simple phone app for accounts and cash. If you also need sales invoices, a point-of-sale screen and stock by warehouse, look at Kasib.
+q0: Is Mamilat free? ~ It is free to download on the App Store for iPhone and iPad.
+q1: Is Mamilat on Android? ~ Not on Google Play yet. The iPhone and iPad version is available now.
+@fa
+t: Mamilat: اپ حساب قرض و نقد
+mt: اپ حساب قرض، طلب و نقد دکان | Mamilat
+s: Mamilat اپ آیفون و آیپد برای دکان‌داران است. طلب، بدهی و نقد در دست را نشان می‌دهد و دانلود آن در App Store رایگان است.
+h: Mamilat چیست؟
+p: Mamilat جای کتابچه قرض دکان را می‌گیرد. هر مشتری و فروشنده حساب و بیلانس خودش را دارد و هر رسید و برد با تاریخ و یادداشت ثبت می‌شود تا بعداً بر سر مبلغ جنجال نشود.
+h: با آن چه کار می‌توانید؟
+l: دیدن طلب، بدهی و نقد در دست در صفحه اول|حساب مشتری و فروشنده به بیش از یک اسعار|ثبت مصارف کسب‌وکار با حساب و گزارش جدا|فرستادن صورت‌حساب به مشتری|نگه داشتن بکاپ در کلود
+h: Mamilat یا Kasib؟
+p: Mamilat یک اپ ساده موبایل برای حساب و نقد است. اگر فاکتور فروش، صندوق فروش و موجودی گدام هم می‌خواهید، Kasib را ببینید.
+q0: آیا Mamilat رایگان است؟ ~ دانلود آن در App Store برای آیفون و آیپد رایگان است.
+q1: آیا Mamilat برای اندروید هست؟ ~ هنوز در Google Play نیست. نسخه آیفون و آیپد همین حالا موجود است.
+@ps
+t: Mamilat: د پور او نغدو د حساب اپ
+mt: د دوکان د پور، طلب او نغدو اپ | Mamilat
+s: Mamilat د دوکاندارانو لپاره د آیفون او آیپډ اپ دی. طلب، پور او په لاس کې نغدې ښيي او ډاونلوډ یې په App Store کې وړیا دی.
+h: Mamilat څه شی دی؟
+p: Mamilat د دوکان د پور د کتابچې ځای نیسي. هر پېرودونکی او پلورونکی خپل حساب او بیلانس لري او هر رسید او برد له نېټې او یادښت سره ثبتېږي چې وروسته پر مبلغ جنجال ونه شي.
+h: څه پرې کولای شئ؟
+l: په لومړۍ پاڼه کې د طلب، پور او په لاس کې د نغدو کتل|د پېرودونکي او پلورونکي حساب په څو اسعارو|د سوداګرۍ د لګښتونو ثبت له جلا حساب او راپور سره|پېرودونکي ته د صورت‌حساب لېږل|په کلاوډ کې د بکاپ ساتل
+h: Mamilat یا Kasib؟
+p: Mamilat د حساب او نغدو لپاره د موبایل ساده اپ دی. که د پلور فاکتور، د پلور صندوق او د ګودام موجودي هم غواړئ، Kasib وګورئ.
+q0: ایا Mamilat وړیا دی؟ ~ په App Store کې د آیفون او آیپډ لپاره یې ډاونلوډ وړیا دی.
+q1: ایا Mamilat د اندروید لپاره شته؟ ~ لا په Google Play کې نشته. د آیفون او آیپډ نسخه همدا اوس موجوده ده.
+
+# solarx-solar-company-software
+@en
+t: SolarX: Software for Solar Companies
+mt: Solar Installation Company Software Afghanistan | SolarX
+s: SolarX manages the projects of companies that install solar systems in Afghanistan: contracts, customer payments, materials, expenses, staff and profit sharing.
+m: Software for solar installation companies in Afghanistan: project contracts, payments, materials, expenses, attendance, payroll and profit sharing, in Pashto.
+h: What is SolarX?
+p: SolarX is a system for companies that sell and install solar systems. It was made by Fida Technologies around the way solar projects work in Afghanistan, where the customer often pays in several parts and the staff share in the profit of a project.
+h: What does it keep for each project?
+l: The contract amount and the owner’s payments as they arrive|Panels, batteries, inverters, cable and other materials used|Transport, wages and other expenses|The staff who worked on it and their share of the profit|What is still owed and the final profit
+h: What about the office?
+p: Attendance, payroll, material purchases and expenses are in the same system. It works in Pashto with Shamsi dates.
+q0: Does SolarX design the solar system? ~ No. It does not calculate panel or battery size. It manages the project’s money, materials and people.
+q1: How can I see SolarX? ~ Write to us and we will show it to you in an online meeting.
+@fa
+t: SolarX: نرم‌افزار شرکت‌های سولر
+mt: نرم‌افزار شرکت‌های سولر در افغانستان | SolarX
+s: SolarX پروژه‌های شرکت‌های نصب سولر در افغانستان را اداره می‌کند: قرارداد، پرداخت مشتری، مواد، مصارف، کارمندان و تقسیم مفاد.
+h: SolarX چیست؟
+p: SolarX سیستم شرکت‌هایی است که سولر می‌فروشند و نصب می‌کنند. فدا تکنالوژی آن را مطابق کار سولر در افغانستان ساخته است؛ جایی که مشتری معمولاً پول را در چند قسط می‌دهد و کارمندان در مفاد پروژه شریک‌اند.
+h: برای هر پروژه چه نگه می‌دارد؟
+l: مبلغ قرارداد و پرداخت‌های صاحب کار|پنل، بطری، انورتر، کیبل و مواد دیگر|کرایه، مزد و مصارف دیگر|کارمندانی که روی آن کار کرده‌اند و سهم مفادشان|باقی‌داری و مفاد نهایی
+h: کارهای دفتر چه می‌شود؟
+p: حاضری، معاش، خرید مواد و مصارف در همین سیستم است. به پشتو و با تاریخ شمسی کار می‌کند.
+q0: آیا SolarX سیستم سولر را طرح می‌کند؟ ~ نه. اندازه پنل و بطری را حساب نمی‌کند. پول، مواد و کارمندان پروژه را اداره می‌کند.
+q1: چگونه SolarX را ببینم؟ ~ به ما بنویسید تا در یک جلسه آنلاین آن را نشان دهیم.
+@ps
+t: SolarX: د سولر شرکتونو سافټویر
+mt: په افغانستان کې د سولر شرکتونو سافټویر | SolarX
+s: SolarX په افغانستان کې د سولر لګولو د شرکتونو پروژې اداره کوي: قرارداد، د پېرودونکي ورکړې، مواد، لګښتونه، کارکوونکي او د ګټې وېش.
+h: SolarX څه شی دی؟
+p: SolarX د هغو شرکتونو سیسټم دی چې سولر پلوري او لګوي. فدا تکنالوژي په افغانستان کې د سولر د کار سره سم جوړ کړی؛ چېرته چې پېرودونکی ډېر ځله پیسې په څو قسطونو ورکوي او کارکوونکي د پروژې په ګټه کې شریک وي.
+h: د هرې پروژې لپاره څه ساتي؟
+l: د قرارداد مبلغ او د کار د خاوند ورکړې|پنل، بټرۍ، انورټر، کېبل او نور مواد|کرایه، مزد او نور لګښتونه|هغه کارکوونکي چې کار یې پرې کړی او د ګټې ونډه یې|پاتې پیسې او وروستۍ ګټه
+h: د دفتر کارونه څنګه؟
+p: حاضري، معاش، د موادو پېرود او لګښتونه په همدې سیسټم کې دي. په پښتو او شمسي نېټو کار کوي.
+q0: ایا SolarX د سولر سیسټم طرحه کوي؟ ~ نه. د پنل او بټرۍ اندازه نه حسابوي. د پروژې پیسې، مواد او کارکوونکي اداره کوي.
+q1: SolarX څنګه وګورم؟ ~ موږ ته ولیکئ چې په آنلاین غونډه کې یې دروښیو.

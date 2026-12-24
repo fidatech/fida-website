@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\ArticleCategory;
 use App\Models\ContentPage;
 use App\Support\LocalizedUrl;
+use App\Support\ModernNav;
 use App\Support\SeoSchema;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -179,7 +180,7 @@ class MarketingPageController extends Controller
             // English shows "Name (what it does)"; Dari and Pashto already describe the system after the name.
             $label = e(app()->getLocale() === config('website.default_locale')
                 ? ($system['label'] ?? $system['name'])
-                : \App\Support\ModernNav::systemName($system));
+                : ModernNav::systemName($system));
             $html = str_replace($needle, '<li id="system-'.$system['slug'].'"><strong>'.$label.'</strong>', $html);
         }
 
@@ -200,11 +201,19 @@ class MarketingPageController extends Controller
         $items = [];
 
         foreach ([
-            'real-estate-company-website-platform' => 'Real Estate Company Website Platform',
-            'technology-company-website-platform' => 'Technology Company Website Platform',
-        ] as $slug => $name) {
+            'real-estate-company-website-platform' => ['Real Estate Company Website Platform', 'وب‌سایت شرکت املاک', 'د املاکو شرکت وېب‌سایټ'],
+            'technology-company-website-platform' => ['Technology Company Website Platform', 'وب‌سایت شرکت تکنالوژی', 'د ټکنالوژۍ شرکت وېب‌سایټ'],
+        ] as $slug => [$name, $dari, $pashto]) {
             if (preg_match('/<li><strong>'.preg_quote($name, '/').'<\/strong>.*?<\/li>/s', $source, $match)) {
-                $items[] = str_replace('<li>', '<li id="project-'.$slug.'">', $match[0]);
+                $items[] = str_replace(
+                    ['<li>', '<strong>'.$name.'</strong>'],
+                    ['<li id="project-'.$slug.'">', '<strong>'.match (app()->getLocale()) {
+                        'fa' => $dari,
+                        'ps' => $pashto,
+                        default => $name,
+                    }.'</strong>'],
+                    $match[0],
+                );
             }
         }
 

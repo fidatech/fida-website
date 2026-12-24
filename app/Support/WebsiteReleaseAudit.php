@@ -88,7 +88,7 @@ final class WebsiteReleaseAudit
                 }
             }
 
-            if ($page->sitemap_included && str_starts_with($page->robotsDirective(), 'noindex')) {
+            if ($page->sitemap_included && str_starts_with((string) $page->robots_directive, 'noindex')) {
                 $this->add($findings, 'blocker', 'sitemap-robots-conflict', $page->slug, 'The page is included in its sitemap while its robots policy begins with noindex.');
             }
 
@@ -285,7 +285,7 @@ final class WebsiteReleaseAudit
 
     private function auditRedirects(array &$findings, $publishedPages, array $locales): int
     {
-        $basePaths = collect(['/','/search'])
+        $basePaths = collect(['/', '/search'])
             ->merge($publishedPages->map(fn (ContentPage $page): string => '/'.$page->slug))
             ->merge(ArticleCategory::active()
                 ->whereHas('articles', fn ($query) => $query->published()->where('type', 'article'))

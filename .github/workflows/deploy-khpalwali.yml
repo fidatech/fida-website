@@ -129,6 +129,8 @@ jobs:
               App\Models\Clan::create(['name' => 'Akhtar Khail', 'name_local' => 'اختر خیل', 'parent_id' => $b->id]);
               App\Models\Clan::create(['name' => 'Salih Khail', 'name_local' => 'صالح خیل', 'parent_id' => $b->id]);
           }
+          // a representative may see the branches he works with (a role that was there before keeps its permissions otherwise)
+          Spatie\Permission\Models\Role::findByName('Family Representative', 'web')->givePermissionTo('clans.view');
           echo 'branches: ', App\Models\Clan::count(), "\n";
           PHP
       - name: Open the inside pages for every role (nothing is changed, only page codes are written)
@@ -142,7 +144,7 @@ jobs:
           $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class); $kernel->bootstrap();
           config(['session.driver' => 'array']);
           $t = App\Models\Central\Tenant::firstOrFail();
-          foreach (['admin@rohani.fida.af' => ['/', '/families', '/families/1', '/people', '/people/6', '/tree?root=1', '/verify', '/branches', '/branches/many', '/checks/1', '/users', '/audit', '/settings'], 'rep@demo.test' => ['/', '/families', '/checks'], 'shura@demo.test' => ['/', '/checks'], 'visitor1@demo.test' => ['/', '/visits', '/families']] as $email => $pages) {
+          foreach (['admin@rohani.fida.af' => ['/', '/families', '/families/1', '/people', '/people/6', '/tree?root=1', '/verify', '/branches', '/branches/many', '/tribe', '/tribe/branch/1', '/tribe/family/1', '/checks/1', '/users', '/audit', '/settings'], 'rep@demo.test' => ['/', '/families', '/tribe', '/tribe/branch/2', '/checks'], 'shura@demo.test' => ['/', '/tribe', '/checks'], 'visitor1@demo.test' => ['/', '/visits', '/families', '/tribe']] as $email => $pages) {
               foreach ($pages as $page) {
                   app(App\Tenancy\Tenancy::class)->initialize($t);
                   $r = Illuminate\Http\Request::create('https://rohani.fida.af'.$page);

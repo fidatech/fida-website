@@ -26,12 +26,45 @@ jobs:
         with:
           persist-credentials: false
           path: ops
+      - name: Configure SSH
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n "${!v}" ]] || { echo "::error::Missing $v"; exit 1; }; done
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/k"; chmod 600 "$HOME/.ssh/k"
+          ok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" && { ok=1; break; }; sleep $((a*3)); done
+          [[ "$ok" -eq 1 ]]
+          cat > "$HOME/.ssh/config" <<CFG
+          Host prod
+            HostName $PROD_SSH_HOST
+            Port $PROD_SSH_PORT
+            User $PROD_SSH_USER
+            IdentityFile $HOME/.ssh/k
+            BatchMode yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+          CFG
+          chmod 600 "$HOME/.ssh/config"
+
       - name: Get sadeq
         shell: bash
         run: |
           set -Eeuo pipefail
+          # A read-only GitHub key kept on the server (~/keys/github-read/sadeq) lets this work while the repository is private.
+          key="$HOME/.ssh/src"; url=https://github.com/fidatech/sadeq.git
+          if ssh prod 'test -f "$HOME/keys/github-read/sadeq"'; then
+            (umask 077; ssh prod 'cat "$HOME/keys/github-read/sadeq"' > "$key")
+            echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$HOME/.ssh/github_hosts"
+            export GIT_SSH_COMMAND="ssh -F /dev/null -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/github_hosts"
+            url=git@github.com:fidatech/sadeq.git
+            echo "using the read-only key"
+          else
+            echo "no key on the server: reading the public repository"
+          fi
+          git clone -q "$url" sadeq
+          rm -f "$key"
           source ops/app.env
-          git clone -q --depth 50 https://github.com/fidatech/sadeq.git sadeq
           git -C sadeq checkout -q "$SADEQ_REF"
           echo "commit: $(git -C sadeq rev-parse --short HEAD)"
           echo "VERSION=1.0.${{ github.run_number }}" >> "$GITHUB_ENV"
@@ -54,27 +87,6 @@ jobs:
           dart run flutter_launcher_icons
           flutter test test/format_test.dart
           flutter build apk --release --build-number=${{ github.run_number }} --build-name="$VERSION" --dart-define=APP_VERSION="$VERSION"
-
-      - name: Configure SSH
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          for v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n "${!v}" ]] || { echo "::error::Missing $v"; exit 1; }; done
-          install -d -m 700 "$HOME/.ssh"
-          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/k"; chmod 600 "$HOME/.ssh/k"
-          ok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" && { ok=1; break; }; sleep $((a*3)); done
-          [[ "$ok" -eq 1 ]]
-          cat > "$HOME/.ssh/config" <<CFG
-          Host prod
-            HostName $PROD_SSH_HOST
-            Port $PROD_SSH_PORT
-            User $PROD_SSH_USER
-            IdentityFile $HOME/.ssh/k
-            BatchMode yes
-            IdentitiesOnly yes
-            ConnectTimeout 15
-          CFG
-          chmod 600 "$HOME/.ssh/config"
 
       - name: Sign with the key kept on the server
         shell: bash

@@ -1,0 +1,24 @@
+name: Check the server's GitHub login (read only)
+on:
+  push:
+    branches: [ops/github-login-check]
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      H: ${{ secrets.PROD_SSH_HOST }}
+      P: ${{ secrets.PROD_SSH_PORT }}
+      U: ${{ secrets.PROD_SSH_USER }}
+      K: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    steps:
+      - shell: bash
+        run: |
+          set -Eeuo pipefail
+          install -d -m 700 ~/.ssh; printf '%s\n' "$K" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$P" -H "$H" > ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ] && break; sleep $((a*3)); done
+          ssh -i ~/.ssh/k -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -p "$P" "$U@$H" 'bash -s' <<'R'
+          ssh -T -o BatchMode=yes git@github.com 2>&1 | grep -oE '^Hi [^!]+' || echo "no default login"
+          for r in fida-website sadeq manufacturing-erp kaarvia; do git ls-remote "git@github.com:fidatech/$r.git" HEAD >/dev/null 2>&1 && echo "$r: login works" || echo "$r: no access"; done
+          R

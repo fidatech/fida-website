@@ -80,7 +80,7 @@
                 <nav aria-label="{{ __('modern.footer.follow') }}">
                     <ul>
                         @foreach(config('website.official_profiles') as $network => $profileUrl)
-                            <li><a href="{{ $profileUrl }}" target="_blank" rel="me noopener">{{ ['linkedin' => 'LinkedIn', 'github' => 'GitHub'][$network] ?? ucfirst($network) }}<span class="mx-visually-hidden"> ({{ $newTab }})</span></a></li>
+                            <li><a href="{{ $profileUrl }}" target="_blank" rel="me noopener">{{ ['linkedin' => 'LinkedIn'][$network] ?? ucfirst($network) }}<span class="mx-visually-hidden"> ({{ $newTab }})</span></a></li>
                         @endforeach
                     </ul>
                 </nav>

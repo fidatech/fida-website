@@ -31,7 +31,7 @@ jobs:
         run: |
           set -Eeuo pipefail
           source deploy.env
-          [[ "$REF" =~ ^[0-9a-f]{40}$ ]] && [[ "$MODE" == preflight || "$MODE" == deploy ]] && [[ "$PUBKEY" =~ ^[A-Za-z0-9+/=]+$ ]]
+          [[ "$REF" =~ ^[0-9a-f]{40}$ ]] && [[ "$MODE" == preflight || "$MODE" == deploy || "$MODE" == check ]] && [[ "$PUBKEY" =~ ^[A-Za-z0-9+/=]+$ ]]
           { echo "ref=$REF"; echo "mode=$MODE"; echo "pubkey=$PUBKEY"; } >> "$GITHUB_OUTPUT"
           echo "khpalwali $REF · $MODE"
       - name: Configure SSH
@@ -110,3 +110,24 @@ jobs:
           css=$(grep -oE 'https?://[^"]+app(\.rtl)?\.css[^"]*' /tmp/l.html | head -1); echo "$css"; [ -n "$css" ] && curl -sk -o /dev/null -w 'css: %{http_code}\n' "$css"
           for p in .env storage/logs/laravel.log composer.json admin/login families; do curl -sk -o /dev/null -w "/$p: %{http_code}\n" --max-time 20 "https://rohani.fida.af/$p"; done
           echo "other sites still answer:"; for u in fida.af karkhana.fida.af kanozay.fida.af sadeq.fida.af; do curl -s -L -o /dev/null -w "$u: %{http_code}\n" --max-time 20 "https://$u/"; done
+      - name: Open the inside pages for every role (nothing is changed, only page codes are written)
+        if: steps.cfg.outputs.mode != 'preflight'
+        shell: bash
+        run: |
+          ssh prod 'cat > /tmp/khp-check.php; cd ~/rohani && /opt/cpanel/ea-php84/root/usr/bin/php /tmp/khp-check.php; rm -f /tmp/khp-check.php' <<'PHP'
+          <?php
+          require getcwd().'/vendor/autoload.php';
+          $app = require getcwd().'/bootstrap/app.php';
+          $kernel = $app->make(Illuminate\Contracts\Http\Kernel::class); $kernel->bootstrap();
+          config(['session.driver' => 'array']);
+          $t = App\Models\Central\Tenant::firstOrFail();
+          foreach (['admin@rohani.fida.af' => ['/', '/families', '/families/1', '/people', '/people/6', '/tree?root=1', '/verify', '/checks/1', '/users', '/audit', '/settings'], 'rep@demo.test' => ['/', '/families', '/checks'], 'shura@demo.test' => ['/', '/checks'], 'visitor1@demo.test' => ['/', '/visits', '/families']] as $email => $pages) {
+              foreach ($pages as $page) {
+                  app(App\Tenancy\Tenancy::class)->initialize($t);
+                  $r = Illuminate\Http\Request::create('https://rohani.fida.af'.$page);
+                  $app->instance('request', $r);
+                  auth()->forgetGuards(); auth()->guard('web')->setUser(App\Models\User::where('email', $email)->firstOrFail());
+                  echo explode('@', $email)[0], ' ', $page, ' ', $kernel->handle($r)->getStatusCode(), "\n";
+              }
+          }
+          PHP

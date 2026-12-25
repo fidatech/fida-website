@@ -8,5 +8,6 @@ fida.af itself or another subdomain. The site holds invented families only.
 
 - `MODE=preflight` only looks; nothing is changed.
 - `MODE=deploy` runs `deploy/release.sh` of khpalwali.
+- `MODE=check` opens the pages for every role and writes only the page codes.
 
 The logs are public, so passwords appear there only sealed for the holder of a private key.

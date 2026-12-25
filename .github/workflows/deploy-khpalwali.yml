@@ -70,13 +70,25 @@ jobs:
           for v in 85 84 83; do b=/opt/cpanel/ea-php$v/root/usr/bin/php; [ -x "$b" ] && echo "ea-php$v: $($b -r 'echo PHP_VERSION;') missing: $($b -r 'echo implode(",", array_filter(["bcmath","mbstring","pdo_mysql","fileinfo","openssl","dom","zip"], fn($e) => !extension_loaded($e)));')"; done
           echo "free space: $(df -h "$HOME" | awk 'NR==2 {print $4}')"
           REMOTE
-      - uses: actions/checkout@v4
+      - name: Get khpalwali
         if: steps.cfg.outputs.mode == 'deploy'
-        with:
-          repository: fidatech/khpalwali
-          ref: ${{ steps.cfg.outputs.ref }}
-          path: app
-          persist-credentials: false
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          # A read-only GitHub key kept on the server (~/keys/github-read/khpalwali) lets this work while the repository is private.
+          key="$HOME/.ssh/src"; url=https://github.com/fidatech/khpalwali.git
+          if ssh prod 'test -f "$HOME/keys/github-read/khpalwali"'; then
+            (umask 077; ssh prod 'cat "$HOME/keys/github-read/khpalwali"' > "$key")
+            echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$HOME/.ssh/github_hosts"
+            export GIT_SSH_COMMAND="ssh -F /dev/null -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/github_hosts"
+            url=git@github.com:fidatech/khpalwali.git
+            echo "using the read-only key"
+          else
+            echo "no key on the server: reading the public repository"
+          fi
+          git clone -q "$url" app
+          rm -f "$key"
+          git -C app checkout -q "${{ steps.cfg.outputs.ref }}"
       - uses: shivammathur/setup-php@v2
         if: steps.cfg.outputs.mode == 'deploy'
         with:

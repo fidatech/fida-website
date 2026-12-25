@@ -37,29 +37,6 @@ jobs:
           [[ "$SADEQ_REF" =~ ^[0-9a-f]{7,40}$ && "$SERVER_REF" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::SADEQ_REF and SERVER_REF are commit ids"; exit 1; }
           echo "ref=$SADEQ_REF" >> "$GITHUB_OUTPUT"; echo "base=$SERVER_REF" >> "$GITHUB_OUTPUT"
 
-      - name: Get sadeq
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          git clone -q --filter=blob:none https://github.com/fidatech/sadeq.git app
-          cd app && git checkout -q "${{ steps.cfg.outputs.ref }}"
-          git cat-file -e "${{ steps.cfg.outputs.base }}^{commit}"
-
-      - name: Package the changed files
-        shell: bash
-        run: |
-          set -Eeuo pipefail
-          cd app
-          # the app, the tests, the docs and the workflows are not needed on the server
-          skip='^(mobile/|tests/|docs/|\.github/)'
-          git diff --name-only --diff-filter=ACMRT "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../changed.txt
-          git diff --name-only --diff-filter=D "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../deleted.txt
-          if git diff --name-only "${{ steps.cfg.outputs.base }}" HEAD | grep -q '^database/migrations/'; then echo "migrate=1" >> "$GITHUB_ENV"; else echo "migrate=0" >> "$GITHUB_ENV"; fi
-          echo "changed: $(wc -l < ../changed.txt) files"; cat ../changed.txt
-          if [ -s ../deleted.txt ]; then echo "::error::this commit deletes files; not handled by this workflow"; cat ../deleted.txt; exit 1; fi
-          grep -E '(^|/)\.env' ../changed.txt && { echo "::error::refusing to deploy .env files"; exit 1; } || true
-          tar -czf ../release.tgz -T ../changed.txt
-
       - name: Configure SSH
         shell: bash
         run: |
@@ -81,6 +58,41 @@ jobs:
             ServerAliveInterval 30
           CFG
           chmod 600 "$HOME/.ssh/config"
+
+      - name: Get sadeq
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          # A read-only GitHub key kept on the server (~/keys/github-read/sadeq) lets this work while the repository is private.
+          key="$HOME/.ssh/src"; url=https://github.com/fidatech/sadeq.git
+          if ssh prod 'test -f "$HOME/keys/github-read/sadeq"'; then
+            (umask 077; ssh prod 'cat "$HOME/keys/github-read/sadeq"' > "$key")
+            echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$HOME/.ssh/github_hosts"
+            export GIT_SSH_COMMAND="ssh -F /dev/null -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/github_hosts"
+            url=git@github.com:fidatech/sadeq.git
+            echo "using the read-only key"
+          else
+            echo "no key on the server: reading the public repository"
+          fi
+          git clone -q "$url" app
+          rm -f "$key"
+          cd app && git checkout -q "${{ steps.cfg.outputs.ref }}"
+          git cat-file -e "${{ steps.cfg.outputs.base }}^{commit}"
+
+      - name: Package the changed files
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          cd app
+          # the app, the tests, the docs and the workflows are not needed on the server
+          skip='^(mobile/|tests/|docs/|\.github/)'
+          git diff --name-only --diff-filter=ACMRT "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../changed.txt
+          git diff --name-only --diff-filter=D "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../deleted.txt
+          if git diff --name-only "${{ steps.cfg.outputs.base }}" HEAD | grep -q '^database/migrations/'; then echo "migrate=1" >> "$GITHUB_ENV"; else echo "migrate=0" >> "$GITHUB_ENV"; fi
+          echo "changed: $(wc -l < ../changed.txt) files"; cat ../changed.txt
+          if [ -s ../deleted.txt ]; then echo "::error::this commit deletes files; not handled by this workflow"; cat ../deleted.txt; exit 1; fi
+          grep -E '(^|/)\.env' ../changed.txt && { echo "::error::refusing to deploy .env files"; exit 1; } || true
+          tar -czf ../release.tgz -T ../changed.txt
 
       - name: Back up, copy, migrate and clear caches
         shell: bash

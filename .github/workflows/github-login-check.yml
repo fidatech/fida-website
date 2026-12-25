@@ -19,6 +19,10 @@ jobs:
           install -d -m 700 ~/.ssh; printf '%s\n' "$K" > ~/.ssh/k; chmod 600 ~/.ssh/k
           for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$P" -H "$H" > ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ] && break; sleep $((a*3)); done
           ssh -i ~/.ssh/k -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -p "$P" "$U@$H" 'bash -s' <<'R'
-          ssh -T -o BatchMode=yes git@github.com 2>&1 | grep -oE '^Hi [^!]+' || echo "no default login"
-          for r in fida-website sadeq manufacturing-erp kaarvia; do git ls-remote "git@github.com:fidatech/$r.git" HEAD >/dev/null 2>&1 && echo "$r: login works" || echo "$r: no access"; done
+          STAGING_REPO="${STAGING_REPO:-/home/fida/repositories/fida-website-staging}"
+          cd "$STAGING_REPO" || exit 1
+          git remote get-url origin | sed -E 's#:.*##' | sed 's/^/remote host: /'
+          echo "own ssh command: $(git config core.sshCommand >/dev/null && echo yes || echo no)"
+          base=$(git remote get-url origin | sed -E 's#:.*##')
+          for r in fida-website sadeq manufacturing-erp kaarvia; do o=$(git ls-remote "$base:fidatech/$r.git" HEAD 2>&1) && echo "$r: login works" || echo "$r: $(echo "$o" | grep -oiE 'not found|permission denied|host key|denied' | head -1)"; done
           R

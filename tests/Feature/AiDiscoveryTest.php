@@ -94,7 +94,7 @@ class AiDiscoveryTest extends TestCase
             ->assertSee('Kabul 1001')
             ->assertSee('https://www.linkedin.com/company/fida-technologies-afghanistan', false)
             ->assertSee('https://www.facebook.com/FidaTechnologiesAfghanistan', false)
-            ->assertSee('https://github.com/fidatech', false)
+            ->assertDontSee('github', false)
             ->assertSee('"postalCode":"1001"', false)
             ->assertSee('https://www.linkedin.com/company/fida-technologies-afghanistan', false)
             ->assertSee('https://www.facebook.com/FidaTechnologiesAfghanistan', false);
@@ -103,16 +103,23 @@ class AiDiscoveryTest extends TestCase
             ->assertOk()
             ->assertSee('Official LinkedIn: https://www.linkedin.com/company/fida-technologies-afghanistan')
             ->assertSee('Official Facebook: https://www.facebook.com/FidaTechnologiesAfghanistan')
-            ->assertSee('Official GitHub: https://github.com/fidatech')
+            ->assertDontSee('GitHub')
             ->assertSee('4th Floor, Al Munawara Plaza, Jada-e-Maiwand, Kabul 1001, Afghanistan');
     }
 
     public function test_organization_schema_exposes_verified_same_as_identity(): void
     {
-        config()->set('website.same_as', ['https://github.com/fidatech']);
+        config()->set('website.same_as', ['https://www.linkedin.com/company/fida-technologies-afghanistan']);
 
         $this->get('/company-facts')
             ->assertOk()
-            ->assertSee('"sameAs":["https://github.com/fidatech"]', false);
+            ->assertSee('"sameAs":["https://www.linkedin.com/company/fida-technologies-afghanistan"]', false);
+    }
+
+    public function test_the_github_account_is_not_shown_in_any_language(): void
+    {
+        foreach (['/', '/company-facts', '/fa/company-facts', '/ps/company-facts', '/fa', '/ps', '/llms.txt'] as $path) {
+            $this->get($path)->assertOk()->assertDontSee('github', false)->assertDontSee('GitHub', false);
+        }
     }
 }

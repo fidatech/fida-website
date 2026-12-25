@@ -61,7 +61,6 @@ class LlmDiscoveryController extends Controller
             'Location: '.config('website.address.line').', '.config('website.address.city').' '.config('website.address.postal_code').', '.config('website.address.country'),
             'Official LinkedIn: '.config('website.official_profiles.linkedin'),
             'Official Facebook: '.config('website.official_profiles.facebook'),
-            'Official GitHub: '.config('website.official_profiles.github'),
             'Google Business Profile: '.config('website.google_maps_url'),
             'Languages: English, Dari ('.url('/fa').'), Pashto ('.url('/ps').'). Every page exists in all three: put /fa or /ps before its path.',
             'Contact: '.config('website.email').' · '.config('website.phone'),

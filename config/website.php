@@ -17,16 +17,15 @@ return [
     'official_profiles' => [
         'linkedin' => 'https://www.linkedin.com/company/fida-technologies-afghanistan',
         'facebook' => 'https://www.facebook.com/FidaTechnologiesAfghanistan',
-        'github' => 'https://github.com/fidatech',
     ],
     'same_as' => array_values(array_unique(array_filter(array_merge(
         [
             'https://www.linkedin.com/company/fida-technologies-afghanistan',
             'https://www.facebook.com/FidaTechnologiesAfghanistan',
-            'https://github.com/fidatech',
         ],
         array_map(
-            static fn (string $url): string => trim($url),
+            // The company's GitHub account is private for now, so it is dropped even if the server's setting lists it.
+            static fn (string $url): string => str_contains(strtolower($url), 'github.com') ? '' : trim($url),
             explode(',', (string) env('WEBSITE_SAME_AS', '')),
         ),
     )))),

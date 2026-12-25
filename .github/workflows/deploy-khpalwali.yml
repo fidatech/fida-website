@@ -1,0 +1,112 @@
+name: Deploy khpalwali test site (rohani.fida.af)
+
+# Lives only on the branch deploy/khpalwali. See README.md there.
+on:
+  push:
+    branches: [deploy/khpalwali]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-khpalwali
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
+      PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
+      PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
+      PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read deploy.env
+        id: cfg
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          source deploy.env
+          [[ "$REF" =~ ^[0-9a-f]{40}$ ]] && [[ "$MODE" == preflight || "$MODE" == deploy ]] && [[ "$PUBKEY" =~ ^[A-Za-z0-9+/=]+$ ]]
+          { echo "ref=$REF"; echo "mode=$MODE"; echo "pubkey=$PUBKEY"; } >> "$GITHUB_OUTPUT"
+          echo "khpalwali $REF · $MODE"
+      - name: Configure SSH
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          for v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n "${!v}" ]] || { echo "::error::Missing $v"; exit 1; }; done
+          install -d -m 700 "$HOME/.ssh"
+          printf '%s\n' "$PROD_SSH_PRIVATE_KEY" > "$HOME/.ssh/prod"; chmod 600 "$HOME/.ssh/prod"
+          ok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$PROD_SSH_PORT" -H "$PROD_SSH_HOST" > "$HOME/.ssh/known_hosts" && { ok=1; break; }; sleep $((a*3)); done
+          [[ "$ok" -eq 1 ]]
+          cat > "$HOME/.ssh/config" <<CFG
+          Host prod
+            HostName $PROD_SSH_HOST
+            Port $PROD_SSH_PORT
+            User $PROD_SSH_USER
+            IdentityFile $HOME/.ssh/prod
+            BatchMode yes
+            IdentitiesOnly yes
+            ConnectTimeout 15
+            ConnectionAttempts 3
+            ServerAliveInterval 30
+          CFG
+          chmod 600 "$HOME/.ssh/config"
+          ssh prod 'test "$(id -un)" = "fida" && echo connected'
+      - name: Preflight (read only)
+        shell: bash
+        run: |
+          ssh prod 'bash -s' <<'REMOTE'
+          set -uo pipefail
+          [ -e "$HOME/rohani" ] && echo "folder ~/rohani: exists ($(ls -A "$HOME/rohani" | wc -l) entries, .env: $([ -f "$HOME/rohani/.env" ] && echo yes || echo no))" || echo "folder ~/rohani: not there yet"
+          [ -e "$HOME/public_html/rohani.fida.af" ] && echo "public_html/rohani.fida.af: exists" || echo "public_html/rohani.fida.af: not there yet"
+          uapi --output=json DomainInfo single_domain_data domain=rohani.fida.af 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); $r=$d["result"]["data"]["documentroot"]??null; echo "subdomain: ".($r?"exists, serves $r":"not there yet")."\n";'
+          uapi --output=json Mysql list_databases 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); $n=0; foreach(($d["result"]["data"]??[]) as $x) if (str_contains($x["database"],"rohani")) $n++; echo "databases named rohani: $n\n";'
+          uapi --output=json Mysql list_users 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); $n=0; foreach(($d["result"]["data"]??[]) as $x) if (str_contains($x["user"],"rohani")) $n++; echo "database users named rohani: $n\n";'
+          for v in 85 84 83; do b=/opt/cpanel/ea-php$v/root/usr/bin/php; [ -x "$b" ] && echo "ea-php$v: $($b -r 'echo PHP_VERSION;') missing: $($b -r 'echo implode(",", array_filter(["bcmath","mbstring","pdo_mysql","fileinfo","openssl","dom","zip"], fn($e) => !extension_loaded($e)));')"; done
+          echo "free space: $(df -h "$HOME" | awk 'NR==2 {print $4}')"
+          REMOTE
+      - uses: actions/checkout@v4
+        if: steps.cfg.outputs.mode == 'deploy'
+        with:
+          repository: fidatech/khpalwali
+          ref: ${{ steps.cfg.outputs.ref }}
+          path: app
+          persist-credentials: false
+      - uses: shivammathur/setup-php@v2
+        if: steps.cfg.outputs.mode == 'deploy'
+        with:
+          php-version: '8.3'
+          extensions: mbstring, bcmath, pdo_mysql, zip
+          coverage: none
+      - name: Build
+        if: steps.cfg.outputs.mode == 'deploy'
+        working-directory: app
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader --no-scripts
+          rm -f bootstrap/cache/*.php
+          tar -czf /tmp/release.tgz --exclude=./.git --exclude=./.github --exclude=./tests --exclude=./storage --exclude=./.env .
+      - name: Deploy rohani.fida.af
+        if: steps.cfg.outputs.mode == 'deploy'
+        shell: bash
+        env:
+          PUBKEY: ${{ steps.cfg.outputs.pubkey }}
+        run: |
+          set -Eeuo pipefail
+          ssh prod 'mkdir -p ~/rohani/.deploy'
+          scp -q /tmp/release.tgz app/deploy/release.sh prod:rohani/.deploy/
+          ssh prod "APP_DIR=\$HOME/rohani DOMAIN=rohani.fida.af PUBKEY='$PUBKEY' bash ~/rohani/.deploy/release.sh"
+      - name: Look at the site
+        if: steps.cfg.outputs.mode == 'deploy'
+        shell: bash
+        run: |
+          for i in $(seq 1 12); do code=$(curl -s -o /tmp/l.html -w '%{http_code}' --max-time 20 https://rohani.fida.af/login || true); echo "login (certificate checked): $code"; [ "$code" = 200 ] && break; sleep 20; done
+          curl -sk -o /tmp/l.html -w 'login: %{http_code}\n' --max-time 20 https://rohani.fida.af/login || true
+          grep -c 'test-site' /tmp/l.html | sed 's/^/test notice on the page: /' || true
+          css=$(grep -oE 'https?://[^"]+app(\.rtl)?\.css[^"]*' /tmp/l.html | head -1); echo "$css"; [ -n "$css" ] && curl -sk -o /dev/null -w 'css: %{http_code}\n' "$css"
+          for p in .env storage/logs/laravel.log composer.json admin/login families; do curl -sk -o /dev/null -w "/$p: %{http_code}\n" --max-time 20 "https://rohani.fida.af/$p"; done
+          echo "other sites still answer:"; for u in fida.af karkhana.fida.af kanozay.fida.af sadeq.fida.af; do curl -s -L -o /dev/null -w "$u: %{http_code}\n" --max-time 20 "https://$u/"; done

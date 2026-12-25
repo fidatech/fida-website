@@ -123,13 +123,25 @@ jobs:
           uapi --output=json LangPHP php_get_vhost_versions 2>/dev/null | php -r '$d=json_decode(stream_get_contents(STDIN),true); foreach(($d["result"]["data"]??[]) as $v) if (preg_match("/karkhana|kanozay/",$v["vhost"])) echo "PHP of ".$v["vhost"].": ".$v["version"]."\n";'
           REMOTE
 
-      - uses: actions/checkout@v4
+      - name: Get manufacturing-erp
         if: steps.cfg.outputs.mode == 'deploy'
-        with:
-          repository: fidatech/manufacturing-erp
-          ref: ${{ steps.cfg.outputs.ref }}
-          path: erp
-          persist-credentials: false
+        shell: bash
+        run: |
+          set -Eeuo pipefail
+          # A read-only GitHub key kept on the server (~/keys/github-read/manufacturing-erp) lets this work while the repository is private.
+          key="$HOME/.ssh/src"; url=https://github.com/fidatech/manufacturing-erp.git
+          if ssh fida-production 'test -f "$HOME/keys/github-read/manufacturing-erp"'; then
+            (umask 077; ssh fida-production 'cat "$HOME/keys/github-read/manufacturing-erp"' > "$key")
+            echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$HOME/.ssh/github_hosts"
+            export GIT_SSH_COMMAND="ssh -F /dev/null -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/github_hosts"
+            url=git@github.com:fidatech/manufacturing-erp.git
+            echo "using the read-only key"
+          else
+            echo "no key on the server: reading the public repository"
+          fi
+          git clone -q "$url" erp
+          rm -f "$key"
+          git -C erp checkout -q "${{ steps.cfg.outputs.ref }}"
 
       - uses: shivammathur/setup-php@v2
         if: steps.cfg.outputs.mode == 'deploy'

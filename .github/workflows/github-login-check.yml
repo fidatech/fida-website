@@ -1,107 +1,30 @@
-name: Check fetching the code (nothing is published)
-'on':
+name: Make read-only GitHub keys (only public halves are shown)
+on:
   push:
-    branches:
-    - ops/github-login-check
-permissions:
-  contents: read
+    branches: [ops/github-login-check]
+permissions: {}
 jobs:
-  sadeq:
+  keys:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env: &id001
-      PROD_SSH_HOST: ${{ secrets.PROD_SSH_HOST }}
-      PROD_SSH_PORT: ${{ secrets.PROD_SSH_PORT }}
-      PROD_SSH_USER: ${{ secrets.PROD_SSH_USER }}
-      PROD_SSH_PRIVATE_KEY: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
+    timeout-minutes: 5
+    env:
+      H: ${{ secrets.PROD_SSH_HOST }}
+      P: ${{ secrets.PROD_SSH_PORT }}
+      U: ${{ secrets.PROD_SSH_USER }}
+      K: ${{ secrets.PROD_SSH_PRIVATE_KEY }}
     steps:
-    - uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-        path: ops
-        ref: deploy/sadeq
-    - name: Read deploy.env
-      id: cfg
-      shell: bash
-      run: 'set -Eeuo pipefail
-
-        source ops/deploy.env
-
-        [[ "$SADEQ_REF" =~ ^[0-9a-f]{7,40}$ && "$SERVER_REF" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::SADEQ_REF and SERVER_REF are commit ids"; exit 1; }
-
-        echo "ref=$SADEQ_REF" >> "$GITHUB_OUTPUT"; echo "base=$SERVER_REF" >> "$GITHUB_OUTPUT"
-
-        '
-    - name: Configure SSH
-      shell: bash
-      run: "set -Eeuo pipefail\nfor v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n \"${!v}\" ]] || { echo \"::error::Missing $v\"; exit 1; }; done\ninstall -d -m 700 \"$HOME/.ssh\"\nprintf '%s\\n' \"$PROD_SSH_PRIVATE_KEY\" > \"$HOME/.ssh/k\"; chmod 600 \"$HOME/.ssh/k\"\nok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p \"$PROD_SSH_PORT\" -H \"$PROD_SSH_HOST\" > \"$HOME/.ssh/known_hosts\" && { ok=1; break; }; sleep $((a*3)); done\n[[ \"$ok\" -eq 1 ]]\ncat > \"$HOME/.ssh/config\" <<CFG\nHost prod\n  HostName $PROD_SSH_HOST\n  Port $PROD_SSH_PORT\n  User $PROD_SSH_USER\n  IdentityFile $HOME/.ssh/k\n  BatchMode yes\n  IdentitiesOnly yes\n  ConnectTimeout 15\n  ServerAliveInterval 30\nCFG\nchmod 600 \"$HOME/.ssh/config\"\n"
-    - name: Get sadeq
-      shell: bash
-      run: "set -Eeuo pipefail\n# A read-only GitHub key kept on the server (~/keys/github-read/sadeq) lets this work while the repository is private.\nkey=\"$HOME/.ssh/src\"; url=https://github.com/fidatech/sadeq.git\nif ssh prod 'test -f \"$HOME/keys/github-read/sadeq\"'; then\n  (umask 077; ssh prod 'cat \"$HOME/keys/github-read/sadeq\"' > \"$key\")\n  echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > \"$HOME/.ssh/github_hosts\"\n  export GIT_SSH_COMMAND=\"ssh -F /dev/null -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/github_hosts\"\n  url=git@github.com:fidatech/sadeq.git\n  echo \"using the read-only key\"\nelse\n  echo \"no key on the server: reading the public repository\"\nfi\ngit clone -q \"$url\" app\nrm -f \"$key\"\ncd app && git checkout -q \"${{ steps.cfg.outputs.ref }}\"\ngit cat-file -e \"${{ steps.cfg.outputs.base }}^{commit}\"\n"
-    - name: Package the changed files
-      shell: bash
-      run: 'set -Eeuo pipefail
-
-        cd app
-
-        # the app, the tests, the docs and the workflows are not needed on the server
-
-        skip=''^(mobile/|tests/|docs/|\.github/)''
-
-        git diff --name-only --diff-filter=ACMRT "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../changed.txt
-
-        git diff --name-only --diff-filter=D "${{ steps.cfg.outputs.base }}" HEAD | { grep -Ev "$skip" || true; } > ../deleted.txt
-
-        if git diff --name-only "${{ steps.cfg.outputs.base }}" HEAD | grep -q ''^database/migrations/''; then echo "migrate=1" >> "$GITHUB_ENV"; else echo "migrate=0" >> "$GITHUB_ENV"; fi
-
-        echo "changed: $(wc -l < ../changed.txt) files"; cat ../changed.txt
-
-        if [ -s ../deleted.txt ]; then echo "::error::this commit deletes files; not handled by this workflow"; cat ../deleted.txt; exit 1; fi
-
-        grep -E ''(^|/)\.env'' ../changed.txt && { echo "::error::refusing to deploy .env files"; exit 1; } || true
-
-        tar -czf ../release.tgz -T ../changed.txt
-
-        '
-    - name: Result
-      run: git -C app log -1 --format="RESULT sadeq %h"; ls -la release.tgz
-  app:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env: *id001
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-        path: ops
-        ref: deploy/sadeq-app
-    - name: Configure SSH
-      shell: bash
-      run: "set -Eeuo pipefail\nfor v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n \"${!v}\" ]] || { echo \"::error::Missing $v\"; exit 1; }; done\ninstall -d -m 700 \"$HOME/.ssh\"\nprintf '%s\\n' \"$PROD_SSH_PRIVATE_KEY\" > \"$HOME/.ssh/k\"; chmod 600 \"$HOME/.ssh/k\"\nok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p \"$PROD_SSH_PORT\" -H \"$PROD_SSH_HOST\" > \"$HOME/.ssh/known_hosts\" && { ok=1; break; }; sleep $((a*3)); done\n[[ \"$ok\" -eq 1 ]]\ncat > \"$HOME/.ssh/config\" <<CFG\nHost prod\n  HostName $PROD_SSH_HOST\n  Port $PROD_SSH_PORT\n  User $PROD_SSH_USER\n  IdentityFile $HOME/.ssh/k\n  BatchMode yes\n  IdentitiesOnly yes\n  ConnectTimeout 15\nCFG\nchmod 600 \"$HOME/.ssh/config\"\n"
-    - name: Get sadeq
-      shell: bash
-      run: "set -Eeuo pipefail\n# A read-only GitHub key kept on the server (~/keys/github-read/sadeq) lets this work while the repository is private.\nkey=\"$HOME/.ssh/src\"; url=https://github.com/fidatech/sadeq.git\nif ssh prod 'test -f \"$HOME/keys/github-read/sadeq\"'; then\n  (umask 077; ssh prod 'cat \"$HOME/keys/github-read/sadeq\"' > \"$key\")\n  echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > \"$HOME/.ssh/github_hosts\"\n  export GIT_SSH_COMMAND=\"ssh -F /dev/null -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/github_hosts\"\n  url=git@github.com:fidatech/sadeq.git\n  echo \"using the read-only key\"\nelse\n  echo \"no key on the server: reading the public repository\"\nfi\ngit clone -q \"$url\" sadeq\nrm -f \"$key\"\nsource ops/app.env\ngit -C sadeq checkout -q \"$SADEQ_REF\"\necho \"commit: $(git -C sadeq rev-parse --short HEAD)\"\necho \"VERSION=1.0.${{ github.run_number\
-        \ }}\" >> \"$GITHUB_ENV\"\n"
-    - name: Result
-      run: test -d sadeq/mobile && git -C sadeq log -1 --format="RESULT app %h"
-  erp:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env: *id001
-    steps:
-    - uses: actions/checkout@v4
-      with:
-        persist-credentials: false
-        ref: deploy/manufacturing-erp
-    - name: Read deploy.env
-      id: cfg
-      shell: bash
-      run: "set -Eeuo pipefail\nsource deploy.env\n[[ \"$ERP_REF\" =~ ^[0-9a-f]{40}$ ]] || { echo \"::error::ERP_REF must be the full 40-character commit id of manufacturing-erp\"; exit 1; }\n[[ \"$MODE\" == preflight || \"$MODE\" == deploy ]] || { echo \"::error::MODE is preflight or deploy\"; exit 1; }\n[[ \"$FRESH\" =~ ^(none|karkhana|kanozay|both)$ ]] || { echo \"::error::FRESH is none, karkhana, kanozay or both\"; exit 1; }\nSITES=\"${SITES:-both}\"\n[[ \"$SITES\" =~ ^(karkhana|kanozay|both)$ ]] || { echo \"::error::SITES is karkhana, kanozay or both\"; exit 1; }\necho \"ref=$ERP_REF\" >> \"$GITHUB_OUTPUT\"; echo \"mode=$MODE\" >> \"$GITHUB_OUTPUT\"; echo \"fresh=$FRESH\" >> \"$GITHUB_OUTPUT\"; echo \"sites=$SITES\" >> \"$GITHUB_OUTPUT\"\necho \"manufacturing-erp $ERP_REF \xB7 $MODE \xB7 fresh: $FRESH \xB7 sites: $SITES\"\n"
-    - name: Configure SSH
-      shell: bash
-      run: "set -Eeuo pipefail\nfor v in PROD_SSH_HOST PROD_SSH_PORT PROD_SSH_USER PROD_SSH_PRIVATE_KEY; do [[ -n \"${!v}\" ]] || { echo \"::error::Missing $v\"; exit 1; }; done\ninstall -d -m 700 \"$HOME/.ssh\"\nprintf '%s\\n' \"$PROD_SSH_PRIVATE_KEY\" > \"$HOME/.ssh/fida-production\"; chmod 600 \"$HOME/.ssh/fida-production\"\nok=0; for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p \"$PROD_SSH_PORT\" -H \"$PROD_SSH_HOST\" > \"$HOME/.ssh/known_hosts\" && { ok=1; break; }; sleep $((a*3)); done\n[[ \"$ok\" -eq 1 ]]; chmod 600 \"$HOME/.ssh/known_hosts\"\ncat > \"$HOME/.ssh/config\" <<CFG\nHost fida-production\n  HostName $PROD_SSH_HOST\n  Port $PROD_SSH_PORT\n  User $PROD_SSH_USER\n  IdentityFile $HOME/.ssh/fida-production\n  BatchMode yes\n  IdentitiesOnly yes\n  ConnectTimeout 15\n  ConnectionAttempts 3\n  ServerAliveInterval 30\nCFG\nchmod 600 \"$HOME/.ssh/config\"\nssh fida-production 'test \"$(id -un)\" = \"fida\" && echo \"Connected as $(id -un)\"'\n"
-    - name: Get manufacturing-erp
-      shell: bash
-      run: "set -Eeuo pipefail\n# A read-only GitHub key kept on the server (~/keys/github-read/manufacturing-erp) lets this work while the repository is private.\nkey=\"$HOME/.ssh/src\"; url=https://github.com/fidatech/manufacturing-erp.git\nif ssh fida-production 'test -f \"$HOME/keys/github-read/manufacturing-erp\"'; then\n  (umask 077; ssh fida-production 'cat \"$HOME/keys/github-read/manufacturing-erp\"' > \"$key\")\n  echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > \"$HOME/.ssh/github_hosts\"\n  export GIT_SSH_COMMAND=\"ssh -F /dev/null -i $key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$HOME/.ssh/github_hosts\"\n  url=git@github.com:fidatech/manufacturing-erp.git\n  echo \"using the read-only key\"\nelse\n  echo \"no key on the server: reading the public repository\"\nfi\ngit clone -q \"$url\" erp\nrm -f \"$key\"\ngit -C erp checkout -q \"${{ steps.cfg.outputs.ref }}\"\n"
-    - name: Result
-      run: test -f erp/artisan && git -C erp log -1 --format="RESULT erp %h"; curl -fsS https://api.github.com/meta | grep -q "AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" && echo "RESULT github host key confirmed"
+      - shell: bash
+        run: |
+          set -Eeuo pipefail
+          install -d -m 700 ~/.ssh; printf '%s\n' "$K" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          for a in 1 2 3 4 5; do ssh-keyscan -T 10 -t ed25519 -p "$P" -H "$H" > ~/.ssh/known_hosts 2>/dev/null && [ -s ~/.ssh/known_hosts ] && break; sleep $((a*3)); done
+          ssh -i ~/.ssh/k -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 -p "$P" "$U@$H" 'bash -s' <<'R'
+          set -euo pipefail
+          umask 077
+          # prepared beside the final place: the publishing steps only use a key once it is moved to ~/keys/github-read
+          d="$HOME/keys/github-read-new"; mkdir -p "$d"; chmod 700 "$HOME/keys" "$d"
+          for r in sadeq manufacturing-erp khpalwali; do
+            [ -f "$d/$r" ] || ssh-keygen -q -t ed25519 -N '' -C "publish-read-$r" -f "$d/$r"
+            echo "PUB $r $(cut -d' ' -f1,2 "$d/$r.pub")"
+          done
+          R
